@@ -39,7 +39,7 @@ Non-interactive: `Rscript -e 'devtools::document(); devtools::check()'`. In this
 ## Rules and skills
 
 - Path-scoped rules live in `.claude/rules/` (R style, Shiny apps, packaging).
-- Skills: `/add-analysis` (new analysis card end to end), `/release-package` (version bump, build, tarball).
+- Skills: `/add-analysis` (new analysis card end to end), `/add-module` (new screen), `/add-frontend-asset` (CSS/JS), `/check-package` (document + tests + R CMD check), `/update-screenshots`, `/commit-by-topic`, `/release-package` (version bump, build, tarball).
 
 ## Testing
 

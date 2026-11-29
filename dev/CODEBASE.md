@@ -44,11 +44,11 @@ flowchart TB
   end
   subgraph proj["Project document: project-* (pure R)"]
     direction LR
-    p1[project-model] --- p2[project-filter] --- p3[project-resolve] --- p4[project-io]
+    p1[project-model] --- p2[project-filter] --- p3[project-resolve] --- p4[project-io] --- p5[project-report] --- p6[project-script]
   end
-  subgraph ana["Per analysis: one trio"]
+  subgraph ana["Per analysis: one quartet"]
     direction LR
-    a1["analysis-X<br/>(spec)"] --- a2["calc-X<br/>(pure engine)"] --- a3["plot-X<br/>(base graphics)"]
+    a1["analysis-X<br/>(spec)"] --- a2["calc-X<br/>(pure engine)"] --- a3["plot-X<br/>(base graphics)"] --- a4["script-X<br/>(R script generator)"]
   end
   subgraph shared["Shared helpers"]
     direction LR
@@ -66,11 +66,12 @@ Arrows mean "may depend on". Never point the other way (e.g. a `calc-` file must
 |---|---|---|
 | (none) | `studio-class.R`, `stat-studio.R`, `statstudio-package.R` | Exported surface: S7 `StudioApp`/`StatStudioApp`, `run_app()` generic, `statStudio()`, package imports and `.onLoad`. |
 | `studio-` | `ui`, `server`, `app`, `state`, `contract`, `registry` | Page skeleton, router, app object, shared state, extension contract (S7 classes), analysis list. |
-| `project-` | `model`, `filter`, `resolve`, `io` | The project document (`Project` > `Chapter` > `Item`), structured row filters, item -> result resolver with cache keys, `.ssproj` save/load. No Shiny. |
+| `project-` | `model`, `filter`, `resolve`, `io`, `report`, `script` | The project document (`Project` > `Chapter` > `Item`), structured row filters, item -> result resolver with cache keys, `.ssproj` save/load, the self-contained HTML report, and the R script export assembler (with the `script_str()`/`script_num()`/... escaping helpers). No Shiny. |
 | `mod-` | `landing`, `data-overview`, `project`, `hub`, `wizard` (`-ui`, `-server`, `-results`) | One Shiny module per screen. UI and server in separate files, coupled only by `id` and arguments. |
 | `analysis-` | `descriptives`, `tests`, `anova`, `regression`, `clustering` | The `Analysis` spec: roles, options UI, plot-options UI, and a `run_*()` that glues calc + plot into an `AnalysisResult`. |
 | `calc-` | same five | Pure statistics. No Shiny. Raise readable `stop(call. = FALSE)` errors. |
 | `plot-` | same five | Base-graphics functions `function(result, popts)`. |
+| `script-` | same five | `script_X(df, name, id, roles, opts)`: returns plain base-R code lines that reproduce the analysis for the R script export. Mirrors `calc-X`; every literal goes through the escaping helpers in `project-script.R`. |
 | `core-` | `data-import`, `data-profile`, `validate`, `results`, `plot-theme`, `methods` | Upload parsing + sample data, type detection/overrides/profile, role validation, formatting/option/tidy helpers, plot theme, wording helpers for the methods text (`methods_and()`, `methods_alpha()`, ...). |
 | `ui-` | `components`, `icons` | Reusable HTML builders (`studio_card`, `var_chip`, `role_slot`, `stepper_ui`, `results_table`, `studio_toast`, `studio_icon`, ...). |
 
@@ -123,6 +124,7 @@ classDiagram
     options_ui(opt)
     plot_options_ui(popt)
     run(data, roles, opts)
+    script(df, name, id, roles, opts)
   }
   class RoleSpec {
     name
@@ -153,7 +155,8 @@ Where each piece is consumed:
 | `Analysis@options_ui(opt)` | wizard step 2; ids become `opt_<name>`, collected into `opts` |
 | `Analysis@plot_options_ui(popt)` | wizard step 3; ids become `popt_<name>`, reach plots as `popts` |
 | `Analysis@run` | `mod_wizard_server::run_analysis()` inside a `tryCatch` |
-| `AnalysisResult` | `mod_wizard_results.R` (tabs, tables, plot renderers, CSV/PNG downloads, the copyable "Methods text" block from `@methods`) |
+| `Analysis@script` | `project-script.R` (Export > R script) |
+| `AnalysisResult` | `mod-wizard-results.R` (tabs, tables, plot renderers, CSV/PNG downloads, the copyable "Methods text" block from `@methods`) |
 
 ### Adding an analysis (`/add-analysis`)
 
@@ -161,10 +164,12 @@ Where each piece is consumed:
 flowchart LR
   C["calc-NAME.R<br/>pure engine"] --> AN
   P["plot-NAME.R<br/>function(result, popts)"] --> AN
+  S["script-NAME.R<br/>script_NAME()"] --> AN
   AN["analysis-NAME.R<br/>Analysis(...) + run_NAME()"] --> REG["studio-registry.R<br/>one line in analysis_registry()"]
   REG --> AUTO(["hub card, wizard, router view,<br/>module wiring: automatic"])
   C -.-> T1["tests/testthat/test-calc.R"]
   P -.-> T2["tests/testthat/test-plots.R"]
+  S -.-> T4["tests/testthat/test-project-script.R"]
   REG -.-> T3["tests/testthat/test-registry.R<br/>(runs every analysis on sample data)"]
 ```
 
@@ -183,7 +188,7 @@ sequenceDiagram
   participant V as validate_roles()
   participant AR as Analysis@run()
   participant CALC as calc-X + core-results
-  participant WR as mod_wizard_results.R
+  participant WR as mod-wizard-results.R
   participant PL as plot-X
 
   User->>JS: drag variables into slots
@@ -246,7 +251,7 @@ flowchart LR
 
 | If you change... | Also update / re-check |
 |---|---|
-| A `calc-X.R` function signature or return shape | `analysis-X.R` (`run_X`), `plot-X.R` (reads `result@payload`), `tests/testthat/test-calc.R`, `test-plots.R`, `test-registry.R` |
+| A `calc-X.R` function signature or return shape | `analysis-X.R` (`run_X`), `plot-X.R` (reads `result@payload`), `script-X.R` (mirrors the engine branch by branch), `tests/testthat/test-calc.R`, `test-plots.R`, `test-project-script.R`, `test-registry.R` |
 | An `analysis-X.R` role name or option id | `calc`/`run_X` (`role_vars()`, `opt_*()`), the `opt("...")` ids in `options_ui`, tests that pass roles/options (`test-registry.R`, `test-studio-app.R`) |
 | `Analysis`/`RoleSpec`/`AnalysisResult` in `studio-contract.R` | every `analysis-*.R`, `mod-wizard-ui/-server/-results.R`, `mod-hub-ui.R`, `core-validate.R`, `test-registry.R` |
 | `analysis_registry()` order or entries | hub card order, `studio_views()`, `studio_ui()` views, `studio_server()` modules (all automatic), `test-studio-app.R` |
@@ -277,7 +282,9 @@ flowchart LR
 | `test-apps.R` | Launcher exported, `inst/stat-studio` exists with `app.R` and assets, app object builds, only one app dir | `stat-studio.R`, `studio-class.R`, `studio-app.R`, `inst/` |
 | `test-s7.R` | `StudioApp` validation, `format`/`print`, `run_app` error | `studio-class.R` |
 | `test-core.R` | Upload sniffing, type detection/overrides/profile, `validate_roles`, formatting and seed helpers | `core-*.R` |
-| `test-project.R`, `test-project-io.R` | Project model edits, filters, resolver/cache keys, `.ssproj` round trip | `project-*.R` |
+| `test-project.R`, `test-project-io.R` | Project model edits, filters, resolver/cache keys, `.ssproj` round trip | `project-model/filter/resolve/io.R` |
+| `test-project-report.R` | Report HTML content, numbering, escaping, items that cannot be computed | `project-report.R` |
+| `test-project-script.R` | Escaping helpers, assembled script; the generated script is run and its numbers compared with each engine | `project-script.R`, `script-*.R` |
 | `test-studio-project.R` | State/project behaviour: dataset -> project, overrides reset views | `studio-state.R`, `mod-project-*.R` |
 | `test-methods.R` | Wording helpers; every analysis returns methods text that names the options actually used; the wizard block appears only when there is text | `core-methods.R`, `analysis-*.R`, `mod-wizard-results.R` |
 | `test-registry.R` | Registry satisfies the contract, bad ids/roles rejected, every analysis runs on sample data | `studio-contract.R`, `studio-registry.R`, `analysis-*.R` |
