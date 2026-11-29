@@ -147,6 +147,11 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await next(); await next(); await sleep(1500);
   await shot('tests-3-results', { full: 2400 });
   await tab(1); await shot('tests-4-plot', { full: 1500 });
+  // The Q-Q plot exists for one-sample and paired tests only, so use a one-sample t-test.
+  await fresh('ToothGrowth');
+  await nav('wiz-tests');
+  await assign('len', 'x');
+  await next(); await next(); await next(); await sleep(1500);
   await tab(2); await shot('tests-5-qq', { full: 1500 });
 
   // --- Session C: PlantGrowth (ANOVA) ------------------------------------
