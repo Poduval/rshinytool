@@ -68,12 +68,12 @@ Arrows mean "may depend on". Never point the other way (e.g. a `calc-` file must
 | `studio-` | `ui`, `server`, `app`, `state`, `contract`, `registry` | Page skeleton, router, app object, shared state, extension contract (S7 classes), analysis list. |
 | `project-` | `model`, `filter`, `resolve`, `io`, `report`, `script` | The project document (`Project` > `Chapter` > `Item`), structured row filters, item -> result resolver with cache keys, `.ssproj` save/load, the self-contained HTML report, and the R script export assembler (with the `script_str()`/`script_num()`/... escaping helpers). No Shiny. |
 | `mod-` | `landing`, `data-overview`, `project`, `hub`, `wizard` (`-ui`, `-server`, `-results`) | One Shiny module per screen. UI and server in separate files, coupled only by `id` and arguments. |
-| `analysis-` | `descriptives`, `tests`, `anova`, `regression`, `clustering` | The `Analysis` spec: roles, options UI, plot-options UI, and a `run_*()` that glues calc + plot into an `AnalysisResult`. |
+| `analysis-` | `descriptives`, `tests`, `anova`, `regression`, `clustering` (+ `analysis-info.R`: info popup texts, one `info_X()` each) | The `Analysis` spec: roles, options UI, plot-options UI, and a `run_*()` that glues calc + plot into an `AnalysisResult`. |
 | `calc-` | same five | Pure statistics. No Shiny. Raise readable `stop(call. = FALSE)` errors. |
 | `plot-` | same five | Base-graphics functions `function(result, popts)`. |
 | `script-` | same five | `script_X(df, name, id, roles, opts)`: returns plain base-R code lines that reproduce the analysis for the R script export. Mirrors `calc-X`; every literal goes through the escaping helpers in `project-script.R`. |
 | `core-` | `data-import`, `data-profile`, `validate`, `results`, `plot-theme`, `methods` | Upload parsing + sample data, type detection/overrides/profile, role validation, formatting/option/tidy helpers, plot theme, wording helpers for the methods text (`methods_and()`, `methods_alpha()`, ...). |
-| `ui-` | `components`, `icons` | Reusable HTML builders (`studio_card`, `var_chip`, `role_slot`, `stepper_ui`, `results_table`, `studio_toast`, `studio_icon`, ...). |
+| `ui-` | `components`, `icons`, `analysis-info` | Reusable HTML builders (`studio_card`, `var_chip`, `role_slot`, `stepper_ui`, `results_table`, `studio_toast`, `studio_icon`, ...). |
 
 ---
 
@@ -125,6 +125,7 @@ classDiagram
     plot_options_ui(popt)
     run(data, roles, opts)
     script(df, name, id, roles, opts)
+    info : list for the (i) popup
   }
   class RoleSpec {
     name
@@ -156,6 +157,7 @@ Where each piece is consumed:
 | `Analysis@plot_options_ui(popt)` | wizard step 3; ids become `popt_<name>`, reach plots as `popts` |
 | `Analysis@run` | `mod_wizard_server::run_analysis()` inside a `tryCatch` |
 | `Analysis@script` | `project-script.R` (Export > R script) |
+| `Analysis@info` | `analysis_info_button()` / `analysis_info_dialog()` (`ui-analysis-info.R`): (i) button + `<dialog>` in the wizard header; texts live in `analysis-info.R`; open/close in `studio.js` |
 | `AnalysisResult` | `mod-wizard-results.R` (tabs, tables, plot renderers, CSV/PNG downloads, the copyable "Methods text" block from `@methods`) |
 
 ### Adding an analysis (`/add-analysis`)

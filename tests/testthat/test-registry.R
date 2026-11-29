@@ -56,3 +56,22 @@ test_that("every registered analysis can run on suitable sample data", {
     expect_true(nzchar(res@summary))
   }
 })
+
+test_that("every analysis has info content and the wizard shows an info popup", {
+  for (a in analysis_registry()) {
+    info <- a@info
+    expect_true(nzchar(info$about), info = a@id)
+    expect_true(length(info$method) > 0 && length(info$assumptions) > 0, info = a@id)
+    expect_true(length(info$references) > 0, info = a@id)
+    for (r in info$references) {
+      expect_true(nzchar(r$label), info = a@id)
+      expect_match(r$url, "^https://", info = a@id)
+    }
+    html <- as.character(mod_wizard_ui(paste0("wiz_", a@id), a))
+    expect_match(html, "data-info-open", fixed = TRUE, info = a@id)
+    expect_match(html, "<dialog", fixed = TRUE, info = a@id)
+  }
+  no_info <- Analysis("x", "X", "x", roles = list(), run = function(data, roles, opts) NULL)
+  expect_null(analysis_info_button(no_info, "i"))
+  expect_null(analysis_info_dialog(no_info, "i"))
+})

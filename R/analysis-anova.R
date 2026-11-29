@@ -22,7 +22,8 @@ analysis_anova <- function() {
       tags$p(class = "muted", "Boxplot, means, Tukey and residual plots are produced automatically.")
     },
     run = run_anova,
-    script = script_anova
+    script = script_anova,
+    info = info_anova()
   )
 }
 

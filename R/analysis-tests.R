@@ -27,7 +27,8 @@ analysis_tests <- function() {
       tags$p(class = "muted", "Plots update with the results. No extra options for this test.")
     },
     run = run_tests,
-    script = script_tests
+    script = script_tests,
+    info = info_tests()
   )
 }
 

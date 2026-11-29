@@ -38,6 +38,22 @@
     S.setInput(el.getAttribute("data-set-input"), el.getAttribute("data-value"));
   });
 
+  // Analysis info popup: native <dialog>, opened by [data-info-open="<id>"].
+  document.addEventListener("click", function (e) {
+    var open = e.target.closest("[data-info-open]");
+    if (open) {
+      var dlg = document.getElementById(open.getAttribute("data-info-open"));
+      if (dlg && dlg.showModal) dlg.showModal();
+      return;
+    }
+    if (e.target.closest("[data-info-close]")) {
+      var d = e.target.closest("dialog");
+      if (d) d.close();
+    } else if (e.target.tagName === "DIALOG" && e.target.classList.contains("info-dialog")) {
+      e.target.close(); // click on the backdrop
+    }
+  });
+
   // Dropdown menus built on <details>: close on outside click or after a choice.
   document.addEventListener("click", function (e) {
     document.querySelectorAll("details.move-menu[open]").forEach(function (d) {

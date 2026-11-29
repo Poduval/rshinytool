@@ -23,7 +23,8 @@ analysis_regression <- function() {
       tags$p(class = "muted", "Plots depend on the mode: scatter matrix and heatmap, or fit and diagnostics.")
     },
     run = run_regression,
-    script = script_regression
+    script = script_regression,
+    info = info_regression()
   )
 }
 

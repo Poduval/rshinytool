@@ -27,7 +27,8 @@ analysis_descriptives <- function() {
       )
     },
     run = run_descriptives,
-    script = script_descriptives
+    script = script_descriptives,
+    info = info_descriptives()
   )
 }
 

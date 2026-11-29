@@ -80,6 +80,11 @@ AnalysisResult <- new_class(
 #'   script, `id` (`"r3"`) the variable the main result must be assigned to.
 #'   Build every literal with `script_str()` / `script_chr()` / `script_num()`
 #'   (user text must never become code). `NULL` means no script yet.
+#' @param info Named list shown in the info popup of the wizard header (see
+#'   `analysis_info_button()` and `analysis_info_dialog()`): `about` (one sentence), `method`, `use_when`,
+#'   `assumptions`, `tips` (character vectors, one bullet or paragraph each)
+#'   and `references` (list of `list(label =, url =)`). Every field is
+#'   optional; an empty list hides the info button.
 #' @noRd
 Analysis <- new_class(
   "Analysis",
@@ -92,15 +97,18 @@ Analysis <- new_class(
     options_ui = class_function,
     plot_options_ui = class_function,
     run = class_function,
-    script = class_function
+    script = class_function,
+    info = class_list
   ),
   constructor = function(id, title, description, icon = "chart", roles,
                          options_ui = function(opt) NULL,
                          plot_options_ui = function(popt) NULL, run,
-                         script = function(df, name, id, roles, opts) NULL) {
+                         script = function(df, name, id, roles, opts) NULL,
+                         info = list()) {
     new_object(S7_object(), id = id, title = title, description = description,
                icon = icon, roles = roles, options_ui = options_ui,
-               plot_options_ui = plot_options_ui, run = run, script = script)
+               plot_options_ui = plot_options_ui, run = run, script = script,
+               info = info)
   },
   validator = function(self) {
     if (length(self@id) != 1L || !grepl("^[a-z][a-z0-9-]*$", self@id)) {
