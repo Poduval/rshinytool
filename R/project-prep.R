@@ -7,7 +7,7 @@
 #   project data -> type overrides -> prep steps -> type overrides -> chapter filter
 # (see `project_data()` in project-resolve.R).
 
-.prep_types <- c("filter", "compute", "transform", "bin", "merge")
+.prep_types <- c("filter", "columns", "compute", "transform", "bin", "merge")
 
 # Transformations of one numeric column, as c(op = label).
 .transform_fns <- c(
@@ -22,9 +22,9 @@
 #' One data preparation step (internal)
 #'
 #' @param type One of `.prep_types`.
-#' @param output Name of the column the step writes (unused by `filter`).
+#' @param output Name of the column the step writes (unused by `filter`, `columns`).
 #' @param params Named list, depends on `type`: `filter` holds a
-#'   `filter_to_list()`; `compute` `left`, `op`, `right`, `right_is_column`;
+#'   `filter_to_list()`; `columns` `mode` ("keep" or "drop") and `columns`; `compute` `left`, `op`, `right`, `right_is_column`;
 #'   `transform` `column`, `fn`, `digits`; `bin` `column`, `method`, `n`,
 #'   `breaks`; `merge` `column`, `from`, `to`.
 #' @noRd
@@ -38,6 +38,9 @@ PrepStep <- new_class(
 )
 
 prep_filter <- function(filter) PrepStep("filter", params = filter_to_list(filter))
+prep_columns <- function(columns, mode = "keep") {
+  PrepStep("columns", params = list(mode = mode, columns = as.character(columns)))
+}
 prep_compute <- function(output, left, op, right, right_is_column = TRUE) {
   PrepStep("compute", output, list(left = left, op = op, right = right,
                                    right_is_column = right_is_column))
@@ -104,6 +107,14 @@ step_problems <- function(step, df) {
     character()
   }
   if (step@type == "filter") return(filter_problems(filter_from_list(p), df))
+  if (step@type == "columns") {
+    if (!length(p$mode) || !p$mode %in% c("keep", "drop")) return("Choose whether to keep or drop the columns.")
+    if (!length(p$columns)) return("Choose at least one column.")
+    miss <- setdiff(p$columns, names(df))
+    if (length(miss)) return(sprintf("Variable not in the data: %s.", paste(miss, collapse = ", ")))
+    if (!any(names(df) %in% p$columns == (p$mode == "keep"))) return("It would leave no columns.")
+    return(character())
+  }
 
   out <- step@output
   if (length(out) != 1L || is.na(out) || !nzchar(trimws(out))) return("Give the new column a name.")
@@ -160,6 +171,7 @@ apply_step <- function(df, step) {
   out <- step@output
   switch(step@type,
     filter = apply_filter(df, filter_from_list(p)),
+    columns = df[names(df) %in% p$columns == (p$mode == "keep")],
     compute = {
       b <- if (isTRUE(p$right_is_column)) df[[p$right]] else p$right
       df[[out]] <- prep_compute_values(df[[p$left]], p$op, b)
@@ -218,6 +230,8 @@ describe_step <- function(step) {
   out <- step@output
   switch(step@type,
     filter = paste("Keep rows where", sub("^No filter$", "(no condition)", describe_filter(filter_from_list(p)))),
+    columns = sprintf("%s %s", if (p$mode == "keep") "Keep only the columns" else "Drop the columns",
+                      paste(p$columns, collapse = ", ")),
     compute = sprintf("%s = %s %s %s", out, p$left, c("+" = "+", "-" = "\u2212", "*" = "\u00d7", "/" = "\u00f7")[[p$op]],
                       if (isTRUE(p$right_is_column)) p$right else format(p$right)),
     transform = sprintf("%s = %s of %s", out, tolower(.transform_fns[[p$fn]]), p$column),
@@ -306,6 +320,8 @@ script_step_lines <- function(step, df) {
   out <- script_col("data", step@output)
   head <- script_comment(describe_step(step))
   body <- switch(step@type,
+    columns = return(c(head, sprintf("data <- data[%snames(data) %%in%% %s]",
+                                     if (p$mode == "keep") "" else "!", script_chr(p$columns)))),
     filter = return(c(head, grep("^# Subset:", script_filter_lines(filter_from_list(p), df, "data"),
                                  invert = TRUE, value = TRUE))),
     compute = {

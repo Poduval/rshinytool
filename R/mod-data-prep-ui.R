@@ -1,13 +1,13 @@
 # ==== Data preparation: UI ====
 # A card on the data overview page: the ordered steps (new columns,
-# transformations, bins, merged categories, row filters) and a form to add one.
+# transformations, bins, merged categories, row filters, column filters) and a form to add one.
 # Steps run on the whole dataset, before any chapter filter.
 
 mod_data_prep_ui <- function(id) {
   ns <- NS(id)
   kinds <- c("Calculate a new column" = "compute", "Transform a column" = "transform",
              "Group a number into bins" = "bin", "Merge categories" = "merge",
-             "Filter rows" = "filter")
+             "Filter rows" = "filter", "Filter columns" = "columns")
   # conditionalPanel(ns = ns) prefixes the input names itself
   cond <- function(kind) sprintf("input['kind'] == '%s'", kind)
   studio_card(
@@ -55,9 +55,14 @@ mod_data_prep_ui <- function(id) {
       conditionalPanel(cond("filter"), ns = ns,
         div(class = "filter-fields",
           uiOutput(ns("f_col_ui")), uiOutput(ns("f_op_ui")), uiOutput(ns("f_val_ui")))),
+      conditionalPanel(cond("columns"), ns = ns,
+        div(class = "filter-fields",
+          radioButtons(ns("k_mode"), "Which columns?", inline = TRUE,
+                       choices = c("Keep only the ones I choose" = "keep", "Drop the ones I choose" = "drop")),
+          uiOutput(ns("k_cols_ui")))),
       div(class = "filter-fields",
-        conditionalPanel("input['kind'] != 'filter'", ns = ns,
+        conditionalPanel("input['kind'] != 'filter' && input['kind'] != 'columns'", ns = ns,
           textInput(ns("out"), "Name of the new column", placeholder = "Leave empty to choose a name for me")),
         actionButton(ns("add"), "Add step", class = "btn btn-secondary")),
-      p(class = "muted", "Steps are saved with the project and written into the exported R script.")))
+      p(class = "muted", "Steps are saved with the project and shown in the R code.")))
 }

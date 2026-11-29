@@ -173,3 +173,21 @@ test_that("parse_numbers reads comma, semicolon and space lists", {
   expect_true(anyNA(parse_numbers("18, abc")))
   expect_length(parse_numbers(""), 0L)
 })
+
+test_that("a column filter keeps or drops columns, refuses bad input, and exports", {
+  keep <- prep_columns(c("len", "supp"), "keep")
+  drop <- prep_columns(c("other", "flag"), "drop")
+  p <- prep_project(list(keep))
+  expect_equal(names(project_data(p)), c("len", "supp"))
+  expect_equal(names(project_data(prep_project(list(drop)))), c("len", "supp", "dose", "grp3"))
+  expect_match(prep_check_add(prep_project(), prep_columns(character())), "at least one")
+  expect_match(prep_check_add(prep_project(), prep_columns("nope")), "not in the data")
+  expect_match(prep_check_add(prep_project(), prep_columns(names(prep_data()), "drop")), "no columns")
+  # a later step on a dropped column is skipped with a reason
+  p2 <- prep_project(list(prep_columns("len", "drop"), prep_transform("l", "len", "sqrt")))
+  expect_match(project_prepared(p2)$problems, "Step 2")
+  # script rebuilds the data
+  p3 <- prep_project(list(keep, drop = prep_columns("supp", "drop")))
+  expect_equal(run_script(p3)$env$data, project_data(p3))
+  expect_equal(describe_step(keep), "Keep only the columns len, supp")
+})
