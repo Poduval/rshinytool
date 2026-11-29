@@ -26,7 +26,8 @@ analysis_tests <- function() {
     plot_options_ui = function(popt) {
       tags$p(class = "muted", "Plots update with the results. No extra options for this test.")
     },
-    run = run_tests
+    run = run_tests,
+    script = script_tests
   )
 }
 

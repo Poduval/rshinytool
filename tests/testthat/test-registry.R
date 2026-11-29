@@ -47,6 +47,10 @@ test_that("every registered analysis can run on suitable sample data", {
     res <- a@run(case[[1]], case[[2]], case[[3]])
     expect_true(S7::S7_inherits(res, AnalysisResult), info = a@id)
     expect_gt(length(res@methods), 0L)   # every analysis describes what it did
+    code <- a@script(case[[1]], "dat", "r1", case[[2]], case[[3]])   # ... and can export R code
+    expect_type(code, "character")
+    expect_no_error(parse(text = code))
+    expect_true(any(grepl("^r1 <-|^r1_", code)), info = a@id)
     expect_gt(length(res@tables), 0L)
     expect_gt(length(res@plots), 0L)
     expect_true(nzchar(res@summary))

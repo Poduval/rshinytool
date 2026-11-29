@@ -22,7 +22,8 @@ analysis_regression <- function() {
     plot_options_ui = function(popt) {
       tags$p(class = "muted", "Plots depend on the mode: scatter matrix and heatmap, or fit and diagnostics.")
     },
-    run = run_regression
+    run = run_regression,
+    script = script_regression
   )
 }
 

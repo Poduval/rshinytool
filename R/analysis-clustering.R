@@ -21,7 +21,8 @@ analysis_clustering <- function() {
     plot_options_ui = function(popt) {
       tags$p(class = "muted", "With more than two variables the scatter shows the first two principal components.")
     },
-    run = run_clustering
+    run = run_clustering,
+    script = script_clustering
   )
 }
 

@@ -26,7 +26,8 @@ analysis_descriptives <- function() {
         checkboxInput(popt("density"), "Overlay density curve", FALSE)
       )
     },
-    run = run_descriptives
+    run = run_descriptives,
+    script = script_descriptives
   )
 }
 

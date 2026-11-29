@@ -74,6 +74,12 @@ AnalysisResult <- new_class(
 #' @param plot_options_ui `function(popt)`; same idea, values arrive as
 #'   `popts$name` in plot functions.
 #' @param run `function(data, roles, opts)` returning an `AnalysisResult`.
+#' @param script `function(df, name, id, roles, opts)` returning the lines of
+#'   plain base-R code that reproduces the analysis for the script export:
+#'   `df` is the chapter's typed data, `name` the variable holding it in the
+#'   script, `id` (`"r3"`) the variable the main result must be assigned to.
+#'   Build every literal with `script_str()` / `script_chr()` / `script_num()`
+#'   (user text must never become code). `NULL` means no script yet.
 #' @noRd
 Analysis <- new_class(
   "Analysis",
@@ -85,14 +91,16 @@ Analysis <- new_class(
     roles = class_list,
     options_ui = class_function,
     plot_options_ui = class_function,
-    run = class_function
+    run = class_function,
+    script = class_function
   ),
   constructor = function(id, title, description, icon = "chart", roles,
                          options_ui = function(opt) NULL,
-                         plot_options_ui = function(popt) NULL, run) {
+                         plot_options_ui = function(popt) NULL, run,
+                         script = function(df, name, id, roles, opts) NULL) {
     new_object(S7_object(), id = id, title = title, description = description,
                icon = icon, roles = roles, options_ui = options_ui,
-               plot_options_ui = plot_options_ui, run = run)
+               plot_options_ui = plot_options_ui, run = run, script = script)
   },
   validator = function(self) {
     if (length(self@id) != 1L || !grepl("^[a-z][a-z0-9-]*$", self@id)) {

@@ -21,7 +21,8 @@ analysis_anova <- function() {
     plot_options_ui = function(popt) {
       tags$p(class = "muted", "Boxplot, means, Tukey and residual plots are produced automatically.")
     },
-    run = run_anova
+    run = run_anova,
+    script = script_anova
   )
 }
 
