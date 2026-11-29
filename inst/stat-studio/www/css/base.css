@@ -1,0 +1,64 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 var(--font);
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
+}
+h1, h2, h3 { margin: 0; line-height: 1.2; letter-spacing: -.01em; color: var(--text); }
+h1 { font-size: 1.75rem; font-weight: 700; }
+h2 { font-size: 1.25rem; font-weight: 650; }
+h3 { font-size: 1rem; font-weight: 650; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: var(--accent); }
+.icon { flex: none; vertical-align: middle; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.skip-link { position: absolute; left: -999px; top: 8px; background: var(--accent); color: var(--accent-contrast); padding: 8px 12px; border-radius: 8px; z-index: 100; }
+.skip-link:focus { left: 8px; }
+
+/* Buttons */
+.btn, .btn-link, .icon-btn, .action-button {
+  display: inline-flex; align-items: center; gap: 8px; border: 1px solid transparent;
+  background: none; border-radius: 10px; font-weight: 600; transition: background .15s var(--ease), box-shadow .15s var(--ease), transform .1s var(--ease);
+}
+.btn { padding: 10px 16px; }
+.btn-primary { background: var(--accent); color: var(--accent-contrast); box-shadow: var(--shadow-sm); }
+.btn-primary:hover { background: var(--accent-600); }
+.btn-secondary { background: var(--surface); border-color: var(--border-strong); color: var(--text-2); }
+.btn-secondary:hover { background: var(--surface-2); }
+.btn:active { transform: translateY(1px); }
+.btn-link { padding: 4px 6px; color: var(--accent); font-weight: 600; font-size: .9rem; text-decoration: none; }
+.btn-link:hover { background: var(--accent-soft); }
+.icon-btn { width: 38px; height: 38px; justify-content: center; border-color: var(--border); background: var(--surface); color: var(--text-2); }
+.icon-btn:hover { background: var(--surface-2); }
+
+/* Form controls (no Bootstrap: Shiny inputs are styled here) */
+.form-group, .shiny-input-container { margin: 0 0 16px; width: 100%; max-width: none; }
+.control-label, .shiny-input-container > label { display: block; font-weight: 600; font-size: .875rem; color: var(--text-2); margin-bottom: 6px; }
+select.form-control, input.form-control, input[type=number], input[type=text], input[type=search], select {
+  width: 100%; padding: 9px 12px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--surface);
+  color: var(--text); font: inherit; transition: border-color .15s, box-shadow .15s;
+}
+select.form-control:focus, input:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.checkbox, .radio { margin: 6px 0; }
+.checkbox label, .radio label, .radio-inline, .checkbox-inline { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; cursor: pointer; color: var(--text); }
+input[type=checkbox], input[type=radio] { width: 17px; height: 17px; accent-color: var(--accent); margin: 0; }
+.shiny-options-group { display: flex; flex-direction: column; gap: 2px; }
+.radio-inline, .shiny-input-radiogroup.shiny-input-container-inline .shiny-options-group { flex-direction: row; flex-wrap: wrap; gap: 4px 18px; }
+.shiny-input-container-inline > label { display: block; }
+.irs--shiny .irs-bar, .irs--shiny .irs-handle { background: var(--accent); border-color: var(--accent); }
+.irs--shiny .irs-from, .irs--shiny .irs-to, .irs--shiny .irs-single { background: var(--accent); }
+.irs--shiny .irs-line { background: var(--surface-2); border-color: var(--border); }
+.irs--shiny .irs-min, .irs--shiny .irs-max { background: var(--surface-2); color: var(--muted); }
+.irs--shiny .irs-grid-text { color: var(--muted); }
+
+/* Skeleton while Shiny recalculates */
+.recalculating { opacity: .55; transition: opacity .2s; }
+.shiny-output-error { color: var(--danger); padding: 12px; }
+.shiny-output-error-validation { color: var(--muted); }
+.shiny-notification, #shiny-disconnected-overlay { font-family: var(--font); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

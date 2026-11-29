@@ -7,3 +7,5 @@
 ^CLAUDE\.md$
 ^dev$
 ^\.github$
+^\.DS_Store$
+^man/figures$

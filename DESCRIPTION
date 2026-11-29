@@ -1,19 +1,27 @@
-Package: rshinytool
-Title: Shiny Tools for Statistical Analysis Without Coding
-Version: 0.1.0
+Package: statstudio
+Title: Statistical Analysis Without Coding
+Version: 0.1.0.9000
 Authors@R: 
     person(given = "Rakesh",
            family = "Poduval",
            role = c("aut", "cre"),
            email = "poduval.rakesh@icloud.com")
-Description: A collection of ready-to-run 'shiny' applications for
-    statistical analysis that require no coding from the end user.
+Description: 'Stat Studio', a no-code statistical workbench built with 'shiny'.
+    Upload a data set, then run descriptive statistics, hypothesis tests, ANOVA,
+    correlation and regression, or k-means clustering through guided
+    drag-and-drop wizards. Everything runs locally in R.
 License: GPL-2
 Depends:
     R (>= 4.1.0)
 Imports:
     S7 (>= 0.2.0),
-    shiny
+    graphics,
+    grDevices,
+    jsonlite,
+    shiny,
+    stats,
+    tools,
+    utils
 Suggests: 
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
