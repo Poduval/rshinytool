@@ -9,6 +9,8 @@ Every analysis you run lands in a **project**. A project is one data set plus an
 
 ## Chapters
 
+When a chapter contains two or more p-values (for example several hypothesis tests and an ANOVA), a **Multiple testing in this chapter** card appears above the results. It says how many false positives you should expect by chance and lists every p-value with its adjusted value (Holm by default; Bonferroni or Benjamini-Hochberg can be chosen). The exported report includes the same table.
+
 * Add, rename, reorder, duplicate and delete chapters from the outline.
 * **Duplicate** a chapter, change its filter, and you can compare two subsets side by side with identical analyses.
 * Items (analyses and notes) can be moved up and down, moved to another chapter, edited and deleted. A moved item uses the rows of its new chapter.
