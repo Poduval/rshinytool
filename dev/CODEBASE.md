@@ -1,6 +1,6 @@
 # Codebase map
 
-How the R code, the bundled front end and the tests of **rshinytool** fit together. Read this before changing code: it tells you which files move together and what to re-check afterwards.
+How the R code, the bundled front end and the tests of **statstudio** fit together. Read this before changing code: it tells you which files move together and what to re-check afterwards.
 
 Diagrams are Mermaid (rendered by GitHub and most editors). `CLAUDE.md` has the commands and rules; this file explains the *structure*.
 
@@ -15,9 +15,9 @@ The package ships one Shiny app, **Stat Studio**. All app code is package code i
 ```mermaid
 flowchart LR
   U([User]) -->|"statStudio()"| L["R/stat-studio.R<br/>statStudio()"]
-  L -->|"run_app(StatStudioTool())"| T["R/shiny-tool.R<br/>S7: ShinyTool, StatStudioTool, run_app()"]
+  L -->|"run_app(StatStudioApp())"| T["R/studio-class.R<br/>S7: StudioApp, StatStudioApp, run_app()"]
   T -->|"system.file('stat-studio') + runApp()"| W["inst/stat-studio/app.R<br/>thin wrapper"]
-  W -->|"rshinytool:::studio_app()"| A["R/studio-app.R<br/>studio_app()"]
+  W -->|"statstudio:::studio_app()"| A["R/studio-app.R<br/>studio_app()"]
   A --> UI["studio_ui()<br/>R/studio-ui.R"]
   A --> SV["studio_server()<br/>R/studio-server.R"]
   A -.->|"addResourcePath('studio')"| WWW["inst/stat-studio/www/<br/>css/ + js/"]
@@ -40,7 +40,11 @@ flowchart TB
   end
   subgraph mods["Modules: mod-NAME-ui / mod-NAME-server"]
     direction LR
-    m1[landing] --- m2[data-overview] --- m3[hub] --- m4["wizard (+ -results)"]
+    m1[landing] --- m2[data-overview] --- m3[project] --- m5[hub] --- m4["wizard (+ -results)"]
+  end
+  subgraph proj["Project document: project-* (pure R)"]
+    direction LR
+    p1[project-model] --- p2[project-filter] --- p3[project-resolve] --- p4[project-io]
   end
   subgraph ana["Per analysis: one trio"]
     direction LR
@@ -51,6 +55,7 @@ flowchart TB
     c1["core-data-import / -data-profile"] --- c2["core-validate"] --- c3["core-results"] --- c4["core-plot-theme"] --- c5["ui-components / ui-icons"]
   end
   shell --> mods --> ana --> shared
+  mods --> proj
   shell --> shared
   mods --> shared
 ```
@@ -59,9 +64,10 @@ Arrows mean "may depend on". Never point the other way (e.g. a `calc-` file must
 
 | Prefix | Files | Responsibility |
 |---|---|---|
-| (none) | `shiny-tool.R`, `stat-studio.R`, `rshinytool-package.R` | Exported surface: S7 `ShinyTool`/`StatStudioTool`, `run_app()` generic, `statStudio()`, package imports and `.onLoad`. |
+| (none) | `studio-class.R`, `stat-studio.R`, `statstudio-package.R` | Exported surface: S7 `StudioApp`/`StatStudioApp`, `run_app()` generic, `statStudio()`, package imports and `.onLoad`. |
 | `studio-` | `ui`, `server`, `app`, `state`, `contract`, `registry` | Page skeleton, router, app object, shared state, extension contract (S7 classes), analysis list. |
-| `mod-` | `landing`, `data-overview`, `hub`, `wizard` (`-ui`, `-server`, `-results`) | One Shiny module per screen. UI and server in separate files, coupled only by `id` and arguments. |
+| `project-` | `model`, `filter`, `resolve`, `io` | The project document (`Project` > `Chapter` > `Item`), structured row filters, item -> result resolver with cache keys, `.ssproj` save/load. No Shiny. |
+| `mod-` | `landing`, `data-overview`, `project`, `hub`, `wizard` (`-ui`, `-server`, `-results`) | One Shiny module per screen. UI and server in separate files, coupled only by `id` and arguments. |
 | `analysis-` | `descriptives`, `tests`, `anova`, `regression`, `clustering` | The `Analysis` spec: roles, options UI, plot-options UI, and a `run_*()` that glues calc + plot into an `AnalysisResult`. |
 | `calc-` | same five | Pure statistics. No Shiny. Raise readable `stop(call. = FALSE)` errors. |
 | `plot-` | same five | Base-graphics functions `function(result, popts)`. |
@@ -76,15 +82,17 @@ Arrows mean "may depend on". Never point the other way (e.g. a `calc-` file must
 
 ```mermaid
 flowchart TB
-  SS["studio_server()"] --> ST[("studio_state()<br/>rv: raw, name, overrides, view<br/>data(): typed reactive")]
+  SS["studio_server()"] --> ST[("studio_state()<br/>rv: project, data, active, view, reset, edit<br/>data(), chapter_data(): reactives; result cache")]
   SS --> ROUTER{{"router<br/>observeEvent(input$studio_nav)"}}
   SS --> LAND["mod_landing_server('landing')"]
   SS --> OV["mod_data_overview_server('overview')"]
   SS --> HUB["mod_hub_server('hub')"]
+  SS --> PRJ["mod_project_server('project')"]
   SS --> WIZ["mod_wizard_server('wiz_ID', analysis, state)<br/>one per registry entry, made with lapply"]
 
   LAND -->|"state$set_data()"| ST
   OV -->|"state$set_override()"| ST
+  PRJ -->|"edit chapters / items"| ST
   HUB -.->|"cards send studio_nav = wiz-ID"| ROUTER
   ROUTER -->|"state$go(view)"| ST
   ST -->|"state$data()"| OV
@@ -94,8 +102,8 @@ flowchart TB
 
 Routing rules (`studio-server.R`, `studio-state.R`):
 
-- Views are `landing`, `overview`, `hub` and `wiz-<analysis id>`; `studio_views()` builds the list from the registry.
-- The client *asks* for a view (`studio_nav`); the server *decides*. Without data, `overview`, `hub` and `wiz-*` bounce to `landing` with a toast.
+- Views are `landing`, `overview`, `project`, `hub` and `wiz-<analysis id>`; `studio_views()` builds the list from the registry.
+- The client *asks* for a view (`studio_nav`); the server *decides*. Without data, `overview`, `project`, `hub` and `wiz-*` bounce to `landing` with a toast.
 - Changing the dataset or a type override sends `studio:reset`, which clears wizard slots on the client and resets each wizard on the server.
 
 ---
@@ -211,6 +219,7 @@ The server and the browser only talk through a few names. Renaming either side b
 | JS -> R | `data-roles-input` on the wizard root | `<ns>-roles` | `mod-wizard-ui.R` | `www/js/dnd.js` |
 | R -> JS | `session$sendCustomMessage` | `studio:view` | `studio-server.R` | `studio.js` |
 | R -> JS | same | `studio:reset` | `studio-server.R` | `studio.js` (re-dispatched as a DOM event for `dnd.js`, `wizard.js`) |
+| R -> JS | same | `studio:set-roles` | `mod-wizard-server.R` (restores roles when editing an item) | `dnd.js` |
 | R -> JS | same | `studio:step` | `mod-wizard-server.R` | `wizard.js` |
 | R -> JS | `studio_toast()` | `studio:toast` | `ui-components.R` | `studio.js` |
 
@@ -220,7 +229,7 @@ Asset registration: the CSS/JS file lists live in `.studio_css` and `.studio_js`
 flowchart LR
   subgraph css["www/css (load order)"]
     direction LR
-    c1[tokens] --> c2[base] --> c3[layout] --> c4[components] --> c5[wizard] --> c6[results] --> c7[dark]
+    c1[tokens] --> c2[base] --> c3[layout] --> c4[components] --> c5[wizard] --> c6[results] --> c7[project] --> c8[dark]
   end
   subgraph js["www/js"]
     direction LR
@@ -250,7 +259,7 @@ flowchart LR
 | A custom message or input name | both sides in section 6 |
 | A `mod-X-ui.R` id or output id | the same module's `-server.R` (and `testServer` calls in `test-studio-app.R`) |
 | `studio-ui.R` css/js lists | files in `inst/stat-studio/www/` |
-| Roxygen on an exported object (`shiny-tool.R`, `stat-studio.R`) | run `devtools::document()`; `man/` and `NAMESPACE` are generated, never hand-edit; `test-apps.R`, `test-s7.R` |
+| Roxygen on an exported object (`studio-class.R`, `stat-studio.R`) | run `devtools::document()`; `man/` and `NAMESPACE` are generated, never hand-edit; `test-apps.R`, `test-s7.R` |
 | Package version | `DESCRIPTION` + `NEWS.md` together (`/release-package`) |
 | UI or CSS visible in the app | `man/figures/*.png` and README (`/update-screenshots`) |
 | Any file added, moved or removed in `R/` | this file, `CLAUDE.md` layout table, then `/check-package` |
@@ -263,9 +272,11 @@ flowchart LR
 
 | Test file | Covers | Touches |
 |---|---|---|
-| `test-apps.R` | Launcher exported, `inst/stat-studio` exists with `app.R` and assets, app object builds, only one app dir | `stat-studio.R`, `shiny-tool.R`, `studio-app.R`, `inst/` |
-| `test-s7.R` | `ShinyTool` validation, `format`/`print`, `run_app` error | `shiny-tool.R` |
+| `test-apps.R` | Launcher exported, `inst/stat-studio` exists with `app.R` and assets, app object builds, only one app dir | `stat-studio.R`, `studio-class.R`, `studio-app.R`, `inst/` |
+| `test-s7.R` | `StudioApp` validation, `format`/`print`, `run_app` error | `studio-class.R` |
 | `test-core.R` | Upload sniffing, type detection/overrides/profile, `validate_roles`, formatting and seed helpers | `core-*.R` |
+| `test-project.R`, `test-project-io.R` | Project model edits, filters, resolver/cache keys, `.ssproj` round trip | `project-*.R` |
+| `test-studio-project.R` | State/project behaviour: dataset -> project, overrides reset views | `studio-state.R`, `mod-project-*.R` |
 | `test-registry.R` | Registry satisfies the contract, bad ids/roles rejected, every analysis runs on sample data | `studio-contract.R`, `studio-registry.R`, `analysis-*.R` |
 | `test-calc.R` | Engines match direct base-R calls | `calc-*.R` |
 | `test-plots.R` | Every plot of every analysis draws and restores `par()` | `plot-*.R`, `core-plot-theme.R` |
@@ -281,7 +292,7 @@ flowchart LR
 | `DESCRIPTION`, `NEWS.md` | Version and changelog; change together. New dependencies go in `Imports` and `renv.lock`. |
 | `.Rbuildignore` | Dev-only files that must stay out of the tarball (`dev` (holds this file), `.github`, `renv`, `.claude`, `CLAUDE.md`, ...). |
 | `.claude/rules/` | Path-scoped rules: `r-style.md`, `shiny-apps.md`, `packaging.md`. |
-| `.claude/skills/` | `add-analysis`, `add-module`, `add-frontend-asset`, `check-package`, `release-package`, `update-screenshots`. |
+| `.claude/skills/` | `add-analysis`, `add-module`, `add-frontend-asset`, `check-package`, `commit-by-topic`, `release-package`, `update-screenshots`. |
 | `dev/build.R` | Manual build/check script, not part of the package. |
 | `.github/workflows/` | R-CMD-check CI. |
 
