@@ -91,7 +91,7 @@ calc_anova <- function(data, response, factors, interaction = FALSE,
     kruskal <- tryCatch(stats::kruskal.test(d[[response]] ~ d[[factors]]), error = function(e) NULL)
   }
   list(fit = fit, data = d, response = response, factors = factors, anova = at,
-       p_first = at_raw_p[1], means = means, assumptions = assump_tab, tukey = tukey,
+       p_first = at_raw_p[1], term_p = stats::setNames(at_raw_p, at$Term)[!is.na(at_raw_p)], means = means, assumptions = assump_tab, tukey = tukey,
        kruskal = kruskal, alpha = alpha, group = grp,
        pairwise = pairwise, posthoc_method = if (posthoc) posthoc_method else NULL,
        adjust = adjust)

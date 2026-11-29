@@ -45,6 +45,10 @@ RoleSpec <- new_class(
 #'   (test used, options, sample size, significance level), written from the
 #'   actual run. Shown as copyable text and collected in the report's methods
 #'   section; leave empty if an analysis has nothing to say.
+#' @param pvalues Named numeric vector of the p-values this result tests
+#'   (names say what each one tests), for the chapter-level multiple-testing
+#'   summary (`project-family.R`). Leave empty for analyses that do not test
+#'   hypotheses. Raw, unadjusted values.
 #' @noRd
 AnalysisResult <- new_class(
   "AnalysisResult",
@@ -54,12 +58,15 @@ AnalysisResult <- new_class(
     notes = class_character,
     summary = class_character,
     payload = class_list,
-    methods = class_character
+    methods = class_character,
+    pvalues = S7::class_numeric
   ),
   constructor = function(tables = list(), plots = list(), notes = character(),
-                         summary = "", payload = list(), methods = character()) {
+                         summary = "", payload = list(), methods = character(),
+                         pvalues = numeric()) {
     new_object(S7_object(), tables = tables, plots = plots, notes = notes,
-               summary = summary, payload = payload, methods = methods)
+               summary = summary, payload = payload, methods = methods,
+               pvalues = pvalues)
   }
 )
 

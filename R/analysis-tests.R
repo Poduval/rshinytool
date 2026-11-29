@@ -66,7 +66,14 @@ run_tests <- function(data, roles, opts) {
     "an effect")
   AnalysisResult(tables = tables, plots = plots, notes = notes,
                  summary = interpret_p(res$test$p.value, 1 - conf, what),
-                 payload = list(res = res), methods = methods_test(res, conf))
+                 payload = list(res = res), methods = methods_test(res, conf),
+                 pvalues = stats::setNames(res$test$p.value, test_label(res)))
+}
+
+# What a single test tests, for the chapter-level p-value list.
+test_label <- function(res) {
+  sprintf("%s: %s", trimws(res$test$method),
+          paste(c(res$x, if (length(res$y)) paste("by", res$y)), collapse = " "))
 }
 
 # One test run for several first variables, with adjusted p-values.
@@ -90,7 +97,9 @@ run_tests_multi <- function(xs, args, conf, adjust) {
     n_sig, length(res$x), res$alpha, adjust_label(adjust), sum(res$pvals < res$alpha))
   AnalysisResult(tables = tables, plots = list("Adjusted p-values" = plot_test_main),
                  notes = notes, summary = summary, payload = list(res = res),
-                 methods = methods_test_multi(res, conf))
+                 methods = methods_test_multi(res, conf),
+                 pvalues = stats::setNames(res$pvals, sprintf("%s: %s%s", trimws(res$method), res$x,
+                                          if (length(res$y)) paste(" by", res$y) else "")))
 }
 
 methods_test <- function(res, conf) {

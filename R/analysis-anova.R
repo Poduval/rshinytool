@@ -74,8 +74,15 @@ run_anova <- function(data, roles, opts) {
     notes = notes,
     methods = methods_anova(res),
     summary = interpret_p(res$p_first, alpha, sprintf("differing means across %s", role_vars(roles, "factors")[1])),
-    payload = list(res = res)
+    payload = list(res = res),
+    pvalues = anova_pvalues(res)
   )
+}
+
+# The F-test p-value of every model term (the residual row has none).
+anova_pvalues <- function(res) {
+  p <- res$term_p
+  stats::setNames(unname(p), sprintf("ANOVA: %s", names(p)))
 }
 
 posthoc_title <- function(res) {
