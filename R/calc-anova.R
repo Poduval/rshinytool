@@ -6,11 +6,19 @@
 #' @param response Numeric response.
 #' @param factors One or two categorical factors.
 #' @param interaction Include the interaction (two factors only).
-#' @param posthoc Compute Tukey HSD.
+#' @param posthoc Compute post-hoc pairwise comparisons.
+#' @param posthoc_method `"tukey"` (Tukey HSD), `"t"` (pairwise t-tests with
+#'   pooled SD) or `"wilcox"` (pairwise Wilcoxon rank-sum tests). The last two
+#'   compare each factor's levels on its own (main effects only).
+#' @param adjust `stats::p.adjust` method for `"t"` / `"wilcox"` (Tukey has its
+#'   own adjustment).
 #' @param alpha Significance level (Tukey uses `1 - alpha` confidence).
 #' @noRd
 calc_anova <- function(data, response, factors, interaction = FALSE,
-                       posthoc = TRUE, alpha = 0.05) {
+                       posthoc = TRUE, alpha = 0.05,
+                       posthoc_method = "tukey", adjust = "holm") {
+  posthoc_method <- if (posthoc_method %in% c("tukey", "t", "wilcox")) posthoc_method else "tukey"
+  adjust <- adjust_method(adjust)
   if (length(factors) > 2L) stop("Choose at most 2 factors.", call. = FALSE)
   d <- stats::na.omit(data[c(response, factors)])
   d[factors] <- lapply(d[factors], droplevels)
@@ -60,7 +68,13 @@ calc_anova <- function(data, response, factors, interaction = FALSE,
   }
 
   tukey <- NULL
-  if (posthoc) {
+  pairwise <- NULL
+  if (posthoc && posthoc_method != "tukey") {
+    pairwise <- tryCatch(do.call(rbind, lapply(factors, function(f) {
+      pairwise_table(d[[response]], d[[f]], posthoc_method, adjust, term = f)
+    })), error = function(e) NULL)
+  }
+  if (posthoc && posthoc_method == "tukey") {
     tk <- tryCatch(stats::TukeyHSD(fit, conf.level = 1 - alpha), error = function(e) NULL)
     if (!is.null(tk)) {
       tukey <- do.call(rbind, lapply(names(tk), function(term) {
@@ -78,5 +92,7 @@ calc_anova <- function(data, response, factors, interaction = FALSE,
   }
   list(fit = fit, data = d, response = response, factors = factors, anova = at,
        p_first = at_raw_p[1], means = means, assumptions = assump_tab, tukey = tukey,
-       kruskal = kruskal, alpha = alpha, group = grp)
+       kruskal = kruskal, alpha = alpha, group = grp,
+       pairwise = pairwise, posthoc_method = if (posthoc) posthoc_method else NULL,
+       adjust = adjust)
 }

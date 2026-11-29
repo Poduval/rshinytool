@@ -35,19 +35,21 @@ plot_anova_means <- function(result, popts) {
 
 plot_anova_tukey <- function(result, popts) {
   r <- result@payload$res
-  tk <- r$tukey
+  tk <- if (!is.null(r$pairwise)) r$pairwise else r$tukey
   if (is.null(tk)) return(plot_message("Post-hoc comparisons were not requested."))
   tk <- tk[tk$Term == tk$Term[1], , drop = FALSE]
   k <- nrow(tk)
+  has_ci <- all(c("Lower", "Upper") %in% names(tk))
   local_studio_par(mar = c(4.4, max(8, 0.55 * max(nchar(tk$Comparison))), 2.4, 1))
   sig <- tk$`p adj` < r$alpha
-  graphics::plot(tk$Difference, seq_len(k), xlim = range(c(tk$Lower, tk$Upper, 0)),
-                 ylim = c(0.5, k + 0.5), yaxt = "n", ylab = "", pch = 19, cex = 1.4,
-                 col = ifelse(sig, studio_palette(4)[4], studio_palette(1)),
-                 xlab = "Difference in means",
-                 main = sprintf("Tukey HSD, %g%% family-wise confidence", 100 * (1 - r$alpha)))
-  graphics::segments(tk$Lower, seq_len(k), tk$Upper, seq_len(k), lwd = 2.5,
-                     col = ifelse(sig, studio_palette(4)[4], studio_palette(1)))
+  cols <- ifelse(sig, studio_palette(4)[4], studio_palette(1))
+  xr <- if (has_ci) range(c(tk$Lower, tk$Upper, 0)) else range(c(tk$Difference, 0))
+  ttl <- if (has_ci) sprintf("Tukey HSD, %g%% family-wise confidence", 100 * (1 - r$alpha))
+         else sprintf("%s, %s-adjusted (red: p < %g)", posthoc_title(r), adjust_label(r$adjust), r$alpha)
+  graphics::plot(tk$Difference, seq_len(k), xlim = xr, ylim = c(0.5, k + 0.5), yaxt = "n",
+                 ylab = "", pch = 19, cex = 1.4, col = cols, xlab = "Difference in means",
+                 main = ttl, cex.main = if (has_ci) 1.2 else 0.95)
+  if (has_ci) graphics::segments(tk$Lower, seq_len(k), tk$Upper, seq_len(k), lwd = 2.5, col = cols)
   graphics::axis(2, at = seq_len(k), labels = tk$Comparison, las = 1, cex.axis = 0.85)
   graphics::abline(v = 0, lty = 2, col = "#334155")
 }
