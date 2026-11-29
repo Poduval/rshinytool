@@ -10,6 +10,8 @@ Description: 'STATS Studio', a no-code statistical workbench built with 'shiny'.
     Upload a data set, then run descriptive statistics, hypothesis tests, ANOVA,
     correlation and regression, or k-means clustering through guided
     drag-and-drop wizards. Everything runs locally in R.
+URL: https://poduval.github.io/statstudio/, https://github.com/Poduval/statstudio
+BugReports: https://github.com/Poduval/statstudio/issues
 License: GPL-2
 Depends:
     R (>= 4.1.0)

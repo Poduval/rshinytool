@@ -1,0 +1,47 @@
+url: https://poduval.github.io/statstudio/
+
+template:
+  bootstrap: 5
+  bslib:
+    primary: "#4f46e5"
+    base_font: {google: "Inter"}
+    heading_font: {google: "Inter"}
+
+development:
+  mode: auto
+
+home:
+  title: "statstudio: statistical analysis without coding"
+  description: >
+    A no-code, drag-and-drop statistical workbench built with Shiny.
+    Upload data, run tests, ANOVA, regression and clustering, and export a
+    report or a reproducible R script.
+
+navbar:
+  structure:
+    left: [intro, reference, articles, news]
+    right: [search, github]
+  components:
+    intro:
+      text: Get started
+      href: articles/getting-started.html
+
+articles:
+  - title: Using STATS Studio
+    contents:
+      - "articles/getting-started"
+      - "articles/analyses"
+      - "articles/projects-and-export"
+      - "articles/reproducibility"
+
+reference:
+  - title: Launch the app
+    desc: Everything most people need is this one function.
+    contents:
+      - statStudio
+  - title: Extending the app
+    desc: The S7 classes behind the launcher, for building your own app on the same pattern.
+    contents:
+      - StudioApp
+      - StatStudioApp
+      - run_app

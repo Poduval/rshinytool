@@ -9,3 +9,7 @@
 ^\.github$
 ^\.DS_Store$
 ^man/figures$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
+^vignettes/articles$
