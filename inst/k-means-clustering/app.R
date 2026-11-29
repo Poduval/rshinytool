@@ -28,8 +28,9 @@ server <- function(input, output, session) {
   })
   
   output$plot1 <- renderPlot({
-    palette(c("#E41A1C", "#377EB8", "#4DAF4A", "#984EA3",
+    old_palette <- palette(c("#E41A1C", "#377EB8", "#4DAF4A", "#984EA3",
               "#FF7F00", "#FFFF33", "#A65628", "#F781BF", "#999999"))
+    on.exit(palette(old_palette), add = TRUE)
     
     par(mar = c(5.1, 4.1, 0, 1))
     plot(selectedData(),
