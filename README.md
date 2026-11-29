@@ -50,30 +50,54 @@ STATS Studio is meant for **basic, routine analyses**. It is not a replacement f
 | Correlation & regression | `cor`, `cor.test`, `lm` |
 | Clustering | `kmeans` |
 
-The R side depends only on `shiny` and `S7`; all analysis uses base R. The interface is plain HTML/CSS/JavaScript bundled in the package, so it works offline.
+## Requirements
+
+| Requirement | Version / note |
+|---|---|
+| **R** | 4.1.0 or newer (developed on 4.5.0) |
+| **[shiny](https://CRAN.R-project.org/package=shiny)** | web app framework |
+| **[S7](https://CRAN.R-project.org/package=S7)** | 0.2.0 or newer, object system |
+| **[jsonlite](https://CRAN.R-project.org/package=jsonlite)** | project files (`.ssproj`) |
+| Base R packages | `stats`, `graphics`, `grDevices`, `tools`, `utils` (ship with R) |
+| A web browser | the interface runs in your browser, no internet connection needed |
+
+All statistical analysis uses base R; there are no other R dependencies. The interface is plain HTML/CSS/JavaScript bundled in the package, so it works offline. `testthat` (>= 3.0.0) is only needed to run the tests.
 
 ## Installation
 
+1. Install [R](https://cran.r-project.org/) (4.1.0 or newer). An IDE such as RStudio or Positron is optional.
+2. Start R and install the package from GitHub (this also installs `shiny`, `S7` and `jsonlite` from CRAN if missing):
+
 ```r
+install.packages("remotes")   # once, if you don't have it
 remotes::install_github("Poduval/statstudio")
 ```
 
-Or from a release tarball (download from GitHub Releases):
+Alternatively, install from a release tarball downloaded from GitHub Releases:
 
 ```r
 install.packages("statstudio_0.1.0.tar.gz", repos = NULL, type = "source")
 ```
 
-## Usage
+Or from a local clone of the repository:
 
-Start R (or RStudio / Positron), then launch the app from the console:
+```r
+install.packages("devtools")  # once
+devtools::install("path/to/statstudio")
+```
+
+## Launching the app
+
+Start R (or RStudio / Positron), then run:
 
 ```r
 library(statstudio)
 statStudio()   # or statstudio::statStudio()
 ```
 
-The app opens in your browser (or the RStudio viewer) and runs locally. From there, everything is done in the UI: upload data, pick an analysis, drag variables into slots and read the results. Stop the app by interrupting the R console (Esc / Ctrl+C) or closing the R session.
+The app opens in your browser (or the RStudio viewer) and runs locally on your computer. From there, everything is done in the UI: upload data, pick an analysis, drag variables into slots and read the results. Stop the app by interrupting the R console (Esc / Ctrl+C) or closing the R session.
+
+If the browser does not open automatically, copy the address printed in the console (e.g. `http://127.0.0.1:1234`) into your browser.
 
 ## Extending
 
