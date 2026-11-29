@@ -38,7 +38,7 @@ Add a free-text note to a chapter to record a decision or an interpretation. Not
 
 ## Save and reopen
 
-Projects are saved automatically on your computer and listed on the home page (**Projects**). Start a new one with **New project**: give it a name, then upload data or pick a sample.
+Projects are saved automatically on your computer and listed on the home page (**Projects**). Start a new one with **New project**: give it a name, then upload data, pick a sample, or choose one of the 41 example data sets from the **Data library**.
 
 All saving and exporting is done from a project's card on the home page.
 

@@ -28,7 +28,9 @@ The app opens in your browser (or the RStudio / Positron viewer). Stop it by pre
 
 ## 1. Load data
 
-Start from the home page with **New project**: name it, then drop in your own file, or try one of four built-in samples (`iris`, `mtcars`, `ToothGrowth`, `PlantGrowth`) to explore the app first.
+Start from the home page with **New project**: name it, then drop in your own file, or try one of four built-in samples (`iris`, `mtcars`, `ToothGrowth`, `PlantGrowth`) to explore the app first. The **Browse example data** button on the home page (and the link on the New project page) opens the **Data library**: 41 classic data sets that ship with R (`datasets`, `MASS`, `survival`) with a description, size, missing values and the methods each suits. Search, filter by field and press **Start project**.
+
+![The Data library lists example data sets and what each is good for.](images/data-library.png)
 
 ![The home page: a short guide, your projects and the New project button.](images/landing-light.png)
 

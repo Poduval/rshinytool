@@ -17,6 +17,10 @@ STATS Studio is meant for **basic, routine analyses**. It is not a replacement f
 
 **1. Start a project.** The home page lists your projects and explains the workflow; every export (report, R code, data, a project folder) is made from a project's card. Click **New project**, name it, then drop in a CSV/TSV/TXT file or try a built-in sample. Import settings cover delimiter and decimal mark.
 
+No data at hand? Open the **Data library** (from the home page or the New project page): 41 classic example data sets from R's `datasets`, `MASS` and `survival` packages, each with a description, size, share of missing values and the methods it suits. Search, filter by field and press **Start project**.
+
+![Data library: searchable example data sets](man/figures/09-data-library.png)
+
 ![New project: name it and add data](man/figures/08-new-project.png)
 
 **2. Check how it was read.** See row/column counts, detected types, missing values and a preview. Change a column's type if the guess was wrong.
