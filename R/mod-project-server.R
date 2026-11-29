@@ -6,7 +6,7 @@
 filter_op_choices <- function(type) {
   miss <- c("is missing" = "is_na", "is not missing" = "not_na")
   if (type == "numeric") {
-    c("=" = "==", "≠" = "!=", "<" = "<", "≤" = "<=", ">" = ">", "≥" = ">=", missing)
+    c("=" = "==", "\u2260" = "!=", "<" = "<", "\u2264" = "<=", ">" = ">", "\u2265" = ">=", missing)
   } else {
     c("is" = "==", "is not" = "!=", "is one of" = "in", "is not one of" = "not_in", miss)
   }
@@ -47,7 +47,7 @@ mod_project_server <- function(id, state) {
                     `data-set-input` = ns("select_chapter"), `data-value` = ch@id,
                     span(class = "ol-title", ch@title),
                     span(class = "ol-meta", sprintf("%d item%s", n, if (n == 1L) "" else "s"),
-                         if (length(ch@filter@conditions)) " · filtered"))
+                         if (length(ch@filter@conditions)) " \u00b7 filtered"))
       }))
     })
     observeEvent(input$select_chapter, state$set_active(input$select_chapter))
