@@ -1,4 +1,4 @@
 library(testthat)
-library(rshinytool)
+library(statstudio)
 
-test_check("rshinytool")
+test_check("statstudio")

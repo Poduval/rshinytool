@@ -11,7 +11,7 @@ Screenshots are produced by driving the real app with headless Chrome (`puppetee
 
 1. **Install once**: if `dev/screenshots/node_modules` is missing, run `npm install` in `dev/screenshots/`. Chrome must exist (macOS default path is auto-detected; otherwise pass `--chrome <path>` or set `CHROME_PATH`).
 2. **Start the app in the background** from the repo root on a fixed port, using the working-tree code:
-   `Rscript --vanilla -e 'pkgload::load_all(".", quiet=TRUE); shiny::runApp(rshinytool:::studio_app(), port=4321, launch.browser=FALSE)'`
+   `Rscript --vanilla -e 'pkgload::load_all(".", quiet=TRUE); shiny::runApp(statstudio:::studio_app(), port=4321, launch.browser=FALSE)'`
    Wait until `curl -s localhost:4321` returns HTML.
 3. **Shoot**: `node dev/screenshots/shoot.js` (options: `--port`, `--out`, `--chrome`). If it throws, the UI flow changed: fix the STEPS section (selectors such as `.chip-list .chip[data-var]`, `.role-slot[data-role]`, `.wiz-next`, `.tab-btn`, input `studio_nav`), re-run.
 4. **Stop the app** (`pkill -f "port=4321"`).
