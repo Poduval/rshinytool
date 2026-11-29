@@ -41,7 +41,7 @@
   // Dropdown menus built on <details>: close on outside click or after a choice.
   document.addEventListener("click", function (e) {
     document.querySelectorAll("details.move-menu[open]").forEach(function (d) {
-      if (!d.contains(e.target) || e.target.closest(".menu button")) d.removeAttribute("open");
+      if (!d.contains(e.target) || e.target.closest(".menu button, .menu a")) d.removeAttribute("open");
     });
   });
 

@@ -37,18 +37,31 @@ studio_server <- function(input, output, session) {
     session$sendCustomMessage("studio:reset", list())
   }, ignoreInit = TRUE)
 
-  # Save and export: the browser downloads the project file or the report.
+  # Save and export: the browser downloads the project file, the report, the
+  # R script or the data.
   output$project_ctl <- renderUI({
     if (!state$has_data()) return(NULL)
     tagList(
-      downloadLink("export_report", class = "btn btn-secondary btn-sm",
-                   label = tagList(studio_icon("download", 16), "Export report")),
+      tags$details(class = "move-menu export-menu",
+        tags$summary(class = "btn btn-secondary btn-sm", studio_icon("download", 16), "Export"),
+        div(class = "menu",
+          downloadLink("export_report", label = "Report (HTML)"),
+          downloadLink("export_script", label = "R script"),
+          downloadLink("export_data", label = "Data (CSV)"))),
       downloadLink("save_project", class = "btn btn-secondary btn-sm",
                    label = tagList(studio_icon("save", 16), "Save project")))
   })
   output$export_report <- downloadHandler(
     filename = function() paste0(slugify(state$project()@name), "-report.html"),
     content = function(file) write_report(state$project(), file, cache = state$cache)
+  )
+  output$export_script <- downloadHandler(
+    filename = function() paste0(slugify(state$project()@name), ".R"),
+    content = function(file) write_script(state$project(), file, cache = state$cache)
+  )
+  output$export_data <- downloadHandler(
+    filename = function() script_data_file(state$project()),
+    content = function(file) write_data_csv(state$project(), file)
   )
   output$save_project <- downloadHandler(
     filename = function() paste0(slugify(state$project()@name), ".ssproj"),
