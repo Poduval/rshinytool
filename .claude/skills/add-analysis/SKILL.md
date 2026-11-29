@@ -1,9 +1,9 @@
 ---
 name: add-analysis
-description: Add a new analysis card (descriptives, test, model, ...) to the Stat Studio app in statstudio. Use when the user asks to add, create or integrate a new analysis, statistical method, test or wizard.
+description: Add a new analysis card (descriptives, test, model, ...) to the STATS Studio app in statstudio. Use when the user asks to add, create or integrate a new analysis, statistical method, test or wizard.
 ---
 
-# Add an analysis to Stat Studio
+# Add an analysis to STATS Studio
 
 The package contains one app (`inst/stat-studio`). Analyses are plug-ins: the hub card, wizard, results view and tests are all generated from the registry, so a new analysis is four files (engine, plots, script, spec) plus one registry line (plus a `script-<name>.R` code generator for the R script export). Read `R/analysis-descriptives.R`, `R/calc-descriptives.R` and `R/plot-descriptives.R` first; they are the template.
 

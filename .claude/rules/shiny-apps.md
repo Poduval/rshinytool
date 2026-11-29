@@ -3,7 +3,7 @@ paths:
   - "inst/**"
   - "R/**/*.R"
 ---
-# Stat Studio app (the only app in the package)
+# STATS Studio app (the only app in the package)
 
 - One app: `inst/stat-studio/app.R` is a thin wrapper calling `statstudio:::studio_app()`. All app code is package code in `R/`, launched by `statStudio()` through `run_app(StatStudioApp())` (S7 only; no S3 constructors, S4 or R5).
 - `R/` must stay flat (R CMD build ignores subfolders), so layers are filename prefixes: `studio-` (`-ui`, `-server`, `-app`, `-state`, `-contract`, `-registry`), `project-` (project model, filters, resolver, save/load; no Shiny), `core-` (data, validation, results helpers, methods-text helpers, plot theme), `ui-` (components, icons), `mod-<name>-ui.R` / `mod-<name>-server.R` per module (wizard also has `-results`), and per analysis `calc-` (pure engine), `plot-` (base graphics), `script-` (code generator for the R script export), `analysis-` (spec). Assets: `inst/stat-studio/www/{css,js}`.

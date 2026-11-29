@@ -1,6 +1,6 @@
 # statstudio
 
-R package (GPL-2, R >= 4.1.0, developed on R 4.5.0, object system: S7) that ships one Shiny app, **Stat Studio**, a no-code drag-and-drop statistical workbench (upload -> data overview -> analysis cards with wizards). Goal per DESCRIPTION: "shiny tool for statistical analysis - NO CODING". Development focuses on this app only. R-side dependencies: shiny + S7 (+ base R); the UI is hand-written HTML/CSS/JS.
+R package (GPL-2, R >= 4.1.0, developed on R 4.5.0, object system: S7) that ships one Shiny app, **STATS Studio**, a no-code drag-and-drop statistical workbench (upload -> data overview -> analysis cards with wizards). Goal per DESCRIPTION: "shiny tool for statistical analysis - NO CODING". Development focuses on this app only. R-side dependencies: shiny + S7 (+ base R); the UI is hand-written HTML/CSS/JS.
 
 ## Layout
 

@@ -3,7 +3,7 @@
 \name{StudioApp}
 \alias{StudioApp}
 \alias{StatStudioApp}
-\title{Stat Studio app classes}
+\title{STATS Studio app classes}
 \usage{
 StudioApp(title = character(0), app_dir = character(0))
 

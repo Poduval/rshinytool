@@ -1,4 +1,4 @@
-// Regenerates the README screenshots in man/figures/ from a running Stat Studio.
+// Regenerates the README screenshots in man/figures/ from a running STATS Studio.
 // Usage: node shoot.js [--port 4321] [--out ../../man/figures] [--chrome /path/to/chrome]
 // Edit the STEPS section when the UI flow changes.
 const path = require('path');

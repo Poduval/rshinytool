@@ -1,9 +1,9 @@
 ---
 name: add-module
-description: Add a new Shiny module (a page or view such as a new top-level screen) to Stat Studio with separate UI and server files. Use when the user wants a new screen/view/page that is not an analysis. For analyses use add-analysis.
+description: Add a new Shiny module (a page or view such as a new top-level screen) to STATS Studio with separate UI and server files. Use when the user wants a new screen/view/page that is not an analysis. For analyses use add-analysis.
 ---
 
-# Add a Shiny module to Stat Studio
+# Add a Shiny module to STATS Studio
 
 Modules are one UI file and one server file, wired into the shell. Read `R/mod-hub-ui.R`, `R/mod-hub-server.R` (smallest pair) first.
 

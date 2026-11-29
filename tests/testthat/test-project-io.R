@@ -69,9 +69,9 @@ test_that("a reloaded project resolves to the same results and cache keys", {
 test_that("files that are not projects, or are damaged or too new, are refused clearly", {
   expect_error(load_project(tempfile()), "not found")
   bad <- tempfile(); writeLines("hello", bad)
-  expect_error(load_project(bad), "not a Stat Studio project")
+  expect_error(load_project(bad), "not a STATS Studio project")
   other <- tempfile(); writeLines('{"format": "something-else"}', other)
-  expect_error(load_project(other), "not a Stat Studio project")
+  expect_error(load_project(other), "not a STATS Studio project")
 
   f <- tempfile(); save_project(demo_project(), f, compress = FALSE)
   txt <- paste(readLines(f, warn = FALSE), collapse = "\n")

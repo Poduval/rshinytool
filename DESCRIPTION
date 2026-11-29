@@ -6,7 +6,7 @@ Authors@R:
            family = "Poduval",
            role = c("aut", "cre"),
            email = "poduval.rakesh@icloud.com")
-Description: 'Stat Studio', a no-code statistical workbench built with 'shiny'.
+Description: 'STATS Studio', a no-code statistical workbench built with 'shiny'.
     Upload a data set, then run descriptive statistics, hypothesis tests, ANOVA,
     correlation and regression, or k-means clustering through guided
     drag-and-drop wizards. Everything runs locally in R.

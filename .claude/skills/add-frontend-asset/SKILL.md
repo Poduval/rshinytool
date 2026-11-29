@@ -1,6 +1,6 @@
 ---
 name: add-frontend-asset
-description: Add or change a CSS or JS file of the Stat Studio front end (inst/stat-studio/www) and register it in the page. Use for new styles, client-side behaviour, custom message handlers or icons.
+description: Add or change a CSS or JS file of the STATS Studio front end (inst/stat-studio/www) and register it in the page. Use for new styles, client-side behaviour, custom message handlers or icons.
 ---
 
 # Front-end assets

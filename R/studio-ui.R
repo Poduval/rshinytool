@@ -9,7 +9,7 @@ studio_ui <- function() {
     tags$head(
       tags$meta(charset = "utf-8"),
       tags$meta(name = "viewport", content = "width=device-width, initial-scale=1"),
-      tags$title("Stat Studio"),
+      tags$title("STATS Studio"),
       lapply(.studio_css, function(f) tags$link(rel = "stylesheet", href = sprintf("studio/css/%s.css", f))),
       tags$script(src = "studio/js/theme-init.js")
     ),
@@ -17,7 +17,7 @@ studio_ui <- function() {
       tags$a(class = "skip-link", href = "#main", "Skip to content"),
       tags$header(class = "topbar",
         tags$button(type = "button", class = "brand", `data-set-input` = "studio_nav", `data-value` = "landing",
-                    span(class = "brand-mark", studio_icon("logo", 28)), span(class = "brand-name", "Stat Studio")),
+                    span(class = "brand-mark", studio_icon("logo", 28)), span(class = "brand-name", "STATS Studio")),
         tags$nav(class = "crumbs", `aria-label` = "Sections",
           tags$button(type = "button", class = "crumb", `data-view-btn` = "landing", `data-set-input` = "studio_nav", `data-value` = "landing", "Home"),
           tags$button(type = "button", class = "crumb", `data-view-btn` = "overview", `data-set-input` = "studio_nav", `data-value` = "overview", "Data"),

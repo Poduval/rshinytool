@@ -1,4 +1,4 @@
-#' Stat Studio app classes
+#' STATS Studio app classes
 #'
 #' `StudioApp` is the S7 base class describing one bundled Shiny app. Each
 #' app lives in `inst/<app_dir>/app.R`. Concrete tools are subclasses with
@@ -34,11 +34,11 @@ StatStudioApp <- new_class(
   "StatStudioApp",
   parent = StudioApp,
   constructor = function() {
-    new_object(StudioApp(title = "Stat Studio", app_dir = "stat-studio"))
+    new_object(StudioApp(title = "STATS Studio", app_dir = "stat-studio"))
   }
 )
 
-#' Run a Stat Studio app
+#' Run a STATS Studio app
 #'
 #' Generic that launches the Shiny app described by a [StudioApp] object.
 #'

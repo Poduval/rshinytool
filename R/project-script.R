@@ -61,7 +61,7 @@ script_data_lines <- function(project, embed_limit = 20000L) {
   } else {
     c("## ---- Data ----------------------------------------------------------------",
       sprintf("# The data set is large, so it is read from a file. Use Export > Data (CSV) in"),
-      sprintf("# Stat Studio and keep that file next to this script (%s rows, %d columns).",
+      sprintf("# STATS Studio and keep that file next to this script (%s rows, %d columns).",
               format(nrow(df), big.mark = ","), ncol(df)),
       sprintf("data <- read.csv(%s, check.names = FALSE, stringsAsFactors = FALSE,",
               script_str(script_data_file(project))),
@@ -69,7 +69,7 @@ script_data_lines <- function(project, embed_limit = 20000L) {
   }
 }
 
-#' Lines that give `data` the column types used in Stat Studio.
+#' Lines that give `data` the column types used in STATS Studio.
 #' @param raw The imported data (as in the project), `typed` after apply_types().
 #' @noRd
 script_type_lines <- function(raw, typed) {
@@ -89,7 +89,7 @@ script_type_lines <- function(raw, typed) {
       out <- c(out, sprintf("%s <- as.numeric(%s)", col, col))
     }
   }
-  if (length(out)) c("# Column types as set in Stat Studio", out) else character()
+  if (length(out)) c("# Column types as set in STATS Studio", out) else character()
 }
 
 # ---- row filters -----------------------------------------------------------
@@ -138,7 +138,7 @@ script_filter_lines <- function(filter, df, name) {
 build_script <- function(project, cache = NULL, now = Sys.time()) {
   base <- project_data(project)
   out <- c(
-    script_comment(paste("Analysis script for the Stat Studio project:", project@name), "# "),
+    script_comment(paste("Analysis script for the STATS Studio project:", project@name), "# "),
     script_comment(sprintf("Data: %s (%s rows x %d columns). Generated %s.", project@data_name,
                            format(nrow(base), big.mark = ","), ncol(base), format(now, "%Y-%m-%d %H:%M")), "# "),
     "#",

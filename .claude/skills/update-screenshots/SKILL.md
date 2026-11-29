@@ -1,6 +1,6 @@
 ---
 name: update-screenshots
-description: Regenerate the Stat Studio screenshots used in README.md (man/figures/*.png) after UI changes. Use when the user changed the UI/CSS/wizards, asks to refresh or update screenshots, or when README images look outdated.
+description: Regenerate the STATS Studio screenshots used in README.md (man/figures/*.png) after UI changes. Use when the user changed the UI/CSS/wizards, asks to refresh or update screenshots, or when README images look outdated.
 ---
 
 # Update README screenshots

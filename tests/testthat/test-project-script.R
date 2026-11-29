@@ -245,7 +245,7 @@ test_that("write_script and the header describe the project", {
   f <- tempfile(fileext = ".R")
   write_script(p, f)
   text <- paste(readLines(f, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
-  expect_match(text, "Analysis script for the Stat Studio project: Script test", fixed = TRUE)
+  expect_match(text, "Analysis script for the STATS Studio project: Script test", fixed = TRUE)
   expect_match(text, "Uses base R only", fixed = TRUE)
   expect_match(text, "# End of script", fixed = TRUE)
   expect_no_match(text, "statstudio", fixed = TRUE)     # no dependency on this package

@@ -10,7 +10,7 @@ Diagrams are Mermaid (rendered by GitHub and most editors). `CLAUDE.md` has the 
 
 ## 1. Big picture
 
-The package ships one Shiny app, **Stat Studio**. All app code is package code in `R/`; `inst/` only holds a launcher script and the static assets.
+The package ships one Shiny app, **STATS Studio**. All app code is package code in `R/`; `inst/` only holds a launcher script and the static assets.
 
 ```mermaid
 flowchart LR

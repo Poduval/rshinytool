@@ -10,7 +10,7 @@ test_that("StudioApp validates its properties", {
 })
 
 test_that("format and print methods work", {
-  expect_match(format(StatStudioApp()), "Stat Studio")
+  expect_match(format(StatStudioApp()), "STATS Studio")
   expect_output(print(StatStudioApp()), "stat-studio")
 })
 

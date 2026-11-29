@@ -197,14 +197,14 @@ load_project <- function(path) {
                              collapse = "\n"), simplifyVector = FALSE)
   }, error = function(e) NULL)
   if (!is.list(x) || !identical(x$format, .project_format)) {
-    stop("This is not a Stat Studio project file.", call. = FALSE)
+    stop("This is not a STATS Studio project file.", call. = FALSE)
   }
   version <- suppressWarnings(as.integer(x$schema_version))
   if (length(version) != 1L || is.na(version)) {
     stop("The project file is damaged (no version).", call. = FALSE)
   }
   if (version > .project_schema_version) {
-    stop("This project was saved by a newer version of Stat Studio. Please update the package.",
+    stop("This project was saved by a newer version of STATS Studio. Please update the package.",
          call. = FALSE)
   }
   tryCatch(project_from_list(x), error = function(e) {

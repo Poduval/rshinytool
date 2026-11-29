@@ -2,7 +2,7 @@
 % Please edit documentation in R/stat-studio.R
 \name{statStudio}
 \alias{statStudio}
-\title{Stat Studio}
+\title{STATS Studio}
 \usage{
 statStudio()
 }

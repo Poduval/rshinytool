@@ -4,11 +4,11 @@
 #' @noRd
 studio_www <- function() {
   path <- system.file("stat-studio", "www", package = "statstudio")
-  if (!nzchar(path)) stop("Stat Studio assets not found, try re-installing `statstudio`.", call. = FALSE)
+  if (!nzchar(path)) stop("STATS Studio assets not found, try re-installing `statstudio`.", call. = FALSE)
   path
 }
 
-#' Build the Stat Studio Shiny app object.
+#' Build the STATS Studio Shiny app object.
 #' @return A `shiny.appobj`.
 #' @noRd
 studio_app <- function() {

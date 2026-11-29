@@ -1,6 +1,6 @@
 # statstudio (development version)
 
-* New app **Stat Studio** (`statStudio()`): upload data or use samples, inspect
+* New app **STATS Studio** (`statStudio()`): upload data or use samples, inspect
   it, then run descriptives, hypothesis tests, ANOVA, correlation and
   regression, or k-means clustering through guided wizards with drag-and-drop
   variable assignment, plots, plain-language conclusions and CSV/PNG downloads.
@@ -34,7 +34,7 @@
   `-server.R` files.
 * **Breaking:** removed the demo apps and their exports `helloWorld()`,
   `kmeansClustering()`, `HelloWorldTool` and `KmeansTool`. k-means is now the
-  Clustering analysis inside Stat Studio.
+  Clustering analysis inside STATS Studio.
 * **Breaking:** renamed the package from `rshinytool` to `statstudio`; the S7 classes `ShinyTool` and `StatStudioTool` are now `StudioApp` and `StatStudioApp`.
 * `graphics`, `grDevices`, `stats` and `utils` (base R) are now listed in Imports.
 

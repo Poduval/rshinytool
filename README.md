@@ -1,17 +1,17 @@
 # statstudio
 
-A simple R package that ships **Stat Studio**, a no-code, drag-and-drop statistical analysis app built with Shiny.
+A simple R package that ships **STATS Studio**, a no-code, drag-and-drop statistical analysis app built with Shiny.
 
 **How it works:** install the package once, then launch the app from inside R with `statstudio::statStudio()`. It opens a point-and-click interface in your browser, running locally on your own computer. You do the analysis in the UI, with no coding, no server and no account. Your data never leaves your machine.
 
-## Why Stat Studio?
+## Why STATS Studio?
 
-Most statistical questions are routine: *Do these groups differ? Are these two variables related? How are my observations clustered?* Answering them in R is easy if you know the functions, and a barrier if you don't. Stat Studio puts a guided interface on top of base R so that both audiences are served:
+Most statistical questions are routine: *Do these groups differ? Are these two variables related? How are my observations clustered?* Answering them in R is easy if you know the functions, and a barrier if you don't. STATS Studio puts a guided interface on top of base R so that both audiences are served:
 
 * **People who don't code** (students, analysts, lab and clinical teams, domain experts) can upload a file, drag variables into slots, and get tables, plots and a plain-language conclusion, with no code and no data leaving their machine.
 * **People who know R** get a fast way to run a first look at new data, check assumptions, and produce standard output. Every option mirrors the underlying R function (`t.test`, `aov`, `lm`, `kmeans`, ...), so the results are exactly what you would get from the console, and are easy to reproduce or extend in your own scripts. It is also handy for handing a quick analysis tool to a colleague who does not use R.
 
-Stat Studio is meant for **basic, routine analyses**. It is not a replacement for a full modelling workflow.
+STATS Studio is meant for **basic, routine analyses**. It is not a replacement for a full modelling workflow.
 
 ## Tour
 

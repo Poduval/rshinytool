@@ -2,7 +2,7 @@
 % Please edit documentation in R/studio-class.R
 \name{run_app}
 \alias{run_app}
-\title{Run a Stat Studio app}
+\title{Run a STATS Studio app}
 \usage{
 run_app(tool, ...)
 }

@@ -175,7 +175,7 @@ build_report <- function(project, cache = NULL, now = Sys.time()) {
         tags$dt("Column types set by hand"),
         tags$dd(paste(sprintf("%s as %s", names(overrides), overrides), collapse = "; ")))),
     h3("Software"),
-    p(sprintf("All analyses were run in R version %s (R Core Team, %s) using Stat Studio (R package statstudio %s).",
+    p(sprintf("All analyses were run in R version %s (R Core Team, %s) using STATS Studio (R package statstudio %s).",
               r_version, R.version$year, version)),
     tags$dl(tags$dt("R build"), tags$dd(R.version.string)),
     h3("References"),
@@ -198,7 +198,7 @@ build_report <- function(project, cache = NULL, now = Sys.time()) {
     if (!length(project@chapters)) p("This project has no chapters yet."),
     chapters,
     appendix,
-    tags$footer("Created with Stat Studio. Tables and figures reflect the project at the time of export.")))
+    tags$footer("Created with STATS Studio. Tables and figures reflect the project at the time of export.")))
   paste0("<!doctype html>\n<html lang=\"en\"><head>", head_html, "</head>\n",
          as.character(body), "\n</html>\n")
 }

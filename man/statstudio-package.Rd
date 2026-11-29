@@ -6,7 +6,7 @@
 \alias{statstudio-package}
 \title{statstudio: Statistical Analysis Without Coding}
 \description{
-'Stat Studio', a no-code statistical workbench built with 'shiny'. Upload a data set, then run descriptive statistics, hypothesis tests, ANOVA, correlation and regression, or k-means clustering through guided drag-and-drop wizards. Everything runs locally in R.
+'STATS Studio', a no-code statistical workbench built with 'shiny'. Upload a data set, then run descriptive statistics, hypothesis tests, ANOVA, correlation and regression, or k-means clustering through guided drag-and-drop wizards. Everything runs locally in R.
 }
 \author{
 \strong{Maintainer}: Rakesh Poduval \email{poduval.rakesh@icloud.com}
