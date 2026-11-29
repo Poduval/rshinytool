@@ -6,6 +6,8 @@
 \alias{statstudio-package}
 \title{statstudio: Statistical Analysis Without Coding}
 \description{
+\if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
+
 'STATS Studio', a no-code statistical workbench built with 'shiny'. Upload a data set, then run descriptive statistics, hypothesis tests, ANOVA, correlation and regression, or k-means clustering through guided drag-and-drop wizards. Everything runs locally in R.
 }
 \seealso{
