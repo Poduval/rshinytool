@@ -4,7 +4,7 @@ body {
   margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 var(--font);
   -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
 }
-h1, h2, h3 { margin: 0; line-height: 1.2; letter-spacing: -.01em; color: var(--text); }
+h1, h2, h3 { font-family: var(--head); margin: 0; line-height: 1.2; letter-spacing: -.01em; color: var(--text); }
 h1 { font-size: 1.75rem; font-weight: 700; }
 h2 { font-size: 1.25rem; font-weight: 650; }
 h3 { font-size: 1rem; font-weight: 650; }
