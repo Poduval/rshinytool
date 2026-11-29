@@ -86,6 +86,15 @@ studio_state <- function() {
       rv$data <- project_data(p)
       bump_reset()
     },
+    # Change the data preparation steps: `fn(project) -> project`. Columns may
+    # appear or vanish, so the data is rebuilt and the wizards are reset.
+    update_prep = function(fn) {
+      p <- fn(isolate(rv$project))
+      rv$project <- p
+      rv$data <- project_data(p)
+      ensure_chapter()
+      bump_reset()
+    },
     # Apply `fn(project) -> project` to the current project.
     update = function(fn) {
       rv$project <- fn(isolate(rv$project))

@@ -73,3 +73,10 @@
 .move-menu .menu a:hover { background: var(--accent-soft); color: var(--accent); }
 .export-menu .menu { min-width: 170px; }
 .export-menu summary { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Data preparation steps (overview page) */
+.prep-steps { list-style: decimal; margin: 0 0 10px; padding-left: 1.4em; display: grid; gap: 6px; }
+.prep-steps li { padding-left: 4px; }
+.prep-steps li::marker { color: var(--text-2); font-weight: 650; }
+.prep-steps .prep-text { font-weight: 600; margin-right: 8px; }
+.prep-steps .icon-btn { vertical-align: middle; }
