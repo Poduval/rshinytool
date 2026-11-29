@@ -3,7 +3,7 @@ url: https://poduval.github.io/statstudio/
 template:
   bootstrap: 5
   bslib:
-    primary: "#4f46e5"
+    primary: "#2a5c85"
     base_font: {google: "Inter"}
     heading_font: {google: "Inter"}
 
