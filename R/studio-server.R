@@ -62,6 +62,9 @@ studio_server <- function(input, output, session) {
         tags$summary(class = "btn btn-secondary btn-sm", studio_icon("download", 16), "Export"),
         div(class = "menu",
           downloadLink("export_report", label = "Report (HTML)"),
+          downloadLink("export_qmd", label = "Quarto (.qmd)"),
+          downloadLink("export_rmd", label = "R Markdown (.Rmd)"),
+          downloadLink("export_md", label = "Markdown (.md)"),
           actionLink("view_code", label = "View R code"),
           downloadLink("export_data", label = "Data (CSV)"))),
       downloadLink("save_project", class = "btn btn-secondary btn-sm",
@@ -73,6 +76,16 @@ studio_server <- function(input, output, session) {
   )
   output$export_report <- report_download        # Export menu in the top bar
   output$export_report_page <- report_download   # button on the project page
+  # Text formats: a zip with the document and its figures/ folder.
+  md_download <- function(format) {
+    downloadHandler(
+      filename = function() paste0(slugify(state$project()@name), "-", format, ".zip"),
+      content = function(file) write_markdown_zip(state$project(), file, format, cache = state$cache)
+    )
+  }
+  output$export_qmd <- md_download("qmd")
+  output$export_rmd <- md_download("rmd")
+  output$export_md <- md_download("md")
   # The R code is shown in a dialog (with a copy icon) instead of downloaded.
   observeEvent(input$view_code, {
     code <- tryCatch(build_script(state$project(), cache = state$cache),

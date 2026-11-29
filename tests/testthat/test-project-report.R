@@ -104,3 +104,21 @@ test_that("the app shows the methods text next to the results", {
   expect_match(html, "Methods text (to copy into your report)", fixed = TRUE)
   expect_match(html, "the mean was computed", fixed = TRUE)
 })
+
+test_that("markdown, Rmd and qmd exports are zips with the document and figures", {
+  p <- report_project()
+  for (fmt in c("md", "rmd", "qmd")) {
+    zf <- tempfile(fileext = ".zip")
+    write_markdown_zip(p, zf, fmt)
+    ex <- tempfile(); dir.create(ex)
+    utils::unzip(zf, exdir = ex)
+    doc <- list.files(ex, pattern = paste0("\\.", md_formats[[fmt]], "$"))
+    expect_length(doc, 1L)
+    txt <- paste(readLines(file.path(ex, doc), warn = FALSE), collapse = "\n")
+    expect_match(txt, "## 1. Vitamin C", fixed = TRUE)
+    expect_match(txt, "**Table 1.**", fixed = TRUE)
+    expect_match(txt, "![Figure 1.", fixed = TRUE)
+    expect_match(txt, if (fmt == "md") "^# Tooth" else "^---\ntitle:")
+    expect_true(file.exists(file.path(ex, "figures", "figure-01.png")))
+  }
+})

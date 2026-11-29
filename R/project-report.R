@@ -42,13 +42,18 @@ footer { margin-top: 3em; color: var(--muted); font-size: .8rem; border-top: 1px
 "
 
 # data: URI of one plot drawn to a PNG (a message is drawn if the plot fails).
-report_plot_uri <- function(fn, res, popts) {
-  f <- tempfile(fileext = ".png")
-  on.exit(unlink(f), add = TRUE)
-  grDevices::png(f, width = 1500, height = 950, res = 200, bg = "white")
+report_plot_png <- function(fn, res, popts, file) {
+  grDevices::png(file, width = 1500, height = 950, res = 200, bg = "white")
   tryCatch(fn(res, popts),
            error = function(e) plot_message(conditionMessage(e)),
            finally = grDevices::dev.off())
+  invisible(file)
+}
+
+report_plot_uri <- function(fn, res, popts) {
+  f <- tempfile(fileext = ".png")
+  on.exit(unlink(f), add = TRUE)
+  report_plot_png(fn, res, popts, f)
   paste0("data:image/png;base64,",
          gsub("[\r\n]", "", jsonlite::base64_enc(readBin(f, "raw", file.size(f)))))
 }

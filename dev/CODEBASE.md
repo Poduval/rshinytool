@@ -44,7 +44,7 @@ flowchart TB
   end
   subgraph proj["Project document: project-* (pure R)"]
     direction LR
-    p1[project-model] --- p2[project-filter] --- p7[project-prep] --- p3[project-resolve] --- p4[project-io] --- p9[project-workspace] --- p8[project-family] --- p5[project-report] --- p6[project-script]
+    p1[project-model] --- p2[project-filter] --- p7[project-prep] --- p3[project-resolve] --- p4[project-io] --- p9[project-workspace] --- p8[project-family] --- p5[project-report] --- p10[project-markdown] --- p6[project-script]
   end
   subgraph ana["Per analysis: one quartet"]
     direction LR
