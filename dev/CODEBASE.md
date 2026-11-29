@@ -156,7 +156,7 @@ Where each piece is consumed:
 | `Analysis@options_ui(opt)` | wizard step 2; ids become `opt_<name>`, collected into `opts` |
 | `Analysis@plot_options_ui(popt)` | wizard step 3; ids become `popt_<name>`, reach plots as `popts` |
 | `Analysis@run` | `mod_wizard_server::run_analysis()` inside a `tryCatch` |
-| `Analysis@script` | `project-script.R` (Export > R script) |
+| `Analysis@script` | `project-script.R` (Export > View R code, shown in a dialog with a copy icon: `studio:code` message) |
 | `Analysis@info` | `analysis_info_button()` / `analysis_info_dialog()` (`ui-analysis-info.R`): (i) button + `<dialog>` in the wizard header; texts live in `analysis-info.R`; open/close in `studio.js` |
 | `AnalysisResult` | `mod-wizard-results.R` (tabs, tables, plot renderers, CSV/PNG downloads, the copyable "Methods text" block from `@methods`) |
 

@@ -102,7 +102,52 @@
     S.refresh();
   }
 
+  // Code dialog: shows R code with a copy-to-clipboard icon.
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      ta.remove();
+      if (ok) resolve(); else reject(new Error("copy failed"));
+    });
+  }
+
+  S.showCode = function (title, code) {
+    var old = document.querySelector(".code-dialog");
+    if (old) old.remove();
+    var wrap = document.createElement("div");
+    wrap.className = "code-dialog";
+    wrap.innerHTML =
+      '<div class="code-panel" role="dialog" aria-modal="true" aria-label="R code">' +
+      '<div class="code-head"><h3></h3><span class="code-actions">' +
+      '<button type="button" class="icon-btn code-copy" title="Copy all code" aria-label="Copy all code">' +
+      '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/>' +
+      '<path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>' +
+      '<button type="button" class="icon-btn code-close" title="Close" aria-label="Close">\u00d7</button>' +
+      '</span></div><pre class="code-body"><code></code></pre></div>';
+    wrap.querySelector("h3").textContent = title;
+    wrap.querySelector("code").textContent = code;
+    function close() { wrap.remove(); document.removeEventListener("keydown", onKey); }
+    function onKey(e) { if (e.key === "Escape") close(); }
+    wrap.addEventListener("click", function (e) { if (e.target === wrap) close(); });
+    wrap.querySelector(".code-close").addEventListener("click", close);
+    wrap.querySelector(".code-copy").addEventListener("click", function () {
+      copyText(code).then(
+        function () { S.toast("R code copied to the clipboard.", "success"); },
+        function () { S.toast("Could not copy. Select the code and copy it manually.", "error"); });
+    });
+    document.addEventListener("keydown", onKey);
+    document.body.appendChild(wrap);
+    wrap.querySelector(".code-copy").focus();
+  };
+
   function register() {
+    Shiny.addCustomMessageHandler("studio:code", function (m) { S.showCode(m.title, m.code); });
     Shiny.addCustomMessageHandler("studio:view", function (m) { showView(m.view); });
     Shiny.addCustomMessageHandler("studio:reset", function (_m) {
       document.dispatchEvent(new CustomEvent("studio:reset"));

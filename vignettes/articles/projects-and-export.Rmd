@@ -1,6 +1,6 @@
 ---
 title: "Projects, reports and scripts"
-description: "Organise analyses in chapters with row filters, then export a report, an R script or the data."
+description: "Organise analyses in chapters with row filters, then export a report or the data, or view and copy the R code."
 ---
 
 Every analysis you run lands in a **project**. A project is one data set plus any number of **chapters**; each chapter holds analyses and notes and has its own row filter.
@@ -50,9 +50,9 @@ The **Export** menu in the top bar offers three downloads:
 
 One self-contained HTML file with the whole project: each chapter with its subset, every analysis with its conclusion, numbered tables and figures, your notes, and a **methods and reproducibility appendix** (data fingerprint, R and package versions, variables and options of every analysis). Items that cannot be computed are listed as such. It prints cleanly to PDF from the browser.
 
-### R script
+### View R code
 
-A plain base-R script that reproduces the project: the data and column types, each chapter's subset, and every analysis with its options and methods text as comments. It needs no packages beyond base R and its results are checked against the app's. Small data sets are embedded in the script; larger ones are read from the CSV below.
+Shows a plain base-R script that reproduces the project: the data and column types, each chapter's subset, and every analysis with its options and methods text as comments. It needs no packages beyond base R and its results are checked against the app's. Small data sets are embedded in the script; larger ones are read from the CSV below. Use the copy icon at the top of the dialog to put the whole script on the clipboard and paste it anywhere.
 
 ### Data (CSV)
 

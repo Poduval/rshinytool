@@ -37,8 +37,8 @@ studio_server <- function(input, output, session) {
     session$sendCustomMessage("studio:reset", list())
   }, ignoreInit = TRUE)
 
-  # Save and export: the browser downloads the project file, the report, the
-  # R script or the data.
+  # Save and export: the browser downloads the project file, the report or the
+  # data; the R code is viewed and copied from a dialog.
   output$project_ctl <- renderUI({
     if (!state$has_data()) return(NULL)
     tagList(
@@ -46,7 +46,7 @@ studio_server <- function(input, output, session) {
         tags$summary(class = "btn btn-secondary btn-sm", studio_icon("download", 16), "Export"),
         div(class = "menu",
           downloadLink("export_report", label = "Report (HTML)"),
-          downloadLink("export_script", label = "R script"),
+          actionLink("view_code", label = "View R code"),
           downloadLink("export_data", label = "Data (CSV)"))),
       downloadLink("save_project", class = "btn btn-secondary btn-sm",
                    label = tagList(studio_icon("save", 16), "Save project")))
@@ -55,10 +55,17 @@ studio_server <- function(input, output, session) {
     filename = function() paste0(slugify(state$project()@name), "-report.html"),
     content = function(file) write_report(state$project(), file, cache = state$cache)
   )
-  output$export_script <- downloadHandler(
-    filename = function() paste0(slugify(state$project()@name), ".R"),
-    content = function(file) write_script(state$project(), file, cache = state$cache)
-  )
+  # The R code is shown in a dialog (with a copy icon) instead of downloaded.
+  observeEvent(input$view_code, {
+    code <- tryCatch(build_script(state$project(), cache = state$cache),
+                     error = function(e) {
+                       studio_toast(session, conditionMessage(e), "error")
+                       NULL
+                     })
+    if (!is.null(code)) {
+      session$sendCustomMessage("studio:code", list(title = "R code", code = code))
+    }
+  })
   output$export_data <- downloadHandler(
     filename = function() script_data_file(state$project()),
     content = function(file) write_data_csv(state$project(), file)

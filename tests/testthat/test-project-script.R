@@ -304,7 +304,7 @@ test_that("write_script and the header describe the project", {
   expect_no_match(text, ":::", fixed = TRUE)
 })
 
-test_that("the Export menu offers report, script and data, and each download works", {
+test_that("the Export menu offers report and data downloads and a View R code action", {
   shiny::testServer(studio_server, {
     expect_null(output$project_ctl)                       # nothing before a project exists
     state$set_data(datasets::ToothGrowth, "ToothGrowth")
@@ -312,11 +312,11 @@ test_that("the Export menu offers report, script and data, and each download wor
       roles = list(vars = "len"), opts = list(stats = "mean", digits = 2))))
     session$flushReact()
     html <- paste(output$project_ctl$html, collapse = "")
-    for (label in c("Report (HTML)", "R script", "Data (CSV)", "Save project")) {
+    for (label in c("Report (HTML)", "View R code", "Data (CSV)", "Save project")) {
       expect_match(html, label, fixed = TRUE)
     }
-    script <- output$export_script
-    expect_match(paste(readLines(script, warn = FALSE, encoding = "UTF-8"), collapse = "\n"),
+    expect_no_match(html, "export_script", fixed = TRUE)   # the R code is viewed, not downloaded
+    expect_match(build_script(state$project(), cache = state$cache),
                  "r1 <- list(numeric = r1_numeric)", fixed = TRUE)
     csv <- utils::read.csv(output$export_data)
     expect_equal(dim(csv), dim(datasets::ToothGrowth))

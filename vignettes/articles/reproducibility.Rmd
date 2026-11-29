@@ -13,7 +13,7 @@ The HTML report collects all of them in a "Statistical methods" section, togethe
 
 ## An R script that matches the app
 
-**Export > R script** writes ordinary base-R code. Each analysis calls the same function the app does (`t.test`, `aov`, `TukeyHSD`, `lm`, `kmeans`, ...) with the options you chose, so you can:
+**Export > View R code** shows ordinary base-R code. Each analysis calls the same function the app does (`t.test`, `aov`, `TukeyHSD`, `lm`, `kmeans`, ...) with the options you chose, so you can:
 
 * re-run the analysis without the app, on any machine with R;
 * read exactly what was done, which is a gentle way to learn R;
