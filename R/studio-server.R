@@ -6,13 +6,14 @@ studio_server <- function(input, output, session) {
   mod_landing_server("landing", state)
   mod_data_overview_server("overview", state)
   mod_hub_server("hub", state)
+  mod_project_server("project", state)
   # lapply (not a for loop) so each module captures its own analysis
   lapply(analysis_registry(), function(a) mod_wizard_server(paste0("wiz_", a@id), a, state))
 
   output$dataset_chip <- renderUI({
     if (!state$has_data()) return(NULL)
     d <- state$data()
-    span(class = "dataset-chip", studio_icon("database", 14), span(class = "dataset-name", state$rv$name),
+    span(class = "dataset-chip", studio_icon("database", 14), span(class = "dataset-name", state$project()@name),
          span(class = "dataset-dim", sprintf("%d \u00d7 %d", nrow(d), ncol(d))))
   })
 
@@ -20,16 +21,30 @@ studio_server <- function(input, output, session) {
   observeEvent(input$studio_nav, {
     view <- input$studio_nav
     if (!view %in% studio_views()) return()
-    if (view %in% c("overview", "hub") || startsWith(view, "wiz-")) {
-      if (!state$has_data()) {
-        studio_toast(session, "Load a dataset first: upload a file or try a sample.", "warn")
-        view <- "landing"
-      }
+    if (view != "landing" && !state$has_data()) {
+      studio_toast(session, "Load a dataset first: upload a file or open a project.", "warn")
+      view <- "landing"
     }
+    if (state$has_data() && (view %in% c("project", "hub") || startsWith(view, "wiz-"))) {
+      state$ensure_chapter()
+    }
+    # an analysis opened from outside the wizards always starts clean
+    if (startsWith(view, "wiz-") && !startsWith(state$rv$view, "wiz-")) state$bump_reset()
     state$go(view)
   })
   observeEvent(state$rv$view, session$sendCustomMessage("studio:view", list(view = state$rv$view)))
-  observeEvent(list(state$rv$raw, state$rv$overrides), {
+  observeEvent(state$rv$reset, {
     session$sendCustomMessage("studio:reset", list())
   }, ignoreInit = TRUE)
+
+  # Save: the browser downloads the project file.
+  output$save_ctl <- renderUI({
+    if (!state$has_data()) return(NULL)
+    downloadLink("save_project", class = "btn btn-secondary btn-sm",
+                 label = tagList(studio_icon("save", 16), "Save project"))
+  })
+  output$save_project <- downloadHandler(
+    filename = function() paste0(slugify(state$project()@name), ".ssproj"),
+    content = function(file) save_project(state$project(), file)
+  )
 }

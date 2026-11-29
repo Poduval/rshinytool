@@ -33,6 +33,8 @@
   document.addEventListener("click", function (e) {
     var el = e.target.closest("[data-set-input]");
     if (!el || el.disabled) return;
+    var ask = el.getAttribute("data-confirm");
+    if (ask && !window.confirm(ask)) return;
     S.setInput(el.getAttribute("data-set-input"), el.getAttribute("data-value"));
   });
 
@@ -69,7 +71,7 @@
     });
     document.querySelectorAll(".crumb").forEach(function (c) {
       var target = c.getAttribute("data-view-btn");
-      var on = target === view || (target === "hub" && view.indexOf("wiz-") === 0);
+      var on = target === view || (target === "project" && (view === "hub" || view.indexOf("wiz-") === 0));
       c.classList.toggle("is-active", on);
       if (on) c.setAttribute("aria-current", "page"); else c.removeAttribute("aria-current");
     });

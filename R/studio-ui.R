@@ -1,6 +1,6 @@
 # ==== App shell: UI ====
 
-.studio_css <- c("tokens", "base", "layout", "components", "wizard", "results", "dark")
+.studio_css <- c("tokens", "base", "layout", "components", "wizard", "results", "project", "dark")
 .studio_js <- c("studio", "dnd", "upload", "wizard")
 
 studio_ui <- function() {
@@ -21,14 +21,16 @@ studio_ui <- function() {
         tags$nav(class = "crumbs", `aria-label` = "Sections",
           tags$button(type = "button", class = "crumb", `data-view-btn` = "landing", `data-set-input` = "studio_nav", `data-value` = "landing", "Home"),
           tags$button(type = "button", class = "crumb", `data-view-btn` = "overview", `data-set-input` = "studio_nav", `data-value` = "overview", "Data"),
-          tags$button(type = "button", class = "crumb", `data-view-btn` = "hub", `data-set-input` = "studio_nav", `data-value` = "hub", "Analyses")),
+          tags$button(type = "button", class = "crumb", `data-view-btn` = "project", `data-set-input` = "studio_nav", `data-value` = "project", "Project")),
         div(class = "topbar-right",
           uiOutput("dataset_chip", inline = TRUE),
+          uiOutput("save_ctl", inline = TRUE),
           tags$button(type = "button", class = "icon-btn theme-toggle", `aria-label` = "Toggle dark mode",
                       title = "Toggle light/dark", studio_icon("moon", 18)))),
       tags$main(id = "main",
         div(class = "view is-active", `data-view` = "landing", mod_landing_ui("landing")),
         div(class = "view", `data-view` = "overview", mod_data_overview_ui("overview")),
+        div(class = "view", `data-view` = "project", mod_project_ui("project")),
         div(class = "view", `data-view` = "hub", mod_hub_ui("hub")),
         lapply(analyses, function(a) {
           div(class = "view view-wizard", `data-view` = paste0("wiz-", a@id), mod_wizard_ui(paste0("wiz_", a@id), a))

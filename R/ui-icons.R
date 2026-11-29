@@ -22,6 +22,12 @@
   alert = '<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/>',
   info = '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/>',
   grid = '<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',
+  plus = '<path d="M12 5v14M5 12h14"/>',
+  trash = '<path d="M4 7h16M10 3h4M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
+  copy = '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+  save = '<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>',
+  folder = '<path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>',
+  filter = '<path d="M4 5h16l-6 8v6l-4-2v-4z"/>',
   logo = '<rect x="3" y="3" width="18" height="18" rx="5" fill="currentColor" stroke="none"/><path d="M7 15l3-4 3 2 4-6" stroke="#fff"/>'
 )
 
