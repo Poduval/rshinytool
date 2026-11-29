@@ -58,5 +58,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await p.evaluate(() => { const t = [...document.querySelectorAll('.tab-btn')].filter(e => e.offsetParent); t[1] && t[1].click(); });
   await shot('06-regression-plot');
 
+  await nav('project'); await sleep(800);
+  await shot('07-project');
+
   await b.close();
 })().catch(e => { console.error(e); process.exit(1); });

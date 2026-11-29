@@ -36,6 +36,10 @@ Stat Studio is meant for **basic, routine analyses**. It is not a replacement fo
 ![Regression results with coefficient table and summary](man/figures/05-regression-results.png)
 ![Observed vs fitted plot](man/figures/06-regression-plot.png)
 
+**6. Organise it as a project.** Every result lands in a chapter of your project. Each chapter has its own row filter, and items can be reordered, edited or moved between chapters. Save the project to a `.ssproj` file, or export everything as one HTML report.
+
+![Project view with a chapter, its row filter and a regression result](man/figures/07-project.png)
+
 ## Available analyses
 
 | Analysis | Based on |
