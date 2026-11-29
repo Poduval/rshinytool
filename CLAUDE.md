@@ -9,8 +9,9 @@ R package (GPL-2, R >= 4.1.0, developed on R 4.5.0, object system: S7) that ship
 | `R/studio-class.R` | S7 `StudioApp` base, `StatStudioApp`, `run_app()` generic. |
 | `R/stat-studio.R` | Exported launcher `statStudio()`. |
 | `R/studio-*.R` | App shell split into `studio-ui`, `studio-server` (router), `studio-app`; `studio-contract` (`Analysis`, `RoleSpec`, `AnalysisResult`), `studio-registry`, `studio-state`. |
+| `R/project-*.R` | The project document: `project-model` (`Project` > `Chapter` > `Item`, value-semantics edit helpers), `project-filter` (structured chapter row filters), `project-resolve` (item -> result, cache keys), `project-io` (`.ssproj` save/load, JSON). Pure R, no Shiny. |
 | `R/core-*.R` | Data import/profile, role validation, result helpers/tidiers, plot theme. |
-| `R/ui-*.R`, `R/mod-*.R` | UI components + icons; modules as `mod-<name>-ui.R` + `mod-<name>-server.R` (landing, data-overview, hub, wizard; wizard adds `-results`). `/add-module` for new ones. |
+| `R/ui-*.R`, `R/mod-*.R` | UI components + icons; modules as `mod-<name>-ui.R` + `mod-<name>-server.R` (landing, data-overview, project, hub, wizard; wizard adds `-results`). `/add-module` for new ones. |
 | `R/calc-*.R`, `R/plot-*.R`, `R/analysis-*.R` | Per analysis: pure engine, base-graphics plots, spec (descriptives, tests, anova, regression, clustering). |
 | `inst/stat-studio/app.R` | Thin wrapper: `statstudio:::studio_app()`. |
 | `inst/stat-studio/www/{css,js}` | Bundled front end, served at `/studio`. |

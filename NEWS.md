@@ -4,6 +4,13 @@
   it, then run descriptives, hypothesis tests, ANOVA, correlation and
   regression, or k-means clustering through guided wizards with drag-and-drop
   variable assignment, plots, plain-language conclusions and CSV/PNG downloads.
+* Work is organised as a **project**: one dataset, with chapters that each have
+  their own row filter ("males only") and hold analyses and notes. Analyses are
+  stored as specs and recomputed, so changing a chapter's filter updates its
+  results. Chapters can be duplicated to compare subsets. Projects are saved to
+  and opened from a single `.ssproj` file (JSON, gzip-compressed). An item can
+  be reopened with **Edit**: its variables and options are restored in the
+  wizard, and re-running updates the same item.
 * The app code lives in the package (`R/studio-*.R`, `core-*`, `ui-*`, `mod-*`,
   `calc-*`, `plot-*`, `analysis-*`) and analyses are registered plug-ins; assets
   are in `inst/stat-studio/www`. Each module has separate `-ui.R` and
