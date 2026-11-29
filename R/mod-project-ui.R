@@ -22,6 +22,7 @@ mod_project_ui <- function(id) {
         uiOutput(ns("outline"))),
       tags$section(class = "chapter",
         div(class = "chapter-head",
+          span(class = "chapter-num", textOutput(ns("chapter_num"), inline = TRUE)),
           uiOutput(ns("chapter_head"), class = "chapter-title"),
           div(class = "chapter-actions",
             tags$button(type = "button", class = "btn btn-primary", `data-set-input` = "studio_nav",

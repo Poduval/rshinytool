@@ -232,3 +232,12 @@ test_that("an item moves to another chapter, keeps its id and uses the new chapt
   expect_error(project_move_item_to_chapter(p, a, "i99", b), "No item")
   expect_error(project_move_item_to_chapter(p, a, iid, "c99"), "No chapter")
 })
+
+test_that("project_reorder_chapters sets the order and refuses bad id lists", {
+  p <- project_add_chapter(project_add_chapter(Project(tg()), "B"), "C")
+  ids <- vapply(p@chapters, function(ch) ch@id, character(1))
+  q <- project_reorder_chapters(p, rev(ids))
+  expect_equal(vapply(q@chapters, function(ch) ch@id, character(1)), rev(ids))
+  expect_error(project_reorder_chapters(p, ids[-1]), "every chapter")
+  expect_error(project_reorder_chapters(p, c(ids[1], ids[1], ids[2])), "every chapter")
+})

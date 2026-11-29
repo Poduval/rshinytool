@@ -9,6 +9,13 @@
 }
 .outline-item:hover { border-color: var(--accent); }
 .outline-item.is-active { border-color: var(--accent); background: var(--accent-soft); }
+.outline-item { cursor: grab; position: relative; }
+.outline-item.is-dragging { opacity: .45; }
+.outline-item.drop-before { box-shadow: 0 -3px 0 0 var(--accent); }
+.outline-item.drop-after { box-shadow: 0 3px 0 0 var(--accent); }
+.ol-num { position: absolute; left: 12px; top: 10px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.outline-item .ol-title, .outline-item .ol-meta { padding-left: 24px; }
+.chapter-num { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); flex: 0 0 100%; margin-bottom: -8px; }
 .ol-title { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ol-meta { font-size: .78rem; color: var(--muted); }
 

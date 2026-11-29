@@ -41,14 +41,33 @@ mod_project_server <- function(id, state) {
       p <- state$project()
       req(p)
       act <- state$active()
-      tagList(lapply(p@chapters, function(ch) {
-        n <- length(ch@items)
-        tags$button(type = "button", class = if (identical(ch@id, act)) "outline-item is-active" else "outline-item",
-                    `data-set-input` = ns("select_chapter"), `data-value` = ch@id,
-                    span(class = "ol-title", ch@title),
-                    span(class = "ol-meta", sprintf("%d item%s", n, if (n == 1L) "" else "s"),
-                         if (length(ch@filter@conditions)) " \u00b7 filtered"))
-      }))
+      # numbers are automatic (position in the project) and match the report;
+      # the list is a drag-and-drop target (www/js/project.js)
+      div(class = "outline-list", `data-reorder-input` = ns("chapter_reorder"),
+        lapply(seq_along(p@chapters), function(i) {
+          ch <- p@chapters[[i]]
+          n <- length(ch@items)
+          tags$button(type = "button", draggable = "true", `data-chapter-id` = ch@id,
+                      class = if (identical(ch@id, act)) "outline-item is-active" else "outline-item",
+                      `data-set-input` = ns("select_chapter"), `data-value` = ch@id,
+                      title = "Drag to reorder. Double-click to rename.",
+                      span(class = "ol-num", paste0(i, ".")),
+                      span(class = "ol-title", ch@title),
+                      span(class = "ol-meta", sprintf("%d item%s", n, if (n == 1L) "" else "s"),
+                           if (length(ch@filter@conditions)) " \u00b7 filtered"))
+        }))
+    })
+    observeEvent(input$chapter_reorder, {
+      ids <- as.character(unlist(input$chapter_reorder))
+      p <- tryCatch(project_reorder_chapters(state$project(), ids), error = function(e) NULL)
+      if (!is.null(p)) state$update(function(old) project_reorder_chapters(old, ids))
+    })
+    output$chapter_num <- renderText({
+      p <- state$project()
+      ids <- vapply(p@chapters, function(ch) ch@id, character(1))
+      pos <- match(state$active(), ids)
+      req(!is.na(pos))
+      sprintf("Chapter %d", pos)
     })
     observeEvent(input$select_chapter, state$set_active(input$select_chapter))
 

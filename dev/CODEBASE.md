@@ -230,6 +230,7 @@ The server and the browser only talk through a few names. Renaming either side b
 | R -> JS | same | `studio:set-roles` | `mod-wizard-server.R` (restores roles when editing an item) | `dnd.js` |
 | R -> JS | same | `studio:step` | `mod-wizard-server.R` | `wizard.js` |
 | R -> JS | `studio_toast()` | `studio:toast` | `ui-components.R` | `studio.js` |
+| JS -> R | drop on `.outline-list[data-reorder-input]` sends the chapter ids in the new order | `project-chapter_reorder` | `mod-project-server.R` (`output$outline`) | `www/js/project.js` -> `project_reorder_chapters()` |
 
 Asset registration: the CSS/JS file lists live in `.studio_css` and `.studio_js` in `R/studio-ui.R` (plus `theme-init.js` loaded in `<head>`). A new file under `www/` is not used until it is listed there (`/add-frontend-asset`). Custom message handlers must take one argument.
 
@@ -241,7 +242,7 @@ flowchart LR
   end
   subgraph js["www/js"]
     direction LR
-    j0["theme-init (head)"] --> j1[studio] --> j2[dnd] --> j3[upload] --> j4[wizard]
+    j0["theme-init (head)"] --> j1[studio] --> j2[dnd] --> j3[upload] --> j4[wizard] --> j5[project]
   end
   REG[".studio_css / .studio_js<br/>R/studio-ui.R"] --> css
   REG --> js

@@ -231,6 +231,19 @@ project_move_chapter <- function(project, chapter_id, by) {
   project
 }
 
+#' Put the chapters in the order of `ids` (all chapter ids, each once). Used by
+#' drag-and-drop; anything that is not a permutation of the current ids is refused.
+#' @noRd
+project_reorder_chapters <- function(project, ids) {
+  have <- vapply(project@chapters, function(ch) ch@id, character(1))
+  ids <- as.character(ids)
+  if (!setequal(ids, have) || anyDuplicated(ids)) {
+    stop("The new chapter order must list every chapter exactly once.", call. = FALSE)
+  }
+  project@chapters <- project@chapters[match(ids, have)]
+  project
+}
+
 #' Copy a chapter (with fresh ids) right after the original. Change the
 #' copy's filter afterwards to compare subsets side by side.
 #' @noRd

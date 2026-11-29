@@ -1,7 +1,7 @@
 # ==== App shell: UI ====
 
 .studio_css <- c("tokens", "base", "layout", "components", "wizard", "results", "project", "dark")
-.studio_js <- c("studio", "dnd", "upload", "wizard")
+.studio_js <- c("studio", "dnd", "upload", "wizard", "project")
 
 studio_ui <- function() {
   analyses <- analysis_registry()
