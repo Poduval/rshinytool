@@ -1,17 +1,22 @@
 Package: rshinytool
-Title: rshinytool
-Version: 0.0.2
-Date: 2021-10-22
+Title: Shiny Tools for Statistical Analysis Without Coding
+Version: 0.1.0
 Authors@R: 
     person(given = "Rakesh",
            family = "Poduval",
            role = c("aut", "cre"),
            email = "poduval.rakesh@icloud.com")
-Description: shiny tool for statistical analysis - NO CODING
+Description: A collection of ready-to-run 'shiny' applications for
+    statistical analysis that require no coding from the end user.
 License: GPL-2
-Imports: 
+Depends:
+    R (>= 4.1.0)
+Imports:
+    S7 (>= 0.2.0),
     shiny
+Suggests: 
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
 Encoding: UTF-8
-LazyData: true
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.1.1
+Config/roxygen2/version: 8.1.1

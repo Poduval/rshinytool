@@ -1,6 +1,9 @@
-^Packaging\.R$
 ^release$
 ^renv$
 ^renv\.lock$
 ^.*\.Rproj$
 ^\.Rproj\.user$
+^\.claude$
+^CLAUDE\.md$
+^dev$
+^\.github$
