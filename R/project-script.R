@@ -147,7 +147,8 @@ build_script <- function(project, cache = NULL, now = Sys.time()) {
     "# Run it top to bottom, or one section at a time.",
     "",
     script_data_lines(project), "",
-    script_type_lines(project@data, base), "")
+    script_type_lines(project@data, apply_types(project@data, project@overrides)), "",
+    script_prep_lines(project), if (length(project@steps)) "")
 
   counter <- 0L
   for (i in seq_along(project@chapters)) {

@@ -68,6 +68,7 @@ Chapter <- new_class(
 #' @param data The dataset as imported (untyped); fixed for the project's life.
 #' @param overrides Column type overrides, as in `apply_types()`.
 #' @param data_hash Content hash of `data`, part of every result's cache key.
+#' @param steps Ordered `PrepStep`s (project-prep.R), run before any chapter filter.
 #' @param counter Last number handed out by `project_next_id()`.
 #' @noRd
 Project <- new_class(
@@ -79,6 +80,7 @@ Project <- new_class(
     overrides = class_character,
     data_hash = class_character,
     chapters = class_list,
+    steps = class_list,
     counter = S7::class_integer,
     schema_version = S7::class_integer
   ),
@@ -86,7 +88,7 @@ Project <- new_class(
                          overrides = character()) {
     new_object(S7_object(), name = name, data = data, data_name = data_name,
                overrides = overrides, data_hash = hash_data(data),
-               chapters = list(), counter = 0L,
+               chapters = list(), steps = list(), counter = 0L,
                schema_version = .project_schema_version)
   },
   validator = function(self) {

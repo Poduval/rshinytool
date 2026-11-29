@@ -1,13 +1,19 @@
 # ==== Project: resolving an item to a result ====
 # Effective data for an item:
-#   project data -> type overrides (`project_data()`) -> chapter filter.
-# `project_data()` is the seam where ordered data-prep steps (recode, derive,
-# filter-out) will plug in later.
+#   project data -> type overrides -> prep steps (project-prep.R) -> type
+#   overrides (for the new columns) -> chapter filter.
+
+#' The data after the preparation steps, before the final typing.
+#' @return List: `data`, `problems` (skipped steps).
+#' @noRd
+project_prepared <- function(project) {
+  apply_steps(apply_types(project@data, project@overrides), project@steps)
+}
 
 #' The project's typed data frame (before any chapter filter).
 #' @noRd
 project_data <- function(project) {
-  apply_types(project@data, project@overrides)
+  apply_types(project_prepared(project)$data, project@overrides)
 }
 
 #' Data for one chapter after its filter.
@@ -36,7 +42,8 @@ item_key <- function(project, chapter, item) {
   hash_object(list(
     analysis = item@analysis_id, roles = item@roles, opts = item@opts,
     filter = filter_to_list(chapter@filter),
-    overrides = as.list(project@overrides), data = project@data_hash
+    overrides = as.list(project@overrides), steps = steps_to_list(project@steps),
+    data = project@data_hash
   ))
 }
 

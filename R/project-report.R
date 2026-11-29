@@ -199,6 +199,11 @@ build_report <- function(project, cache = NULL, now = Sys.time()) {
       if (length(overrides)) tagList(
         tags$dt("Column types set by hand"),
         tags$dd(paste(sprintf("%s as %s", names(overrides), overrides), collapse = "; ")))),
+    if (length(project@steps)) tagList(
+      h3("Data preparation"),
+      p("These steps were applied to the data before any chapter filter, in this order."),
+      tags$ol(lapply(project@steps, function(s) tags$li(describe_step(s)))),
+      lapply(project_prepared(project)$problems, function(m) p(class = "meta", m))),
     h3("Software"),
     p(sprintf("All analyses were run in R version %s (R Core Team, %s) using STATS Studio (R package statstudio %s).",
               r_version, R.version$year, version)),

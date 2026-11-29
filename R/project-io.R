@@ -11,7 +11,7 @@
 # NA is JSON null; NaN and +/-Inf (not valid JSON) go in a `special` field.
 
 .project_format <- "statstudio-project"
-.project_schema_version <- 1L
+.project_schema_version <- 2L   # 2: data preparation `steps` (version 1 files still load)
 
 # ---- values -------------------------------------------------------------
 
@@ -121,6 +121,9 @@ project_to_list <- function(project) {
     name = I(project@name), data_name = I(project@data_name),
     data_hash = I(project@data_hash), counter = project@counter,
     overrides = encode_value(project@overrides),
+    steps = lapply(project@steps, function(s) {
+      list(type = I(s@type), output = I(s@output), params = encode_value(s@params))
+    }),
     data = encode_data(project@data),
     chapters = lapply(project@chapters, chapter_out)
   )
@@ -150,6 +153,9 @@ project_from_list <- function(x) {
             "(for example a column type could not be restored exactly). ",
             "Results may differ from the original.", call. = FALSE)
   }
+  project@steps <- lapply(x$steps, function(s) {
+    PrepStep(chr_field(s$type), chr_field(s$output), decode_value(s$params) %||% list())
+  })
   project@chapters <- chapters
   project@counter <- as.integer(x$counter)
   project@schema_version <- as.integer(x$schema_version)
