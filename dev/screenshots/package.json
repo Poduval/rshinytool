@@ -1,0 +1,6 @@
+{
+  "name": "stat-studio-screenshots",
+  "private": true,
+  "description": "Dev-only: regenerates README screenshots (see .claude/skills/update-screenshots).",
+  "dependencies": { "puppeteer-core": "^24.0.0" }
+}

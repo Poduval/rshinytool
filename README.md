@@ -1,9 +1,50 @@
 # rshinytool
 
-A R package with some shiny applications integrated.
+A R package that ships **Stat Studio**, a no-code, drag-and-drop statistical analysis app built with Shiny.
 
-## About
-This is package to demonstrate how a shiny application can be integrated in a R package.
+## Why Stat Studio?
+
+Most statistical questions are routine: *Do these groups differ? Are these two variables related? How are my observations clustered?* Answering them in R is easy if you know the functions, and a barrier if you don't. Stat Studio puts a guided interface on top of base R so that both audiences are served:
+
+* **People who don't code** (students, analysts, lab and clinical teams, domain experts) can upload a file, drag variables into slots, and get tables, plots and a plain-language conclusion, with no code and no data leaving their machine.
+* **People who know R** get a fast way to run a first look at new data, check assumptions, and produce standard output. Every option mirrors the underlying R function (`t.test`, `aov`, `lm`, `kmeans`, ...), so the results are exactly what you would get from the console, and are easy to reproduce or extend in your own scripts. It is also handy for handing a quick analysis tool to a colleague who does not use R.
+
+Stat Studio is meant for **basic, routine analyses**. It is not a replacement for a full modelling workflow.
+
+## Tour
+
+**1. Load data.** Drop in a CSV/TSV/TXT file, or try a built-in sample. Import settings cover delimiter and decimal mark.
+
+![Landing page: upload a file or try a sample](man/figures/01-landing.png)
+
+**2. Check how it was read.** See row/column counts, detected types, missing values and a preview. Change a column's type if the guess was wrong.
+
+![Data overview with column types and summaries](man/figures/02-data-overview.png)
+
+**3. Pick an analysis.**
+
+![Analysis hub with one card per analysis](man/figures/03-analysis-hub.png)
+
+**4. Drag variables into slots.** Slots show which variable types they accept and whether they are required. Click-to-assign works too.
+
+![Wizard step 1: assigning variables to roles](man/figures/04-wizard-variables.png)
+
+**5. Read the results.** Tables (downloadable as CSV), a plain-language summary, and plots (downloadable as PNG), here a regression with coefficients, model fit and diagnostics.
+
+![Regression results with coefficient table and summary](man/figures/05-regression-results.png)
+![Observed vs fitted plot](man/figures/06-regression-plot.png)
+
+## Available analyses
+
+| Analysis | Based on |
+|---|---|
+| Descriptive statistics | `summary`, `sd`, `quantile`, `table` |
+| Hypothesis tests | `t.test`, `wilcox.test`, `var.test`, `shapiro.test`, `chisq.test` |
+| ANOVA | `aov`, `TukeyHSD`, `bartlett.test`, `kruskal.test` |
+| Correlation & regression | `cor`, `cor.test`, `lm` |
+| Clustering | `kmeans` |
+
+The R side depends only on `shiny` and `S7`; all analysis uses base R. The interface is plain HTML/CSS/JavaScript bundled in the package, so it works offline.
 
 ## Installation
 
@@ -17,11 +58,15 @@ Or from a release tarball (download from GitHub Releases):
 install.packages("rshinytool_0.1.0.tar.gz", repos = NULL, type = "source")
 ```
 
-## Application list 
+## Usage
 
- - `rshinytool:::helloWorld()`
- - `rshinytool:::kmeansClustering()`: https://shiny.rstudio.com/gallery/kmeans-example.html
+```r
+rshinytool::statStudio()
+```
 
+## Extending
+
+Analyses are plug-ins registered in `analysis_registry()` (`R/studio-registry.R`). A new analysis is an engine (`R/calc-*.R`), plots (`R/plot-*.R`) and a spec (`R/analysis-*.R`); see `.claude/skills/add-analysis/SKILL.md`.
 
 ## Contributors
 
