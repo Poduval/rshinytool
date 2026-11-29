@@ -38,11 +38,23 @@ Add a free-text note to a chapter to record a decision or an interpretation. Not
 
 ## Save and reopen
 
-**Save project** writes one `.ssproj` file (JSON, gzip-compressed) with the data, column types, chapters, filters, analyses and notes. Open it again from the landing page.
+Projects are saved automatically on your computer and listed on the home page (**Projects**). Start a new one with **New project**: give it a name, then upload data or pick a sample.
+
+All saving and exporting is done from a project's card on the home page.
+
+## Save a project folder
+
+**Save** downloads a zip with one folder named after the project:
+
+* `<name>.R`: the full R code (base R only).
+* `<name>.RData`: the prepared data (after your preparation steps and column types), as the object `data`.
+* `<name>-report.html`: the self-contained report.
+* `<name>.qmd`: the same report as Quarto, with its `figures/` folder. Use the Export menu for R Markdown (`.Rmd`) instead.
+* `<name>.csv`: only for large data sets, which the R code reads from a file instead of embedding.
 
 ## Export
 
-The **Export** menu in the top bar offers three downloads:
+The card's **Export** menu offers single downloads, including the **Project file (.ssproj)**: one file (JSON, gzip-compressed) with the data, column types, chapters, filters, analyses and notes. Open it again with **Open a project file** on the home page, for example on another computer.
 
 ![The Export menu.](images/export-menu.png)
 

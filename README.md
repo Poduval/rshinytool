@@ -15,9 +15,9 @@ STATS Studio is meant for **basic, routine analyses**. It is not a replacement f
 
 ## Tour
 
-**1. Load data.** Drop in a CSV/TSV/TXT file, or try a built-in sample. Import settings cover delimiter and decimal mark.
+**1. Start a project.** The home page lists your projects and explains the workflow; every export (report, R code, data, a project folder) is made from a project's card. Click **New project**, name it, then drop in a CSV/TSV/TXT file or try a built-in sample. Import settings cover delimiter and decimal mark.
 
-![Landing page: upload a file or try a sample](man/figures/01-landing.png)
+![New project: name it and add data](man/figures/08-new-project.png)
 
 **2. Check how it was read.** See row/column counts, detected types, missing values and a preview. Change a column's type if the guess was wrong.
 
@@ -39,6 +39,10 @@ STATS Studio is meant for **basic, routine analyses**. It is not a replacement f
 **6. Organise it as a project.** Every result lands in a chapter of your project. Each chapter has its own row filter, and items can be reordered, edited or moved between chapters. Save the project to a `.ssproj` file, or export everything as one HTML report.
 
 ![Project view with a chapter, its row filter and a regression result](man/figures/07-project.png)
+
+**7. Save and export from the home page.** Back on the project list, **Save** downloads a folder named after the project with the full R code, the prepared data (`.RData`) and the report (`.html` and `.qmd`); the **Export** menu has the single formats.
+
+![Home page: guide and project cards](man/figures/01-landing.png)
 
 ## Documentation
 

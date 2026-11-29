@@ -28,12 +28,14 @@ The app opens in your browser (or the RStudio / Positron viewer). Stop it by pre
 
 ## 1. Load data
 
-The landing page has two ways in. Drop in your own file, or try one of four built-in samples (`iris`, `mtcars`, `ToothGrowth`, `PlantGrowth`) to explore the app first.
+Start from the home page with **New project**: name it, then drop in your own file, or try one of four built-in samples (`iris`, `mtcars`, `ToothGrowth`, `PlantGrowth`) to explore the app first.
 
-![The landing page: upload a file, open a saved project, or try a sample data set.](images/landing-light.png)
+![The home page: a short guide, your projects and the New project button.](images/landing-light.png)
 
 * **Files**: CSV, TSV, TXT, TAB and DAT, up to 50 MB. The delimiter is detected automatically (comma, semicolon, tab or pipe) and semicolon files are read with a decimal comma. Under **Import settings** you can override the delimiter and decimal mark, and say whether the first row holds column names.
 * **Projects**: a saved `.ssproj` file reopens the whole workspace, data included. See [Projects, reports and scripts](projects-and-export.html).
+
+The home page keeps all your projects: open one, or save and export it from its card.
 
 Everything has a dark theme as well. Use the moon button in the top bar; the app remembers your choice.
 

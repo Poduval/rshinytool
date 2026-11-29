@@ -40,11 +40,11 @@ flowchart TB
   end
   subgraph mods["Modules: mod-NAME-ui / mod-NAME-server"]
     direction LR
-    m1[landing] --- m2[data-overview] --- m6[data-prep] --- m3[project] --- m5[hub] --- m4["wizard (+ -results)"]
+    m1[landing] --- m7[newproject] --- m2[data-overview] --- m6[data-prep] --- m3[project] --- m5[hub] --- m4["wizard (+ -results)"]
   end
   subgraph proj["Project document: project-* (pure R)"]
     direction LR
-    p1[project-model] --- p2[project-filter] --- p7[project-prep] --- p3[project-resolve] --- p4[project-io] --- p9[project-workspace] --- p8[project-family] --- p5[project-report] --- p10[project-markdown] --- p6[project-script]
+    p1[project-model] --- p2[project-filter] --- p7[project-prep] --- p3[project-resolve] --- p4[project-io] --- p9[project-workspace] --- p11[project-folder] --- p8[project-family] --- p5[project-report] --- p10[project-markdown] --- p6[project-script]
   end
   subgraph ana["Per analysis: one quartet"]
     direction LR
@@ -66,8 +66,8 @@ Arrows mean "may depend on". Never point the other way (e.g. a `calc-` file must
 |---|---|---|
 | (none) | `studio-class.R`, `stat-studio.R`, `statstudio-package.R` | Exported surface: S7 `StudioApp`/`StatStudioApp`, `run_app()` generic, `statStudio()`, package imports and `.onLoad`. |
 | `studio-` | `ui`, `server`, `app`, `state`, `contract`, `registry` | Page skeleton, router, app object, shared state, extension contract (S7 classes), analysis list. |
-| `project-` | `model`, `filter`, `prep`, `resolve`, `family` (p-values of a chapter's analyses, adjustment, warning), `io`, `report`, `script` | The project document (`Project` > `Chapter` > `Item`, plus ordered data-preparation `PrepStep`s: new columns, row filters, column filters), structured row filters, `project-prep` (step types, checking, applying, describing, and the script lines of each step), item -> result resolver with cache keys, `.ssproj` save/load, `project-workspace` (autosaved `<id>.ssproj` + `<id>.json` summary per project in `getOption("statstudio.workspace")`; lists/loads/deletes for the landing-page dashboard), the self-contained HTML report, and the R script export assembler (with the `script_str()`/`script_num()`/... escaping helpers). No Shiny. |
-| `mod-` | `landing`, `data-overview`, `data-prep` (`-ui`, `-server`; a card inside the overview page), `project`, `hub`, `wizard` (`-ui`, `-server`, `-results`) | One Shiny module per screen. UI and server in separate files, coupled only by `id` and arguments. |
+| `project-` | `model`, `filter`, `prep`, `resolve`, `family` (p-values of a chapter's analyses, adjustment, warning), `io`, `report`, `script` | The project document (`Project` > `Chapter` > `Item`, plus ordered data-preparation `PrepStep`s: new columns, row filters, column filters), structured row filters, `project-prep` (step types, checking, applying, describing, and the script lines of each step), item -> result resolver with cache keys, `.ssproj` save/load, `project-workspace` (autosaved `<id>.ssproj` + `<id>.json` summary per project in `getOption("statstudio.workspace")`; lists/loads/deletes for the landing-page dashboard), the self-contained HTML report, and `project-folder` (the saved project folder zip: `.R`, `.RData`, report `.html`, `.qmd`/`.Rmd`), the R script export assembler (with the `script_str()`/`script_num()`/... escaping helpers). No Shiny. |
+| `mod-` | `landing` (home: guide, project cards, every export), `newproject` (name + upload/sample, creates the project), `data-overview`, `data-prep` (`-ui`, `-server`; a card inside the overview page), `project`, `hub`, `wizard` (`-ui`, `-server`, `-results`) | One Shiny module per screen. UI and server in separate files, coupled only by `id` and arguments. |
 | `analysis-` | `descriptives`, `tests`, `anova`, `regression`, `clustering`, `visualisation` (+ `analysis-info.R`: info popup texts, one `info_X()` each) | The `Analysis` spec: roles, options UI, plot-options UI, and a `run_*()` that glues calc + plot into an `AnalysisResult`. |
 | `calc-` | same five | Pure statistics. No Shiny. Raise readable `stop(call. = FALSE)` errors. |
 | `plot-` | same five | Base-graphics functions `function(result, popts)`. |
@@ -86,12 +86,13 @@ flowchart TB
   SS["studio_server()"] --> ST[("studio_state()<br/>rv: project, data, active, view, reset, edit, project_id, workspace<br/>data(), chapter_data(): reactives; result cache")]
   SS --> ROUTER{{"router<br/>observeEvent(input$studio_nav)"}}
   SS --> LAND["mod_landing_server('landing')"]
+  SS --> NEWP["mod_newproject_server('new')"]
   SS --> OV["mod_data_overview_server('overview')"]
   SS --> HUB["mod_hub_server('hub')"]
   SS --> PRJ["mod_project_server('project')"]
   SS --> WIZ["mod_wizard_server('wiz_ID', analysis, state)<br/>one per registry entry, made with lapply"]
 
-  LAND -->|"state$set_data()"| ST
+  NEWP -->|"state$set_data()"| ST
   OV -->|"state$set_override()"| ST
   PRJ -->|"edit chapters / items"| ST
   HUB -.->|"cards send studio_nav = wiz-ID"| ROUTER
@@ -103,8 +104,8 @@ flowchart TB
 
 Routing rules (`studio-server.R`, `studio-state.R`):
 
-- Views are `landing`, `overview`, `project`, `hub` and `wiz-<analysis id>`; `studio_views()` builds the list from the registry.
-- The client *asks* for a view (`studio_nav`); the server *decides*. Without data, `overview`, `project`, `hub` and `wiz-*` bounce to `landing` with a toast.
+- Views are `landing`, `new`, `overview`, `project`, `hub` and `wiz-<analysis id>`; `studio_views()` builds the list from the registry.
+- The client *asks* for a view (`studio_nav`); the server *decides*. Without data, `overview`, `project`, `hub` and `wiz-*` bounce to `landing` with a toast; `landing` and `new` always work. Exports are only offered on the landing project cards (download handlers per project id, `mod-landing-server.R`).
 - Changing the dataset or a type override sends `studio:reset`, which clears wizard slots on the client and resets each wizard on the server.
 
 ---
@@ -292,6 +293,7 @@ flowchart LR
 | `test-project-family.R` | Analyses expose raw `AnalysisResult@pvalues`, chapter family, adjustment/warning text, report section, project-page outputs | `project-family.R`, `studio-contract.R`, `mod-project-server.R` |
 | `test-project-report.R` | Report HTML content, numbering, escaping, items that cannot be computed | `project-report.R` |
 | `test-project-prep.R` | Each prep step against direct R, refused/skipped steps, cache key, save/load, the exported script rebuilding the prepared data, the prep module | `project-prep.R`, `mod-data-prep-*.R` |
+| `test-project-folder.R` | Project folder zip, landing-card exports, new-project module, router for `new` | `project-folder.R`, `mod-landing-*.R`, `mod-newproject-*.R` |
 | `test-project-workspace.R` | Workspace save/list/load/delete, id safety, dashboard open/delete/report via the landing module | `project-workspace.R`, `mod-landing-server.R` |
 | `test-project-script.R` | Escaping helpers, assembled script; the generated script is run and its numbers compared with each engine | `project-script.R`, `script-*.R` |
 | `test-studio-project.R` | State/project behaviour: dataset -> project, overrides reset views | `studio-state.R`, `mod-project-*.R` |
