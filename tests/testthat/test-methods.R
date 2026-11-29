@@ -28,7 +28,8 @@ test_that("every registered analysis produces methods text", {
     tests = list(tg, list(x = "len", y = "supp"), list(test = "t2")),
     anova = list(tg, list(response = "len", factors = "supp")),
     regression = list(tg, list(response = "len", predictors = "dose")),
-    clustering = list(ir, list(vars = c("Sepal.Length", "Petal.Length")), list(k = 3))
+    clustering = list(ir, list(vars = c("Sepal.Length", "Petal.Length")), list(k = 3)),
+    visualisation = list(tg, list(x = "supp", y = "len"), list(type = "bar", stat = "mean"))
   )
   for (a in analysis_registry()) {
     case <- cases[[a@id]]

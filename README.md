@@ -49,6 +49,7 @@ STATS Studio is meant for **basic, routine analyses**. It is not a replacement f
 | ANOVA | `aov`, `TukeyHSD`, `bartlett.test`, `kruskal.test` |
 | Correlation & regression | `cor`, `cor.test`, `lm` |
 | Clustering | `kmeans` |
+| Visualisation | `plot`, `lines`, `barplot`, `pie`, `boxplot` |
 
 ## Requirements
 

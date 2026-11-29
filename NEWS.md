@@ -1,5 +1,6 @@
 # statstudio (development version)
 
+* New **Visualisation** card in the hub: draw scatter, line, bar, pie and box plots of your data without running a test or model. Base graphics for now; options for the chart type, bar statistic, colour-by group, title, trend line and orientation. Included in the report and the R script export like every other analysis.
 * New app **STATS Studio** (`statStudio()`): upload data or use samples, inspect
   it, then run descriptives, hypothesis tests, ANOVA, correlation and
   regression, or k-means clustering through guided wizards with drag-and-drop

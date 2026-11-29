@@ -272,3 +272,25 @@ test_that("the Export menu offers report, script and data, and each download wor
                  "Statistical methods", fixed = TRUE)
   })
 })
+
+test_that("visualisation scripts run and reproduce the plotted data", {
+  d <- script_data()
+  cases <- list(
+    list(list(x = "other", y = "len", group = "supp"), list(type = "scatter")),
+    list(list(x = "other", y = "len"), list(type = "line")),
+    list(list(x = "supp", y = "len"), list(type = "bar", stat = "median")),
+    list(list(x = "grp3", group = "supp"), list(type = "bar")),
+    list(list(x = "grp3"), list(type = "pie")),
+    list(list(x = "len", y = "grp3"), list(type = "box")),
+    list(list(x = "len"), list(type = "box")))
+  for (cs in cases) {
+    r <- run_script(project_with(list(item("visualisation", cs[[1]], cs[[2]])), data = d))
+    got <- r$env$r1
+    res <- engine(project_with(list(item("visualisation", cs[[1]], cs[[2]])), data = d), 1)@payload$res
+    if (res$type %in% c("bar", "pie")) {
+      expect_equal(as.numeric(got), as.numeric(res$table), info = res$type)
+    } else {
+      expect_equal(nrow(got), res$n, info = res$type)
+    }
+  }
+})

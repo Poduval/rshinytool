@@ -68,7 +68,7 @@ Arrows mean "may depend on". Never point the other way (e.g. a `calc-` file must
 | `studio-` | `ui`, `server`, `app`, `state`, `contract`, `registry` | Page skeleton, router, app object, shared state, extension contract (S7 classes), analysis list. |
 | `project-` | `model`, `filter`, `resolve`, `io`, `report`, `script` | The project document (`Project` > `Chapter` > `Item`), structured row filters, item -> result resolver with cache keys, `.ssproj` save/load, the self-contained HTML report, and the R script export assembler (with the `script_str()`/`script_num()`/... escaping helpers). No Shiny. |
 | `mod-` | `landing`, `data-overview`, `project`, `hub`, `wizard` (`-ui`, `-server`, `-results`) | One Shiny module per screen. UI and server in separate files, coupled only by `id` and arguments. |
-| `analysis-` | `descriptives`, `tests`, `anova`, `regression`, `clustering` (+ `analysis-info.R`: info popup texts, one `info_X()` each) | The `Analysis` spec: roles, options UI, plot-options UI, and a `run_*()` that glues calc + plot into an `AnalysisResult`. |
+| `analysis-` | `descriptives`, `tests`, `anova`, `regression`, `clustering`, `visualisation` (+ `analysis-info.R`: info popup texts, one `info_X()` each) | The `Analysis` spec: roles, options UI, plot-options UI, and a `run_*()` that glues calc + plot into an `AnalysisResult`. |
 | `calc-` | same five | Pure statistics. No Shiny. Raise readable `stop(call. = FALSE)` errors. |
 | `plot-` | same five | Base-graphics functions `function(result, popts)`. |
 | `script-` | same five | `script_X(df, name, id, roles, opts)`: returns plain base-R code lines that reproduce the analysis for the R script export. Mirrors `calc-X`; every literal goes through the escaping helpers in `project-script.R`. |

@@ -140,3 +140,26 @@ info_clustering <- function() {
            url = "https://www.statlearning.com/"))
   )
 }
+
+info_visualisation <- function() {
+  list(
+    about = "Plots show the shape of your data and often reveal what no summary number can, before any test or model is run.",
+    method = c(
+      "Scatter plot: one point per row for two numeric variables; optionally a least-squares trend line.",
+      "Line plot: the same points joined in order of X, best for time or other ordered variables.",
+      "Bar plot: counts per category, or the mean, median or sum of a numeric Y variable per category.",
+      "Pie chart: each category's share of the row count (or of the sum of Y).",
+      "Box plot: median, quartiles and whiskers (1.5 x IQR) of a numeric variable, optionally per category. Rows with missing values are left out."),
+    use_when = c("To explore relationships, trends and group differences before testing.",
+                 "To check for outliers and unusual patterns, and to produce figures for a report."),
+    assumptions = "No statistical assumptions; the chart type must match the variable types (numeric or categorical).",
+    tips = c("Prefer bar or box plots to pie charts when there are more than a few categories.",
+             "A trend line is a description, not a test: use regression for estimates and p-values.",
+             "Download any plot as PNG from its tab."),
+    references = list(
+      .wiki("Box_plot", "Box plot"),
+      .wiki("Scatter_plot", "Scatter plot"),
+      .r_help("boxplot", "graphics"),
+      .r_help("barplot", "graphics"))
+  )
+}

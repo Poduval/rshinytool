@@ -18,7 +18,13 @@ test_that("every plot of every analysis draws without error and restores par()",
     run_regression(mt, list(response = "mpg", predictors = c("wt", "hp")), list()),
     run_regression(mt, list(predictors = c("mpg", "wt", "hp")), list()),
     run_clustering(ir, list(vars = c("Sepal.Length", "Petal.Length")), list(k = 3)),
-    run_clustering(ir, list(vars = names(ir)[1:4]), list(k = 3))
+    run_clustering(ir, list(vars = names(ir)[1:4]), list(k = 3)),
+    run_visualisation(tg, list(x = "dose", y = "len", group = "supp"), list(type = "scatter")),
+    run_visualisation(tg, list(x = "dose", y = "len"), list(type = "line")),
+    run_visualisation(tg, list(x = "supp", y = "len", group = "supp"), list(type = "bar", stat = "mean")),
+    run_visualisation(tg, list(x = "supp"), list(type = "pie")),
+    run_visualisation(tg, list(x = "len", y = "supp"), list(type = "box")),
+    run_visualisation(tg, list(x = "len"), list(type = "box"))
   )
   grDevices::pdf(NULL)
   on.exit(grDevices::dev.off(), add = TRUE)

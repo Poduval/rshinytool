@@ -1,9 +1,9 @@
 test_that("the registry satisfies the extension contract", {
   reg <- analysis_registry()
   ids <- vapply(reg, function(a) a@id, character(1))
-  expect_gte(length(reg), 5L)
+  expect_gte(length(reg), 6L)
   expect_false(anyDuplicated(ids) > 0)
-  expect_true(all(c("descriptives", "tests", "anova", "regression", "clustering") %in% ids))
+  expect_true(all(c("descriptives", "tests", "anova", "regression", "clustering", "visualisation") %in% ids))
   for (a in reg) {
     expect_true(S7::S7_inherits(a, Analysis), info = a@id)
     expect_match(a@id, "^[a-z][a-z0-9-]*$")
@@ -38,7 +38,8 @@ test_that("every registered analysis can run on suitable sample data", {
     tests = list(tg, list(x = "len", y = "supp"), list(test = "t2")),
     anova = list(tg, list(response = "len", factors = "supp"), list()),
     regression = list(tg, list(response = "len", predictors = "dose"), list()),
-    clustering = list(apply_types(s$iris$data), list(vars = c("Sepal.Length", "Petal.Length")), list(k = 3))
+    clustering = list(apply_types(s$iris$data), list(vars = c("Sepal.Length", "Petal.Length")), list(k = 3)),
+    visualisation = list(tg, list(x = "dose", y = "len"), list(type = "scatter"))
   )
   for (a in analysis_registry()) {
     case <- cases[[a@id]]

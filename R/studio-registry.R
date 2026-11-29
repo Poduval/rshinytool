@@ -13,7 +13,8 @@ analysis_registry <- function() {
     analysis_tests(),
     analysis_anova(),
     analysis_regression(),
-    analysis_clustering()
+    analysis_clustering(),
+    analysis_visualisation()
   )
 }
 
