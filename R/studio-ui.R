@@ -24,7 +24,7 @@ studio_ui <- function() {
           tags$button(type = "button", class = "crumb", `data-view-btn` = "project", `data-set-input` = "studio_nav", `data-value` = "project", "Project")),
         div(class = "topbar-right",
           uiOutput("dataset_chip", inline = TRUE),
-          uiOutput("save_ctl", inline = TRUE),
+          uiOutput("project_ctl", inline = TRUE),
           tags$button(type = "button", class = "icon-btn theme-toggle", `aria-label` = "Toggle dark mode",
                       title = "Toggle light/dark", studio_icon("moon", 18)))),
       tags$main(id = "main",

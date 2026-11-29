@@ -11,6 +11,11 @@
   and opened from a single `.ssproj` file (JSON, gzip-compressed). An item can
   be reopened with **Edit**: its variables and options are restored in the
   wizard, and re-running updates the same item.
+* **Export report** writes the project as one self-contained HTML file: chapters
+  with their subset, each analysis's conclusion, numbered tables and figures,
+  your notes, and a methods and reproducibility appendix (data fingerprint,
+  R and package versions, variables and options of every analysis). Items that
+  cannot be computed are listed as such. It prints cleanly to PDF.
 * The app code lives in the package (`R/studio-*.R`, `core-*`, `ui-*`, `mod-*`,
   `calc-*`, `plot-*`, `analysis-*`) and analyses are registered plug-ins; assets
   are in `inst/stat-studio/www`. Each module has separate `-ui.R` and

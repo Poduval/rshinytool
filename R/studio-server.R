@@ -37,12 +37,19 @@ studio_server <- function(input, output, session) {
     session$sendCustomMessage("studio:reset", list())
   }, ignoreInit = TRUE)
 
-  # Save: the browser downloads the project file.
-  output$save_ctl <- renderUI({
+  # Save and export: the browser downloads the project file or the report.
+  output$project_ctl <- renderUI({
     if (!state$has_data()) return(NULL)
-    downloadLink("save_project", class = "btn btn-secondary btn-sm",
-                 label = tagList(studio_icon("save", 16), "Save project"))
+    tagList(
+      downloadLink("export_report", class = "btn btn-secondary btn-sm",
+                   label = tagList(studio_icon("download", 16), "Export report")),
+      downloadLink("save_project", class = "btn btn-secondary btn-sm",
+                   label = tagList(studio_icon("save", 16), "Save project")))
   })
+  output$export_report <- downloadHandler(
+    filename = function() paste0(slugify(state$project()@name), "-report.html"),
+    content = function(file) write_report(state$project(), file, cache = state$cache)
+  )
   output$save_project <- downloadHandler(
     filename = function() paste0(slugify(state$project()@name), ".ssproj"),
     content = function(file) save_project(state$project(), file)
