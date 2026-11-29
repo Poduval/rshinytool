@@ -1,4 +1,4 @@
-# statstudio
+# statstudio <img src="man/figures/logo.png" align="right" height="139" alt="statstudio hex sticker" />
 
 A simple R package that ships **STATS Studio**, a no-code, drag-and-drop statistical analysis app built with Shiny.
 
