@@ -37,7 +37,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const next = async () => { await vclick('.wiz-next'); await sleep(1200); };
 
   // ==== STEPS (file names are referenced from README.md) ====
-  await shot('01-landing');
+  await nav('new');
+  await shot('08-new-project');
 
   await p.click('button[id$="sample_iris"]');
   await sleep(2800);                       // let the "Loaded sample" toast fade
@@ -60,6 +61,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
   await nav('project'); await sleep(800);
   await shot('07-project');
+
+  await nav('landing'); await sleep(2500);   // autosave lists the project
+  await shot('01-landing');
 
   await b.close();
 })().catch(e => { console.error(e); process.exit(1); });

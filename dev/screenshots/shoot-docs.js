@@ -60,7 +60,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   };
   const fresh = async sample => {
     await p.goto(`http://127.0.0.1:${PORT}`, { waitUntil: 'networkidle0' });
-    if (sample) { await p.click(`button[id$="sample_${sample}"]`); await sleep(2800); }
+    if (sample) { await nav('new'); await p.click(`button[id$="sample_${sample}"]`); await sleep(2800); }
   };
   const theme = t => p.evaluate(t => document.documentElement.setAttribute('data-theme', t), t);
 
@@ -68,9 +68,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
   // --- Session A: iris -------------------------------------------------
   await fresh();
-  await shot('landing-light');
-  await theme('dark'); await shot('landing-dark', { wait: 600 }); await theme('light');
-
+  await nav('new');
+  await shot('new-project');
   await p.click('button[id$="sample_iris"]'); await sleep(2800);
   await shot('overview-top');
   await shot('overview-full', { full: 2400, wait: 300 });
@@ -122,11 +121,18 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await p.evaluate(() => { const d = [...document.querySelectorAll('details.filter-form')].find(e => e.offsetParent); d && d.setAttribute('open', ''); });
   await sleep(600);
   await shot('project-filter-form');
-  await p.evaluate(() => { const d = [...document.querySelectorAll('header details, .topbar details, details')].find(e => e.offsetParent && /Export/.test(e.textContent) && e.querySelector('summary') && /Export/.test(e.querySelector('summary').textContent)); d && d.setAttribute('open', ''); });
   await sleep(600);
-  await shot('export-menu', { shot: { clip: { x: 700, y: 0, width: 700, height: 240 } } });
-  await theme('dark'); await p.evaluate(() => document.querySelectorAll('details[open]').forEach(d => d.removeAttribute('open')));
-  await shot('project-dark', { wait: 600 }); await theme('light');
+  await p.evaluate(() => document.querySelectorAll('details[open]').forEach(d => d.removeAttribute('open')));
+  await theme('dark'); await shot('project-dark', { wait: 600 }); await theme('light');
+
+  // Home page with the project card (autosave runs ~1.5 s after the last edit)
+  await nav('landing'); await sleep(2500);
+  await shot('landing-light', { full: 1800 });
+  await p.evaluate(() => { const d = [...document.querySelectorAll('details.export-menu')].find(e => e.offsetParent); d && d.setAttribute('open', ''); });
+  await sleep(600);
+  await shot('export-menu', { full: 900 });
+  await p.evaluate(() => document.querySelectorAll('details[open]').forEach(d => d.removeAttribute('open')));
+  await theme('dark'); await shot('landing-dark', { wait: 600, full: 1800 }); await theme('light');
 
   // --- Session B: ToothGrowth (two-group tests) --------------------------
   await fresh('ToothGrowth');
