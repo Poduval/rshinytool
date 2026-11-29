@@ -8,6 +8,15 @@
 \description{
 'STATS Studio', a no-code statistical workbench built with 'shiny'. Upload a data set, then run descriptive statistics, hypothesis tests, ANOVA, correlation and regression, or k-means clustering through guided drag-and-drop wizards. Everything runs locally in R.
 }
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://poduval.github.io/statstudio/}
+  \item \url{https://github.com/Poduval/statstudio}
+  \item Report bugs at \url{https://github.com/Poduval/statstudio/issues}
+}
+
+}
 \author{
 \strong{Maintainer}: Rakesh Poduval \email{poduval.rakesh@icloud.com}
 
