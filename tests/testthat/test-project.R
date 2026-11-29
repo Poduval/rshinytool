@@ -154,3 +154,81 @@ test_that("data hash depends on content, not identity", {
   d <- tg(); d$len[1] <- d$len[1] + 1
   expect_false(hash_data(d) == hash_data(tg()))
 })
+
+test_that("items and chapters move up and down, clamp at the ends and keep their ids", {
+  p <- Project(tg())
+  p <- project_add_chapter(p, "A"); p <- project_add_chapter(p, "B"); p <- project_add_chapter(p, "C")
+  a <- p@chapters[[1]]@id
+  for (txt in c("one", "two", "three")) p <- project_add_item(p, a, Item("note", text = txt))
+  texts <- function(p) vapply(project_get_chapter(p, a)@items, function(i) i@text, "")
+  titles <- function(p) vapply(p@chapters, function(ch) ch@title, "")
+  ids <- vapply(project_get_chapter(p, a)@items, function(i) i@id, "")
+
+  p2 <- project_move_item(p, a, ids[[1]], 1L)
+  expect_equal(texts(p2), c("two", "one", "three"))
+  expect_equal(texts(project_move_item(p2, a, ids[[1]], 1L)), c("two", "three", "one"))
+  expect_equal(texts(project_move_item(p, a, ids[[1]], -1L)), texts(p))   # already first
+  expect_equal(texts(project_move_item(p, a, ids[[3]], 1L)), texts(p))    # already last
+  expect_equal(project_get_item(p2, a, ids[[1]])@text, "one")             # ids stay with items
+  expect_equal(texts(p), c("one", "two", "three"))                         # original untouched
+
+  expect_equal(titles(project_move_chapter(p, a, 1L)), c("B", "A", "C"))
+  expect_equal(titles(project_move_chapter(p, a, -1L)), c("A", "B", "C"))
+  expect_error(project_move_item(p, a, "i99", 1L), "No item")
+  expect_error(project_move_chapter(p, "c99", 1L), "No chapter")
+})
+
+test_that("moving does not change results or cache keys", {
+  p <- Project(tg())
+  p <- project_add_chapter(p, "C")
+  cid <- p@chapters[[1]]@id
+  p <- project_add_item(p, cid, Item("analysis", "descriptives", roles = list(vars = "len"),
+                                     opts = list(stats = "mean", digits = 2)))
+  p <- project_add_item(p, cid, Item("note", text = "n"))
+  i1 <- p@chapters[[1]]@items[[1]]@id
+  cache <- new_result_cache()
+  k1 <- resolve_item(p, cid, i1, cache)$key
+  k2 <- resolve_item(project_move_item(p, cid, i1, 1L), cid, i1, cache)$key
+  expect_identical(k1, k2)
+  expect_length(ls(cache), 1L)
+})
+
+test_that("a moved item survives save and load in its new position", {
+  p <- Project(tg())
+  p <- project_add_chapter(p, "C")
+  cid <- p@chapters[[1]]@id
+  for (txt in c("a", "b")) p <- project_add_item(p, cid, Item("note", text = txt))
+  p <- project_move_item(p, cid, p@chapters[[1]]@items[[1]]@id, 1L)
+  f <- tempfile(); save_project(p, f)
+  q <- load_project(f)
+  expect_equal(vapply(q@chapters[[1]]@items, function(i) i@text, ""), c("b", "a"))
+})
+
+test_that("an item moves to another chapter, keeps its id and uses the new chapter's rows", {
+  p <- Project(tg())
+  p <- project_add_chapter(p, "All")
+  p <- project_add_chapter(p, "VC", Filter(list(FilterCondition("supp", "==", "VC"))))
+  a <- p@chapters[[1]]@id; b <- p@chapters[[2]]@id
+  p <- project_add_item(p, a, Item("analysis", "descriptives", roles = list(vars = "len"),
+                                   opts = list(stats = "n", digits = 0)))
+  p <- project_add_item(p, a, Item("note", text = "stays"))
+  p <- project_add_item(p, b, Item("note", text = "already here"))
+  iid <- p@chapters[[1]]@items[[1]]@id
+  cache <- new_result_cache()
+  before <- resolve_item(p, a, iid, cache)
+  expect_equal(before$n_kept, 60L)
+
+  q <- project_move_item_to_chapter(p, a, iid, b)
+  expect_equal(vapply(project_get_chapter(q, a)@items, function(i) i@text, ""), "stays")
+  expect_equal(vapply(project_get_chapter(q, b)@items, function(i) i@id, "")[[2]], iid)  # appended
+  after <- resolve_item(q, b, iid, cache)
+  expect_equal(after$status, "ok")
+  expect_equal(after$n_kept, 30L)
+  expect_false(identical(before$key, after$key))      # different subset, so recomputed
+  expect_error(project_get_item(q, a, iid), "No item")
+  expect_length(p@chapters[[1]]@items, 2L)             # original untouched
+
+  expect_identical(project_move_item_to_chapter(p, a, iid, a), p)
+  expect_error(project_move_item_to_chapter(p, a, "i99", b), "No item")
+  expect_error(project_move_item_to_chapter(p, a, iid, "c99"), "No chapter")
+})

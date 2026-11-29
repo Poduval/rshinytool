@@ -187,6 +187,48 @@ project_remove_chapter <- function(project, chapter_id) {
   project
 }
 
+# Move element `idx` of a list by `by` places; no change at the ends.
+move_element <- function(x, idx, by) {
+  to <- idx + as.integer(by)
+  if (to < 1L || to > length(x)) return(x)
+  order <- seq_along(x)
+  order[c(idx, to)] <- order[c(to, idx)]
+  x[order]
+}
+
+#' Move an item up (`by = -1`) or down (`by = 1`) within its chapter.
+#' @noRd
+project_move_item <- function(project, chapter_id, item_id, by) {
+  idx <- chapter_index(project, chapter_id)
+  ch <- project@chapters[[idx]]
+  ch@items <- move_element(ch@items, item_index(ch, item_id), by)
+  project@chapters[[idx]] <- ch
+  project
+}
+
+#' Move an item to the end of another chapter, keeping its id.
+#'
+#' A moved analysis is computed on the target chapter's rows, so its result
+#' changes if the two chapters have different filters. Moving to the chapter
+#' the item is already in changes nothing.
+#' @noRd
+project_move_item_to_chapter <- function(project, chapter_id, item_id, to_chapter_id) {
+  from <- chapter_index(project, chapter_id)
+  to <- chapter_index(project, to_chapter_id)
+  item <- project_get_item(project, chapter_id, item_id)
+  if (from == to) return(project)
+  project@chapters[[from]]@items <- project@chapters[[from]]@items[-item_index(project@chapters[[from]], item_id)]
+  project@chapters[[to]]@items <- c(project@chapters[[to]]@items, list(item))
+  project
+}
+
+#' Move a chapter up (`by = -1`) or down (`by = 1`).
+#' @noRd
+project_move_chapter <- function(project, chapter_id, by) {
+  project@chapters <- move_element(project@chapters, chapter_index(project, chapter_id), by)
+  project
+}
+
 #' Copy a chapter (with fresh ids) right after the original. Change the
 #' copy's filter afterwards to compare subsets side by side.
 #' @noRd

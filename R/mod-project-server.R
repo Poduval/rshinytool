@@ -56,6 +56,20 @@ mod_project_server <- function(id, state) {
       state$update(function(p) project_add_chapter(p, paste("Chapter", length(p@chapters) + 1L)))
       state$set_active(state$project()@chapters[[length(state$project()@chapters)]]@id)
     })
+    output$chapter_move <- renderUI({
+      p <- state$project()
+      ids <- vapply(p@chapters, function(ch) ch@id, character(1))
+      pos <- match(state$active(), ids)
+      req(!is.na(pos))
+      tagList(
+        move_button(ns("chapter_move"), "up", "Move chapter up", disabled = pos == 1L),
+        move_button(ns("chapter_move"), "down", "Move chapter down", disabled = pos == length(ids)))
+    })
+    observeEvent(input$chapter_move, {
+      by <- c(up = -1L, down = 1L)[[input$chapter_move]]
+      cid <- state$active()
+      state$update(function(p) project_move_chapter(p, cid, by))
+    })
     observeEvent(input$chapter_dup, {
       cid <- state$active()
       idx <- chapter_index(state$project(), cid)
@@ -191,7 +205,49 @@ mod_project_server <- function(id, state) {
         return(empty_state("chart", "Nothing in this chapter yet",
                            "Add an analysis, or write a note to keep with your results."))
       }
-      tagList(lapply(xs, function(x) item_card(x$item, x$res, ns)))
+      tagList(lapply(seq_along(xs), function(i) {
+        x <- xs[[i]]
+        item_card(x$item, x$res, ns, pos = i, n = length(xs),
+                  editing = identical(editing(), x$item@id), other_chapters = other_chapters())
+      }))
+    })
+
+    # other chapters an item can be moved to, as list(id =, title =) entries
+    other_chapters <- reactive({
+      chs <- state$project()@chapters
+      keep <- chs[vapply(chs, function(ch) !identical(ch@id, state$active()), logical(1))]
+      lapply(keep, function(ch) list(id = ch@id, title = ch@title))
+    })
+    observeEvent(input$item_to_chapter, {
+      parts <- strsplit(input$item_to_chapter, "|", fixed = TRUE)[[1]]
+      req(length(parts) == 2L)
+      target <- tryCatch(project_get_chapter(state$project(), parts[[2]]), error = function(e) NULL)
+      req(target)
+      edit_chapter(function(p, cid) project_move_item_to_chapter(p, cid, parts[[1]], target@id))
+      studio_toast(session, sprintf("Moved to \"%s\". It now uses that chapter's rows.", target@title), "success")
+    })
+
+    # -- reorder and edit notes ---------------------------------------------
+    observeEvent(input$item_move, {
+      parts <- strsplit(input$item_move, "|", fixed = TRUE)[[1]]
+      req(length(parts) == 2L, parts[[2]] %in% c("up", "down"))
+      by <- c(up = -1L, down = 1L)[[parts[[2]]]]
+      edit_chapter(function(p, cid) project_move_item(p, cid, parts[[1]], by))
+    })
+    editing <- reactiveVal(NULL)            # id of the note being edited
+    observeEvent(state$active(), editing(NULL))
+    observeEvent(input$note_edit, editing(input$note_edit))
+    observeEvent(input$note_cancel, editing(NULL))
+    observeEvent(input$note_save, {
+      text <- trimws(input$note_edit_text)
+      if (!nzchar(text)) {
+        studio_toast(session, "A note cannot be empty. Remove it instead.", "warn")
+        return()
+      }
+      iid <- editing()
+      req(iid)
+      edit_chapter(function(p, cid) project_update_item(p, cid, iid, text = text))
+      editing(NULL)
     })
     observeEvent(input$item_edit, {
       state$open_item(state$active(), input$item_edit)
@@ -209,15 +265,30 @@ mod_project_server <- function(id, state) {
   })
 }
 
-# One item of a chapter: header (title, remove) and its result or problem.
-item_card <- function(item, res, ns) {
+# Small arrow button; `value` is sent to `input_id` (item moves also carry the id).
+move_button <- function(input_id, direction, label, disabled = FALSE, value = direction) {
+  tags$button(type = "button", class = "icon-btn", `data-set-input` = input_id,
+              `data-value` = value, `aria-label` = label, title = label,
+              disabled = if (disabled) "disabled", studio_icon(direction, 16))
+}
+
+# One item of a chapter: header (title, move, edit, remove) and its result or
+# problem. `pos`/`n` disable the arrows at the ends; `editing` swaps a note's
+# text for an editor; `other_chapters` fills the "Move to" menu.
+item_card <- function(item, res, ns, pos = 1L, n = 1L, editing = FALSE, other_chapters = list()) {
   is_note <- item@type == "note"
   analysis <- if (!is_note) get_analysis(item@analysis_id)
   title <- if (nzchar(item@title)) item@title else if (is_note) "Note" else
     if (is.null(analysis)) item@analysis_id else analysis@title
   body <- switch(res$status,
     ok = result_body_ui(res$result, ns, prefix = paste0(item@id, "_")),
-    note = p(class = "note-text", item@text),
+    note = if (editing) {
+      div(class = "note-editor",
+        textAreaInput(ns("note_edit_text"), NULL, value = item@text, rows = 4, width = "100%"),
+        div(class = "item-actions",
+          actionButton(ns("note_save"), "Save note", class = "btn btn-primary btn-sm"),
+          actionButton(ns("note_cancel"), "Cancel", class = "btn btn-secondary btn-sm")))
+    } else p(class = "note-text", item@text),
     incomplete = , filter_error = , empty = , error = div(class = "callout callout-warn", studio_icon("alert", 18),
       div(strong(if (res$status == "error") "This analysis could not be run." else "This item needs attention."),
           tags$ul(lapply(res$problems, tags$li)))))
@@ -226,6 +297,22 @@ item_card <- function(item, res, ns) {
       div(class = "item-title", if (!is_note && !is.null(analysis)) div(class = "analysis-icon small", studio_icon(analysis@icon, 18)),
           h2(title)),
       div(class = "item-actions",
+        move_button(ns("item_move"), "up", "Move up", disabled = pos == 1L,
+                    value = paste0(item@id, "|up")),
+        move_button(ns("item_move"), "down", "Move down", disabled = pos == n,
+                    value = paste0(item@id, "|down")),
+        if (length(other_chapters)) {
+          tags$details(class = "move-menu",
+            tags$summary(class = "btn btn-secondary btn-sm", "Move to\u2026"),
+            div(class = "menu", lapply(other_chapters, function(ch) {
+              tags$button(type = "button", `data-set-input` = ns("item_to_chapter"),
+                          `data-value` = paste0(item@id, "|", ch$id), ch$title)
+            })))
+        },
+        if (is_note && !editing) {
+          tags$button(type = "button", class = "btn btn-secondary btn-sm", `data-set-input` = ns("note_edit"),
+                      `data-value` = item@id, "Edit")
+        },
         if (!is_note && !is.null(analysis)) {
           tags$button(type = "button", class = "btn btn-secondary btn-sm", `data-set-input` = ns("item_edit"),
                       `data-value` = item@id, `aria-label` = paste("Edit", title), "Edit")

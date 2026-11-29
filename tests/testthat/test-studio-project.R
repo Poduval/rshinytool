@@ -243,3 +243,73 @@ test_that("another analysis' wizard ignores the edit, and a broken item opens on
     expect_equal(bound()$item, first_item(state)@id)
   })
 })
+
+test_that("project view: reorder items and chapters, edit notes", {
+  state <- tg_state()
+  cid <- shiny::isolate(state$rv$active)
+  state$update(function(p) {
+    p <- project_add_item(p, cid, Item("note", text = "first"))
+    p <- project_add_item(p, cid, Item("note", text = "second"))
+    project_add_chapter(p, "Other")
+  })
+  texts <- function() vapply(project_get_chapter(state$rv$project, cid)@items, function(i) i@text, "")
+  shiny::testServer(mod_project_server, args = list(state = state), {
+    ids <- vapply(project_get_chapter(state$rv$project, cid)@items, function(i) i@id, "")
+    session$setInputs(item_move = paste0(ids[[1]], "|down"))
+    expect_equal(texts(), c("second", "first"))
+    session$setInputs(item_move = paste0(ids[[1]], "|down"))     # already last: no change
+    expect_equal(texts(), c("second", "first"))
+    session$setInputs(item_move = paste0(ids[[1]], "|sideways"))  # ignored
+    expect_equal(texts(), c("second", "first"))
+
+    session$setInputs(chapter_move = "down")
+    expect_equal(vapply(state$rv$project@chapters, function(ch) ch@title, ""), c("Other", "Chapter 1"))
+    expect_equal(state$rv$active, cid)                            # still on the same chapter
+    session$setInputs(chapter_move = "up")
+    expect_equal(state$rv$project@chapters[[1]]@id, cid)
+
+    # edit a note: the editor appears, empty text is refused, cancel keeps the text
+    session$setInputs(note_edit = ids[[1]])
+    expect_match(paste(output$items$html, collapse = ""), "note_edit_text", fixed = TRUE)
+    session$setInputs(note_edit_text = "  ", note_save = 1)
+    expect_equal(texts(), c("second", "first"))
+    session$setInputs(note_edit_text = "changed", note_cancel = 1)
+    expect_equal(texts(), c("second", "first"))
+    expect_no_match(paste(output$items$html, collapse = ""), "note_edit_text", fixed = TRUE)
+
+    session$setInputs(note_edit = ids[[1]])
+    session$setInputs(note_edit_text = "  rewritten \n text ", note_save = 2)
+    expect_equal(texts(), c("second", "rewritten \n text"))   # "first" had moved to position 2
+    expect_equal(project_get_chapter(state$rv$project, cid)@items[[2]]@id, ids[[1]])
+  })
+})
+
+test_that("the report follows the order of chapters and items", {
+  p <- Project(datasets::iris, "Order")
+  p <- project_add_chapter(p, "Alpha"); p <- project_add_chapter(p, "Beta")
+  p <- project_move_chapter(p, p@chapters[[1]]@id, 1L)
+  html <- build_report(p)
+  expect_lt(regexpr("1. Beta", html, fixed = TRUE), regexpr("2. Alpha", html, fixed = TRUE))
+})
+
+test_that("project view: the Move to menu lists other chapters and moves the item", {
+  state <- tg_state()
+  c1 <- shiny::isolate(state$rv$active)
+  state$update(function(p) project_add_item(p, c1, Item("note", text = "movable")))
+  shiny::testServer(mod_project_server, args = list(state = state), {
+    expect_no_match(paste(output$items$html, collapse = ""), "Move to", fixed = TRUE)  # one chapter only
+    state$update(function(p) project_add_chapter(p, "Second"))
+    session$flushReact()
+    c2 <- state$rv$project@chapters[[2]]@id
+    html <- paste(output$items$html, collapse = "")
+    expect_match(html, "Move to", fixed = TRUE)
+    expect_match(html, "Second", fixed = TRUE)
+    iid <- state$rv$project@chapters[[1]]@items[[1]]@id
+    session$setInputs(item_to_chapter = paste0(iid, "|", c2))
+    expect_length(project_get_chapter(state$rv$project, c1)@items, 0L)
+    expect_equal(project_get_chapter(state$rv$project, c2)@items[[1]]@id, iid)
+    session$setInputs(item_to_chapter = paste0(iid, "|c99"))          # unknown target: ignored
+    session$setInputs(item_to_chapter = "garbage")
+    expect_length(project_get_chapter(state$rv$project, c2)@items, 1L)
+  })
+})

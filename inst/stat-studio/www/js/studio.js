@@ -38,6 +38,13 @@
     S.setInput(el.getAttribute("data-set-input"), el.getAttribute("data-value"));
   });
 
+  // Dropdown menus built on <details>: close on outside click or after a choice.
+  document.addEventListener("click", function (e) {
+    document.querySelectorAll("details.move-menu[open]").forEach(function (d) {
+      if (!d.contains(e.target) || e.target.closest(".menu button")) d.removeAttribute("open");
+    });
+  });
+
   // Theme toggle
   function syncThemeIcon() {
     var dark = document.documentElement.getAttribute("data-theme") === "dark";

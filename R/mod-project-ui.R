@@ -23,6 +23,7 @@ mod_project_ui <- function(id) {
           div(class = "chapter-actions",
             tags$button(type = "button", class = "btn btn-primary", `data-set-input` = "studio_nav",
                         `data-value` = "hub", studio_icon("plus", 16), "Add analysis"),
+            uiOutput(ns("chapter_move"), class = "item-actions", inline = TRUE),
             tags$button(type = "button", class = "icon-btn", `data-set-input` = ns("chapter_dup"),
                         `data-value` = "1", `aria-label` = "Duplicate chapter",
                         title = "Duplicate chapter (to compare another subset)", studio_icon("copy", 16)),

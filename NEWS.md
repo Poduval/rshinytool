@@ -11,6 +11,8 @@
   and opened from a single `.ssproj` file (JSON, gzip-compressed). An item can
   be reopened with **Edit**: its variables and options are restored in the
   wizard, and re-running updates the same item.
+* Items and chapters can be moved up and down, items can be moved to another
+  chapter (they then use that chapter's rows), and notes can be edited in place.
 * **Export report** writes the project as one self-contained HTML file: chapters
   with their subset, each analysis's conclusion, numbered tables and figures,
   your notes, and a methods and reproducibility appendix (data fingerprint,
