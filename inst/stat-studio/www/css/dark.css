@@ -1,0 +1,27 @@
+/* Dark theme: only variable overrides. Toggled by [data-theme="dark"]. */
+html[data-theme="dark"] {
+  --bg: #0b1020;
+  --surface: #131a2e;
+  --surface-2: #1a2340;
+  --border: #243053;
+  --border-strong: #33426d;
+  --text: #e8ecf8;
+  --text-2: #c3cce6;
+  --muted: #8d9ac0;
+  --accent: #818cf8;
+  --accent-600: #a5b0ff;
+  --accent-soft: #232b55;
+  --accent-contrast: #0b1020;
+  --numeric: #67e8f9;
+  --numeric-soft: #12303a;
+  --categorical: #fbbf24;
+  --categorical-soft: #3a2c10;
+  --warn: #fbbf24;
+  --warn-soft: #33270d;
+  --danger-soft: #3b1618;
+  --info-soft: #1d2650;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
+  --shadow: 0 6px 18px rgba(0, 0, 0, .35);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, .5);
+}
+html[data-theme="dark"] .plot-card .shiny-plot-output { background: #fff; border-radius: 8px; }

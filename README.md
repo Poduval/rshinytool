@@ -1,4 +1,4 @@
-# rshinytool
+# statstudio
 
 A R package that ships **Stat Studio**, a no-code, drag-and-drop statistical analysis app built with Shiny.
 
@@ -49,19 +49,19 @@ The R side depends only on `shiny` and `S7`; all analysis uses base R. The inter
 ## Installation
 
 ```r
-remotes::install_github("Poduval/rshinytool")
+remotes::install_github("Poduval/statstudio")
 ```
 
 Or from a release tarball (download from GitHub Releases):
 
 ```r
-install.packages("rshinytool_0.1.0.tar.gz", repos = NULL, type = "source")
+install.packages("statstudio_0.1.0.tar.gz", repos = NULL, type = "source")
 ```
 
 ## Usage
 
 ```r
-rshinytool::statStudio()
+statstudio::statStudio()
 ```
 
 ## Extending

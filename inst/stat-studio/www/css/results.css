@@ -1,0 +1,15 @@
+/* Results step */
+.results { display: flex; flex-direction: column; gap: 14px; }
+.results-head { display: flex; justify-content: space-between; align-items: center; }
+.tabset { display: flex; flex-direction: column; gap: 16px; }
+.tab-bar { display: flex; gap: 4px; flex-wrap: wrap; padding: 4px; background: var(--surface-2); border-radius: 12px; align-self: flex-start; max-width: 100%; }
+.tab-btn { border: 0; background: none; padding: 8px 14px; border-radius: 9px; font-weight: 650; color: var(--muted); font-size: .9rem; }
+.tab-btn:hover { color: var(--text); }
+.tab-btn.is-active { background: var(--surface); color: var(--accent); box-shadow: var(--shadow-sm); }
+.tab-panel { display: none; flex-direction: column; gap: 14px; }
+.tab-panel.is-active { display: flex; animation: view-in .22s var(--ease); }
+.table-card .card-body { padding: 14px 20px 20px; }
+.table-head, .plot-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.plot-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px 20px; box-shadow: var(--shadow-sm); }
+.plot-card .shiny-plot-output { width: 100% !important; background: #fff; border-radius: 8px; }
+.downloadlink, a.shiny-download-link { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
