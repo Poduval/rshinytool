@@ -81,7 +81,7 @@ plot_viz_box <- function(result, popts) {
   horiz <- opt_flag(popts, "horizontal", FALSE)
   local_studio_par()
   if (is.null(d$x)) {
-    graphics::boxplot(d$y, horizontal = horiz, col = "#C7D2FE", border = studio_palette(1),
+    graphics::boxplot(d$y, horizontal = horiz, col = "#C9DCEC", border = studio_palette(1),
                       medcol = studio_palette(4)[4], outpch = 19, outcol = studio_palette(1),
                       main = viz_title(popts, r$ylab), xlab = if (horiz) r$ylab else "",
                       ylab = if (horiz) "" else r$ylab)

@@ -26,7 +26,7 @@ plot_desc_box <- function(result, popts) {
   cols <- studio_palette(max(1L, nlevels(p$group_values)))
   for (v in p$num_vars) {
     if (is.null(p$group_values)) {
-      graphics::boxplot(p$data[[v]], main = v, ylab = v, col = "#C7D2FE",
+      graphics::boxplot(p$data[[v]], main = v, ylab = v, col = "#C9DCEC",
                         border = studio_palette(1), medcol = studio_palette(4)[4],
                         outpch = 19, outcol = studio_palette(1))
     } else {

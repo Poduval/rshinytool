@@ -11,15 +11,15 @@ plot_test_main <- function(result, popts) {
     graphics::hist(x, breaks = "FD", main = r$x, xlab = r$x,
                    col = grDevices::adjustcolor(col, 0.85), border = "white")
     graphics::abline(v = mean(x), col = studio_palette(4)[4], lwd = 3)
-    if (r$kind != "shapiro") graphics::abline(v = r$mu, lty = 2, lwd = 2, col = "#334155")
+    if (r$kind != "shapiro") graphics::abline(v = r$mu, lty = 2, lwd = 2, col = "#3C5166")
     graphics::legend("topright", bty = "n", lwd = c(3, if (r$kind != "shapiro") 2),
                      lty = c(1, if (r$kind != "shapiro") 2),
-                     col = c(studio_palette(4)[4], if (r$kind != "shapiro") "#334155"),
+                     col = c(studio_palette(4)[4], if (r$kind != "shapiro") "#3C5166"),
                      legend = c("Sample mean", if (r$kind != "shapiro") paste("Hypothesised:", r$mu)))
   } else if (r$kind %in% c("tpair", "wilcox_paired")) {
     graphics::hist(r$diff, breaks = "FD", main = paste("Differences:", r$x, "-", r$y),
                    xlab = "Difference", col = grDevices::adjustcolor(col, 0.85), border = "white")
-    graphics::abline(v = 0, lty = 2, lwd = 2, col = "#334155")
+    graphics::abline(v = 0, lty = 2, lwd = 2, col = "#3C5166")
     graphics::abline(v = mean(r$diff), lwd = 3, col = studio_palette(4)[4])
   } else if (r$kind %in% c("t2", "wilcox", "var", "kruskal")) {
     d <- r$d
@@ -66,7 +66,7 @@ plot_test_multi <- function(r) {
   graphics::points(raw, rev(seq_len(k)), pch = 1, cex = 1.4, lwd = 2, col = studio_palette(1))
   graphics::points(adj, rev(seq_len(k)), pch = 19, cex = 1.4,
                    col = ifelse(r$adjusted < r$alpha, studio_palette(4)[4], studio_palette(1)))
-  graphics::abline(v = -log10(r$alpha), lty = 2, col = "#334155")
+  graphics::abline(v = -log10(r$alpha), lty = 2, col = "#3C5166")
   graphics::legend("bottomright", bty = "n", pch = c(1, 19), pt.lwd = 2, col = studio_palette(1),
                    legend = c("Unadjusted", "Adjusted (red: significant)"))
 }
@@ -87,7 +87,7 @@ plot_test_multi <- function(r) {
   graphics::points(raw, yy, pch = 1, cex = 1.4, lwd = 2, col = studio_palette(1))
   graphics::points(adj, yy, pch = 19, cex = 1.4,
                    col = ifelse(r$adjusted < r$alpha, studio_palette(4)[4], studio_palette(1)))
-  graphics::abline(v = -log10(r$alpha), lty = 2, col = "#334155")
+  graphics::abline(v = -log10(r$alpha), lty = 2, col = "#3C5166")
   graphics::legend("bottomright", bty = "n", pch = c(1, 19), pt.lwd = 2, col = studio_palette(1),
                    legend = c("Unadjusted", "Adjusted (red: significant)"))
 }

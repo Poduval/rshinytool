@@ -3,8 +3,8 @@
 #' Palette used across all plots; first colour is the accent.
 #' @noRd
 studio_palette <- function(n = 8L) {
-  base <- c("#4F46E5", "#0EA5A4", "#F59E0B", "#EF4444", "#8B5CF6",
-            "#10B981", "#EC4899", "#64748B")
+  base <- c("#2A5C85", "#5FA86B", "#F59E0B", "#EF4444", "#8B5CF6",
+            "#3A9BB5", "#EC4899", "#64748B")
   rep_len(base, n)
 }
 
@@ -15,8 +15,8 @@ studio_palette <- function(n = 8L) {
 #' @noRd
 local_studio_par <- function(..., .env = parent.frame()) {
   args <- list(mar = c(4.4, 4.6, 2.4, 1), mgp = c(2.6, 0.7, 0), las = 1,
-               bty = "l", col.axis = "#475569", col.lab = "#334155",
-               col.main = "#0F172A", fg = "#94A3B8", cex.axis = 0.95,
+               bty = "l", col.axis = "#475569", col.lab = "#3C5166",
+               col.main = "#0B1F33", fg = "#94A3B8", cex.axis = 0.95,
                cex.lab = 1.05, font.main = 2, cex.main = 1.1, tcl = -0.3)
   args <- utils::modifyList(args, list(...))
   old <- do.call(graphics::par, args)

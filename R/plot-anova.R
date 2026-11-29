@@ -51,7 +51,7 @@ plot_anova_tukey <- function(result, popts) {
                  main = ttl, cex.main = if (has_ci) 1.2 else 0.95)
   if (has_ci) graphics::segments(tk$Lower, seq_len(k), tk$Upper, seq_len(k), lwd = 2.5, col = cols)
   graphics::axis(2, at = seq_len(k), labels = tk$Comparison, las = 1, cex.axis = 0.85)
-  graphics::abline(v = 0, lty = 2, col = "#334155")
+  graphics::abline(v = 0, lty = 2, col = "#3C5166")
 }
 
 plot_anova_resid <- function(result, popts) {
@@ -60,7 +60,7 @@ plot_anova_resid <- function(result, popts) {
   graphics::plot(stats::fitted(r$fit), stats::residuals(r$fit), pch = 19,
                  col = grDevices::adjustcolor(studio_palette(1), 0.6),
                  xlab = "Fitted values", ylab = "Residuals", main = "Residuals vs fitted")
-  graphics::abline(h = 0, lty = 2, col = "#334155")
+  graphics::abline(h = 0, lty = 2, col = "#3C5166")
 }
 
 plot_anova_qq <- function(result, popts) {

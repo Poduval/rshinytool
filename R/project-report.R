@@ -6,7 +6,7 @@
 # what the project currently computes. No raw data rows are included.
 
 .report_css <- "
-:root { --text:#0f172a; --muted:#64748b; --line:#e2e5ef; --soft:#f0f2f9; --accent:#4f46e5; }
+:root { --text:#0b1f33; --muted:#64748b; --line:#d5e4f1; --soft:#eaf2f9; --accent:#2a5c85; }
 * { box-sizing: border-box; }
 body { margin: 0; background: #fff; color: var(--text); font: 15px/1.55 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
 main { max-width: 860px; margin: 0 auto; padding: 40px 24px 80px; }
@@ -18,7 +18,7 @@ h3 { font-size: 1.15rem; margin: 1.8em 0 .2em; }
 .toc a { color: var(--accent); text-decoration: none; }
 .subset { color: var(--muted); font-size: .92rem; margin: 0 0 .8em; }
 .vars { color: var(--muted); font-size: .88rem; margin: 0 0 .6em; }
-.conclusion { background: #eef2ff; border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 6px; margin: .6em 0; }
+.conclusion { background: #e4eff8; border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 6px; margin: .6em 0; }
 .note-line { background: #fef6e4; border-left: 4px solid #b45309; padding: 8px 14px; border-radius: 6px; margin: .5em 0; font-size: .92rem; }
 .problem { background: #fdecec; border-left: 4px solid #dc2626; padding: 8px 14px; border-radius: 6px; margin: .8em 0; }
 .problem ul { margin: .3em 0 0; padding-left: 1.2em; }

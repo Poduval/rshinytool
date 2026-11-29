@@ -7,7 +7,7 @@ plot_cluster_scatter <- function(result, popts) {
   graphics::plot(r$xy, col = grDevices::adjustcolor(cols[r$fit$cluster], 0.75), pch = 19, cex = 1.5,
                  xlab = r$labs[1], ylab = r$labs[2],
                  main = sprintf("k-means: %d clusters", r$k))
-  graphics::points(r$centers, pch = 4, cex = 3, lwd = 4, col = "#0F172A")
+  graphics::points(r$centers, pch = 4, cex = 3, lwd = 4, col = "#0B1F33")
   usr <- graphics::par("usr")
   graphics::legend(usr[2], usr[4], legend = paste("Cluster", seq_len(r$k)), pch = 19, col = cols,
                    bty = "n", cex = 0.9, xpd = NA)

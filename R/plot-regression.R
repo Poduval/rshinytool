@@ -20,7 +20,7 @@ plot_cor_heat <- function(result, popts) {
   r <- result@payload$res
   m <- r$matrix
   p <- ncol(m)
-  pal <- grDevices::colorRampPalette(c("#EF4444", "#FFFFFF", "#4F46E5"))(41)
+  pal <- grDevices::colorRampPalette(c("#EF4444", "#FFFFFF", "#2A5C85"))(41)
   local_studio_par(mar = c(1, 1, 2.4, 1))
   op_pad <- max(nchar(colnames(m)))
   graphics::par(mar = c(0.5 + 0.35 * op_pad, 0.5 + 0.35 * op_pad, 2.4, 1))
@@ -29,7 +29,7 @@ plot_cor_heat <- function(result, popts) {
   graphics::axis(1, at = seq_len(p), labels = colnames(m), las = 2, tick = FALSE)
   graphics::axis(2, at = seq_len(p), labels = rev(colnames(m)), las = 1, tick = FALSE)
   g <- expand.grid(i = seq_len(p), j = seq_len(p))
-  graphics::text(g$j, p + 1 - g$i, sprintf("%.2f", m[cbind(g$i, g$j)]), cex = 0.9, col = "#0F172A")
+  graphics::text(g$j, p + 1 - g$i, sprintf("%.2f", m[cbind(g$i, g$j)]), cex = 0.9, col = "#0B1F33")
 }
 
 plot_reg_fit <- function(result, popts) {
