@@ -7,7 +7,15 @@ This is package to demonstrate how a shiny application can be integrated in a R 
 
 ## Installation
 
-`install_github("Poduval/rshinytool/release/rshinytool")`
+```r
+remotes::install_github("Poduval/rshinytool")
+```
+
+Or from a release tarball (download from GitHub Releases):
+
+```r
+install.packages("rshinytool_0.1.0.tar.gz", repos = NULL, type = "source")
+```
 
 ## Application list 
 
