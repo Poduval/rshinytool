@@ -35,12 +35,15 @@
     var label = document.createElement("span");
     label.className = "chip-name";
     label.textContent = name;
+    var tag = document.createElement("span");
+    tag.className = "chip-type";
+    tag.textContent = type;
     var rm = document.createElement("button");
     rm.type = "button";
     rm.className = "chip-remove";
     rm.setAttribute("aria-label", "Remove " + name);
     rm.innerHTML = "&times;";
-    chip.appendChild(glyph); chip.appendChild(label); chip.appendChild(rm);
+    chip.appendChild(glyph); chip.appendChild(label); chip.appendChild(tag); chip.appendChild(rm);
     return chip;
   }
 

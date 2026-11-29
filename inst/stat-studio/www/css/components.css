@@ -58,6 +58,8 @@
 .chip-glyph { font-weight: 800; font-size: .75rem; width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; background: rgba(255,255,255,.55); flex: none; }
 html[data-theme="dark"] .chip-glyph { background: rgba(255,255,255,.1); }
 .chip-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); }
+.chip-type { flex: none; margin-left: auto; padding-left: 4px; font-size: .66rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+.profile-table .chip-type { display: none; }
 .chip-remove { border: 0; background: none; padding: 0 2px; font-size: 1.1rem; line-height: 1; color: var(--muted); }
 .chip-remove:hover { color: var(--danger); }
 .in-slot { cursor: default; }

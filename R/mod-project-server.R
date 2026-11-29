@@ -125,7 +125,9 @@ mod_project_server <- function(id, state) {
         })
     })
     output$f_col_ui <- renderUI({
-      selectInput(ns("f_col"), "Variable", choices = names(state$data()), selectize = FALSE)
+      d <- state$data()
+      labels <- vapply(names(d), function(nm) paste0(nm, "  \u00b7  ", detect_type(d[[nm]])), character(1))
+      selectInput(ns("f_col"), "Variable", choices = stats::setNames(names(d), labels), selectize = FALSE)
     })
     output$f_op_ui <- renderUI({
       col <- input$f_col

@@ -28,6 +28,7 @@ var_chip <- function(name, type, removable = FALSE) {
       title = paste0(name, " (", type, ")"),
       span(class = "chip-glyph", if (type == "numeric") "#" else "Aa"),
       span(class = "chip-name", name),
+      span(class = "chip-type", type),
       if (removable) tags$button(type = "button", class = "chip-remove",
                                  `aria-label` = paste("Remove", name), HTML("&times;")))
 }
