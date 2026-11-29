@@ -22,6 +22,22 @@ mod_landing_server <- function(id, state) {
       if (!is.null(input$file)) load_file(go = FALSE)
     }, ignoreInit = TRUE)
 
+    observeEvent(input$project_file, {
+      f <- input$project_file
+      p <- withCallingHandlers(
+        tryCatch(load_project(f$datapath), error = function(e) {
+          studio_toast(session, conditionMessage(e), "error")
+          NULL
+        }),
+        warning = function(w) {
+          studio_toast(session, conditionMessage(w), "warn")
+          invokeRestart("muffleWarning")
+        })
+      req(p)
+      state$set_project(p, view = "project")
+      studio_toast(session, sprintf("Opened project \"%s\".", p@name), "success")
+    })
+
     samples <- sample_datasets()
     lapply(names(samples), function(nm) {
       observeEvent(input[[paste0("sample_", nm)]], {

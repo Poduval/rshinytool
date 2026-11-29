@@ -36,7 +36,15 @@ mod_landing_ui <- function(id) {
               actionButton(ns(paste0("sample_", nm)), class = "sample-btn",
                 label = tagList(span(class = "sample-name", nm),
                                 span(class = "sample-desc", samples[[nm]]$description)))
-            })))
+            }))),
+        div(class = "open-project",
+          span(class = "samples-title", "Or continue a saved project"),
+          div(class = "dropzone dropzone-compact", tabindex = "0", role = "button",
+              `aria-label` = "Open a saved project file",
+              studio_icon("folder", 22),
+              span("Open a project file (.ssproj)"),
+              div(class = "dropzone-input",
+                  fileInput(ns("project_file"), NULL, multiple = FALSE, accept = ".ssproj"))))
       ),
       div(class = "landing-caps",
         h2("What you can do"),

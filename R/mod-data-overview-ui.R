@@ -7,7 +7,7 @@ mod_data_overview_ui <- function(id) {
       div(h1(textOutput(ns("title"), inline = TRUE)),
           p(class = "muted", "Check that your data was read correctly. Change a column's type if needed.")),
       tags$button(type = "button", class = "btn btn-primary", `data-set-input` = "studio_nav",
-                  `data-value` = "hub", "Choose an analysis", studio_icon("right", 18))),
+                  `data-value` = "project", "Go to project", studio_icon("right", 18))),
     uiOutput(ns("kpis"), class = "kpi-row"),
     studio_card(title = "Columns", subtitle = "Detected type, missing values and a quick look at each variable.",
                 uiOutput(ns("profile"))),

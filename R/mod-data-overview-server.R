@@ -2,7 +2,7 @@
 
 mod_data_overview_server <- function(id, state) {
   moduleServer(id, function(input, output, session) {
-    output$title <- renderText(state$rv$name %||% "Your data")
+    output$title <- renderText(if (state$has_data()) state$project()@data_name else "Your data")
 
     output$kpis <- renderUI({
       d <- state$data()
@@ -44,7 +44,7 @@ mod_data_overview_server <- function(id, state) {
       d <- state$data()
       req(var %in% names(d))
       want <- if (detect_type(d[[var]]) == "numeric") "categorical" else "numeric"
-      test <- apply_types(state$rv$raw[var], stats::setNames(want, var))
+      test <- apply_types(state$project()@data[var], stats::setNames(want, var))
       if (detect_type(test[[var]]) != want) {
         studio_toast(session, sprintf("\"%s\" contains text, so it cannot be treated as numeric.", var), "warn")
         return()
