@@ -54,8 +54,8 @@ The full documentation, with a detailed screenshot of every step, is at <https:/
 | Analysis | Based on |
 |---|---|
 | Descriptive statistics | `summary`, `sd`, `quantile`, `table` |
-| Hypothesis tests | `t.test`, `wilcox.test`, `var.test`, `shapiro.test`, `chisq.test` |
-| ANOVA | `aov`, `TukeyHSD`, `bartlett.test`, `kruskal.test` |
+| Hypothesis tests | `t.test`, `wilcox.test`, `kruskal.test`, `var.test`, `shapiro.test`, `chisq.test`, `fisher.test`, `mcnemar.test`, `p.adjust` |
+| ANOVA | `aov`, `TukeyHSD`, `pairwise.t.test`, `pairwise.wilcox.test`, `bartlett.test`, `kruskal.test` |
 | Correlation & regression | `cor`, `cor.test`, `lm` |
 | Clustering | `kmeans` |
 | Visualisation | `plot`, `lines`, `barplot`, `pie`, `boxplot` |

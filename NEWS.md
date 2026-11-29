@@ -1,5 +1,6 @@
 # statstudio (development version)
 
+* **Multiple-testing support.** ANOVA post-hoc comparisons now offer Tukey HSD, pairwise t-tests (pooled SD) or pairwise Wilcoxon tests, with Holm, Bonferroni, Benjamini-Hochberg, Benjamini-Yekutieli, Hochberg or no p-value adjustment. The **Hypothesis tests** card gains Kruskal-Wallis (with adjusted pairwise Wilcoxon post-hoc), Fisher's exact and McNemar tests, and accepts several first variables: the same test is run for each and raw and adjusted p-values are shown side by side. Methods text, plots, the info popups and the R script export follow.
 * New **Visualisation** card in the hub: draw scatter, line, bar, pie and box plots of your data without running a test or model. Base graphics for now; options for the chart type, bar statistic, colour-by group, title, trend line and orientation. Included in the report and the R script export like every other analysis.
 * New **pkgdown website** (<https://poduval.github.io/statstudio/>), published to GitHub Pages by the `pkgdown` workflow: getting started, an article per analysis with detailed screenshots, projects and exports, and reproducibility. `dev/screenshots/shoot-docs.js` regenerates the article images.
 * The top bar no longer stacks the Export and Save project buttons.
