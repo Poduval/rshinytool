@@ -53,5 +53,44 @@ run_tests <- function(data, roles, opts) {
     "an effect")
   AnalysisResult(tables = tables, plots = plots, notes = notes,
                  summary = interpret_p(res$test$p.value, 1 - conf, what),
-                 payload = list(res = res))
+                 payload = list(res = res), methods = methods_test(res, conf))
+}
+
+methods_test <- function(res, conf) {
+  ht <- res$test
+  kind <- res$kind
+  x <- res$x
+  y <- res$y
+  alt <- methods_alt(ht$alternative %||% "two.sided")
+  welch <- grepl("Welch", ht$method, fixed = TRUE)
+  impl <- sprintf("The implementation used was R's \"%s\".", trimws(ht$method))
+  n <- switch(kind,
+    t1 = , wilcox1 = , shapiro = sum(!is.na(res$xv)),
+    tpair = , wilcox_paired = length(res$diff),
+    t2 = , wilcox = , var = nrow(res$d),
+    chisq = sum(res$tab))
+  what <- switch(kind,
+    t1 = sprintf("A one-sample t-test compared the mean of %s with the hypothesised value %s (%s test).",
+                 x, fmt_num(res$mu), alt),
+    t2 = sprintf("%s compared the mean of %s between the two groups of %s (%s test).",
+                 if (welch) "Welch's two-sample t-test (not assuming equal variances)"
+                 else "Student's two-sample t-test (assuming equal variances)", x, y, alt),
+    tpair = sprintf("A paired-samples t-test compared the means of %s and %s (%s test).", x, y, alt),
+    wilcox = sprintf("A Wilcoxon rank-sum (Mann-Whitney) test compared %s between the two groups of %s (%s test). %s",
+                     x, y, alt, impl),
+    wilcox1 = sprintf("A Wilcoxon signed-rank test compared the location of %s with %s (%s test). %s",
+                      x, fmt_num(res$mu), alt, impl),
+    wilcox_paired = sprintf("A Wilcoxon signed-rank test for paired samples compared %s and %s (%s test). %s",
+                            x, y, alt, impl),
+    var = sprintf("An F test compared the variances of %s between the two groups of %s (%s test).", x, y, alt),
+    shapiro = sprintf("The Shapiro-Wilk test assessed whether %s is normally distributed.", x),
+    chisq = sprintf("A chi-square test of independence assessed the association between %s and %s. %s",
+                    x, y, impl),
+    sprintf("A hypothesis test was run on %s.", x))
+  ci <- if (kind %in% c("shapiro", "chisq")) character() else
+    sprintf("Results are reported with %s.", methods_conf(conf))
+  c(what,
+    sprintf("The analysis used %s complete %s.", format(n, big.mark = ","),
+            if (kind %in% c("tpair", "wilcox_paired")) "pairs" else if (kind == "chisq") "cases" else "observations"),
+    ci, methods_alpha(res$alpha))
 }

@@ -76,6 +76,9 @@ result_body_ui <- function(res, ns, prefix = "") {
     div(class = "tab-panel is-active", `data-tab` = "1",
       div(class = "callout callout-info", studio_icon("info", 18), p(res@summary)),
       lapply(res@notes, function(n) div(class = "callout callout-warn", studio_icon("alert", 18), p(n))),
+      if (length(res@methods)) tags$details(class = "methods-text",
+        tags$summary("Methods text (to copy into your report)"),
+        p(paste(res@methods, collapse = " "))),
       lapply(seq_along(res@tables), function(i) {
         studio_card(
           div(class = "table-head", h3(names(res@tables)[i]),

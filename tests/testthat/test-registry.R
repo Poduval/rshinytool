@@ -46,6 +46,7 @@ test_that("every registered analysis can run on suitable sample data", {
     expect_length(validate_roles(a, case[[2]], case[[1]]), 0L)
     res <- a@run(case[[1]], case[[2]], case[[3]])
     expect_true(S7::S7_inherits(res, AnalysisResult), info = a@id)
+    expect_gt(length(res@methods), 0L)   # every analysis describes what it did
     expect_gt(length(res@tables), 0L)
     expect_gt(length(res@plots), 0L)
     expect_true(nzchar(res@summary))

@@ -52,7 +52,7 @@ flowchart TB
   end
   subgraph shared["Shared helpers"]
     direction LR
-    c1["core-data-import / -data-profile"] --- c2["core-validate"] --- c3["core-results"] --- c4["core-plot-theme"] --- c5["ui-components / ui-icons"]
+    c1["core-data-import / -data-profile"] --- c2["core-validate"] --- c3["core-results"] --- c4["core-plot-theme"] --- c6["core-methods"] --- c5["ui-components / ui-icons"]
   end
   shell --> mods --> ana --> shared
   mods --> proj
@@ -71,7 +71,7 @@ Arrows mean "may depend on". Never point the other way (e.g. a `calc-` file must
 | `analysis-` | `descriptives`, `tests`, `anova`, `regression`, `clustering` | The `Analysis` spec: roles, options UI, plot-options UI, and a `run_*()` that glues calc + plot into an `AnalysisResult`. |
 | `calc-` | same five | Pure statistics. No Shiny. Raise readable `stop(call. = FALSE)` errors. |
 | `plot-` | same five | Base-graphics functions `function(result, popts)`. |
-| `core-` | `data-import`, `data-profile`, `validate`, `results`, `plot-theme` | Upload parsing + sample data, type detection/overrides/profile, role validation, formatting/option/tidy helpers, plot theme. |
+| `core-` | `data-import`, `data-profile`, `validate`, `results`, `plot-theme`, `methods` | Upload parsing + sample data, type detection/overrides/profile, role validation, formatting/option/tidy helpers, plot theme, wording helpers for the methods text (`methods_and()`, `methods_alpha()`, ...). |
 | `ui-` | `components`, `icons` | Reusable HTML builders (`studio_card`, `var_chip`, `role_slot`, `stepper_ui`, `results_table`, `studio_toast`, `studio_icon`, ...). |
 
 ---
@@ -137,6 +137,7 @@ classDiagram
     plots : named list of function(result, popts)
     notes : character
     summary : one-line interpretation
+    methods : sentences describing the run
     payload : list passed to plots
   }
   Analysis "1" o-- "1..*" RoleSpec
@@ -152,7 +153,7 @@ Where each piece is consumed:
 | `Analysis@options_ui(opt)` | wizard step 2; ids become `opt_<name>`, collected into `opts` |
 | `Analysis@plot_options_ui(popt)` | wizard step 3; ids become `popt_<name>`, reach plots as `popts` |
 | `Analysis@run` | `mod_wizard_server::run_analysis()` inside a `tryCatch` |
-| `AnalysisResult` | `mod_wizard_results.R` (tabs, tables, plot renderers, CSV/PNG downloads) |
+| `AnalysisResult` | `mod_wizard_results.R` (tabs, tables, plot renderers, CSV/PNG downloads, the copyable "Methods text" block from `@methods`) |
 
 ### Adding an analysis (`/add-analysis`)
 
@@ -195,7 +196,7 @@ sequenceDiagram
     WS->>AR: data, roles, opts (opt_*)
     AR->>CALC: calc_*()
     CALC-->>AR: engine result
-    AR-->>WS: AnalysisResult (tables, plots, notes, summary, payload)
+    AR-->>WS: AnalysisResult (tables, plots, notes, summary, methods, payload)
     WS->>WR: wizard_register_outputs()
     WR->>PL: renderPlot(fn(result, popts()))
   else issues or error
@@ -252,6 +253,7 @@ flowchart LR
 | `studio_state()` fields or helpers | every `mod-*-server.R`, `studio-server.R`, `test-studio-app.R` |
 | `detect_type()`, `apply_types()` or `profile_data()` | `validate_roles()` (`accepts`), wizard variable chips, `mod-data-overview-server.R`, `test-core.R` |
 | `validate_roles()` messages | wizard issue callout and toast, `test-core.R`, `test-studio-app.R` |
+| `AnalysisResult@methods` or `methods_*()` helpers in `core-methods.R` | each `methods_X()` in `analysis-X.R` (built from the fitted result and the options, so it must follow `calc-X`), `result_body_ui()` in `mod-wizard-results.R`, `.methods-text` in `results.css`, `test-methods.R` |
 | `core-results.R` helpers (`fmt_*`, `opt_*`, `tidy_*`, `with_seed`) | all `calc-*` and `analysis-*` (grep before editing) |
 | `core-plot-theme.R` (`studio_palette`, `local_studio_par`) | every `plot-*.R`, `test-plots.R` (checks `par()` is restored) |
 | `ui-components.R` / `ui-icons.R` | all `mod-*-ui.R`; a new icon name must exist in `studio_icon()` before an `Analysis@icon` uses it; matching CSS in `www/css/components.css` |
@@ -277,6 +279,7 @@ flowchart LR
 | `test-core.R` | Upload sniffing, type detection/overrides/profile, `validate_roles`, formatting and seed helpers | `core-*.R` |
 | `test-project.R`, `test-project-io.R` | Project model edits, filters, resolver/cache keys, `.ssproj` round trip | `project-*.R` |
 | `test-studio-project.R` | State/project behaviour: dataset -> project, overrides reset views | `studio-state.R`, `mod-project-*.R` |
+| `test-methods.R` | Wording helpers; every analysis returns methods text that names the options actually used; the wizard block appears only when there is text | `core-methods.R`, `analysis-*.R`, `mod-wizard-results.R` |
 | `test-registry.R` | Registry satisfies the contract, bad ids/roles rejected, every analysis runs on sample data | `studio-contract.R`, `studio-registry.R`, `analysis-*.R` |
 | `test-calc.R` | Engines match direct base-R calls | `calc-*.R` |
 | `test-plots.R` | Every plot of every analysis draws and restores `par()` | `plot-*.R`, `core-plot-theme.R` |

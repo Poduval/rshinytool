@@ -46,7 +46,29 @@ run_anova <- function(data, roles, opts) {
                  "Tukey HSD" = plot_anova_tukey, "Residuals vs fitted" = plot_anova_resid,
                  "Normal Q-Q" = plot_anova_qq),
     notes = notes,
+    methods = methods_anova(res),
     summary = interpret_p(res$p_first, alpha, sprintf("differing means across %s", role_vars(roles, "factors")[1])),
     payload = list(res = res)
   )
+}
+
+methods_anova <- function(res) {
+  nf <- length(res$factors)
+  inter <- any(grepl(":", res$anova$Term, fixed = TRUE))
+  checks <- res$assumptions$Check %||% character()
+  check_txt <- c(
+    if (any(grepl("Bartlett", checks))) "homogeneity of variances with Bartlett's test",
+    if (any(grepl("Shapiro", checks))) "normality of the residuals with the Shapiro-Wilk test")
+  c(sprintf("A %s analysis of variance (ANOVA) was fitted with %s as the outcome and %s as %s%s.",
+            c("one-way", "two-way")[[nf]], res$response, methods_and(res$factors),
+            if (nf == 1L) "the factor" else "factors",
+            if (inter) ", including their interaction" else ""),
+    if (nf == 2L) "Sums of squares are sequential (Type I).",
+    if (length(check_txt)) sprintf("Model assumptions were checked: %s.", methods_and(check_txt)),
+    if (!is.null(res$tukey)) sprintf(
+      "Post-hoc pairwise comparisons used Tukey's honestly significant difference (HSD) test with a family-wise confidence level of %s%%.",
+      fmt_num(100 * (1 - res$alpha))),
+    if (!is.null(res$kruskal)) "The non-parametric Kruskal-Wallis test is reported as a check that does not assume normality.",
+    sprintf("The analysis used %s complete observations.", format(nrow(res$data), big.mark = ",")),
+    methods_alpha(res$alpha))
 }

@@ -13,3 +13,6 @@
 .plot-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px 20px; box-shadow: var(--shadow-sm); }
 .plot-card .shiny-plot-output { width: 100% !important; background: #fff; border-radius: 8px; }
 .downloadlink, a.shiny-download-link { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+.methods-text { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; }
+.methods-text summary { cursor: pointer; font-weight: 650; color: var(--text-2); }
+.methods-text p { margin-top: 8px; color: var(--text-2); user-select: text; }

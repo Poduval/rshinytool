@@ -13,6 +13,9 @@
   wizard, and re-running updates the same item.
 * Items and chapters can be moved up and down, items can be moved to another
   chapter (they then use that chapter's rows), and notes can be edited in place.
+* Every analysis now writes a **methods text** from what it actually ran (test
+  or model, options, sample size, significance level). It is shown as copyable
+  text next to the results.
 * **Export report** writes the project as one self-contained HTML file: chapters
   with their subset, each analysis's conclusion, numbered tables and figures,
   your notes, and a methods and reproducibility appendix (data fingerprint,

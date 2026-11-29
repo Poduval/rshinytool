@@ -37,8 +37,21 @@ run_clustering <- function(data, roles, opts) {
     plots = list("Cluster scatter" = plot_cluster_scatter, "Elbow plot" = plot_cluster_elbow,
                  "Cluster sizes" = plot_cluster_sizes),
     notes = if (res$n < nrow(data)) sprintf("%d row(s) with missing values were left out.", nrow(data) - res$n) else character(),
+    methods = methods_clustering(res, opt_num(opts, "nstart", 25), opt_num(opts, "seed", 123)),
     summary = sprintf("%d clusters explain %.1f%% of the total variance (between-cluster / total sum of squares).",
                       res$k, 100 * res$explained),
     payload = list(res = res)
   )
+}
+
+methods_clustering <- function(res, nstart, seed) {
+  c(sprintf("K-means clustering (Hartigan-Wong algorithm) was applied to %s using %s complete observations, with k = %d clusters%s.",
+            methods_and(res$vars), format(res$n, big.mark = ","), res$k,
+            if (res$standardize) "; variables were standardised to zero mean and unit variance first" else ""),
+    sprintf("The best of %d random starts was kept (random seed %s), so the result is reproducible.",
+            as.integer(nstart), fmt_num(seed)),
+    sprintf("The share of variance explained was %.1f%% (between-cluster over total sum of squares).",
+            100 * res$explained),
+    sprintf("An elbow plot of the total within-cluster sum of squares for k = 1 to %d was provided to help judge the number of clusters.",
+            nrow(res$elbow)))
 }

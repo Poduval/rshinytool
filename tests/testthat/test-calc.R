@@ -60,3 +60,71 @@ test_that("clustering is reproducible and restores the RNG", {
   expect_error(calc_clustering(ir, "Sepal.Length"), "two numeric")
   expect_error(calc_clustering(ir, c("Sepal.Length", "Petal.Length"), k = 1), "at least 2")
 })
+
+# ---- methods text (written from the actual run) ----
+
+methods_of <- function(id, roles, opts, data) {
+  paste(get_analysis(id)@run(data, roles, opts)@methods, collapse = " ")
+}
+
+test_that("AnalysisResult has no methods text unless an analysis provides it", {
+  expect_length(AnalysisResult()@methods, 0L)
+  expect_equal(methods_and(c("a", "b", "c")), "a, b, and c")
+  expect_equal(methods_and(c("a", "b")), "a and b")
+  expect_equal(methods_and("a"), "a")
+})
+
+test_that("every analysis describes what it did, using the real settings", {
+  tg <- apply_types(datasets::ToothGrowth)
+  ir <- apply_types(datasets::iris)
+  mt <- apply_types(datasets::mtcars[, c("mpg", "wt", "hp")])
+
+  m <- methods_of("descriptives", list(vars = c("len", "supp"), group = character()),
+                  list(stats = "mean"), tg)
+  expect_match(m, "numeric variable len, the mean was computed")
+  expect_match(m, "categorical variable supp was summarised by counts and percentages")
+
+  m <- methods_of("tests", list(x = "len", y = "supp"),
+                  list(test = "t2", conf = 0.9, alternative = "less", var_equal = FALSE), tg)
+  expect_match(m, "Welch's two-sample t-test")
+  expect_match(m, "one-sided (less)", fixed = TRUE)
+  expect_match(m, "90% confidence intervals", fixed = TRUE)
+  expect_match(m, "α = 0.1", fixed = TRUE)
+  expect_match(m, "60 complete observations")
+  expect_match(methods_of("tests", list(x = "len", y = "supp"),
+                          list(test = "t2", var_equal = TRUE), tg), "Student's two-sample t-test")
+  expect_match(methods_of("tests", list(x = "len", y = "supp"), list(test = "wilcox"), tg),
+               "Wilcoxon rank sum test with continuity correction")
+  expect_match(methods_of("tests", list(x = "len"), list(test = "shapiro"), tg), "Shapiro-Wilk")
+  expect_match(methods_of("tests", list(x = "Species", y = "Species"), list(test = "chisq"), ir),
+               "chi-square test of independence")
+
+  m <- methods_of("anova", list(response = "len", factors = "supp"), list(alpha = 0.01), tg)
+  expect_match(m, "one-way analysis of variance")
+  expect_match(m, "confidence level of 99%")
+  expect_match(m, "Kruskal-Wallis")
+  m2 <- methods_of("anova", list(response = "len", factors = c("supp", "dose")),
+                   list(interaction = TRUE, posthoc = FALSE), apply_types(transform(tg, dose = factor(dose))))
+  expect_match(m2, "two-way")
+  expect_match(m2, "including their interaction")
+  expect_no_match(m2, "Tukey")
+  expect_no_match(m2, "Kruskal")
+
+  expect_match(methods_of("regression", list(response = character(), predictors = c("mpg", "wt", "hp")),
+                          list(method = "spearman"), mt), "Spearman's rank")
+  expect_match(methods_of("regression", list(response = character(), predictors = c("mpg", "wt")),
+                          list(method = "pearson", conf = 0.9), mt), "90% confidence intervals are based on Fisher")
+  m <- methods_of("regression", list(response = "Sepal.Length", predictors = c("Petal.Length", "Species")),
+                  list(conf = 0.95), ir)
+  expect_match(m, "multiple linear regression")
+  expect_match(m, "Species (reference: setosa)", fixed = TRUE)
+  expect_match(methods_of("regression", list(response = "mpg", predictors = "wt"), list(), mt),
+               "simple linear regression")
+
+  m <- methods_of("clustering", list(vars = c("Sepal.Length", "Petal.Length")),
+                  list(k = 3, nstart = 10, seed = 7, standardize = FALSE), ir)
+  expect_match(m, "k = 3 clusters")
+  expect_no_match(m, "standardised")
+  expect_match(m, "best of 10 random starts")
+  expect_match(m, "random seed 7")
+})

@@ -52,6 +52,7 @@ run_descriptives <- function(data, roles, opts) {
   n_miss <- sum(is.na(data[vars]))
   if (n_miss) notes <- sprintf("%d missing value(s) were excluded variable by variable.", n_miss)
   AnalysisResult(
+    methods = methods_descriptives(res, stats, group),
     tables = tables, plots = plots, notes = notes,
     summary = sprintf("Described %d variable(s) across %d rows%s.", length(vars),
                       nrow(data), if (length(group)) paste0(", grouped by ", group) else ""),
@@ -59,4 +60,24 @@ run_descriptives <- function(data, roles, opts) {
                    group = group,
                    group_values = if (length(group)) data[[group]] else NULL)
   )
+}
+
+methods_descriptives <- function(res, stats, group) {
+  out <- character()
+  by <- if (length(group)) sprintf(" separately for each level of %s", group) else ""
+  if (length(res$num_vars)) {
+    phrases <- .descriptive_phrases[intersect(names(.descriptive_phrases), stats)]
+    out <- c(out, sprintf("For the numeric %s %s, %s %s computed%s.",
+                          methods_plural("variable", length(res$num_vars)), methods_and(res$num_vars),
+                          methods_and(unname(phrases)), if (length(phrases) == 1L) "was" else "were", by))
+  }
+  if (length(res$cat_vars)) {
+    how <- if (length(group)) {
+      sprintf("counts within each level of %s", group)
+    } else "counts and percentages"
+    out <- c(out, sprintf("The categorical %s %s %s summarised by %s.",
+                          methods_plural("variable", length(res$cat_vars)), methods_and(res$cat_vars),
+                          if (length(res$cat_vars) == 1L) "was" else "were", how))
+  }
+  c(out, "Missing values were excluded variable by variable.")
 }

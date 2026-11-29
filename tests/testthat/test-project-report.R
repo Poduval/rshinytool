@@ -77,3 +77,15 @@ test_that("write_report writes UTF-8 and reuses the cache", {
   expect_gt(length(ls(cache)), 0L)
   expect_match(paste(readLines(f, warn = FALSE, encoding = "UTF-8"), collapse = "\n"), "×", fixed = TRUE)
 })
+
+test_that("the app shows the methods text next to the results", {
+  p <- Project(datasets::ToothGrowth, "m")
+  p <- project_add_chapter(p, "C")
+  cid <- p@chapters[[1]]@id
+  p <- project_add_item(p, cid, Item("analysis", "descriptives", roles = list(vars = "len"),
+                                     opts = list(stats = "mean", digits = 2)))
+  res <- resolve_item(p, cid, p@chapters[[1]]@items[[1]]@id)
+  html <- as.character(result_body_ui(res$result, shiny::NS("x")))
+  expect_match(html, "Methods text (to copy into your report)", fixed = TRUE)
+  expect_match(html, "the mean was computed", fixed = TRUE)
+})

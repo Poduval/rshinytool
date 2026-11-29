@@ -41,6 +41,10 @@ RoleSpec <- new_class(
 #' @param notes Character vector of assumptions / warnings.
 #' @param summary One-line plain-language interpretation.
 #' @param payload Named list of anything the plot functions need.
+#' @param methods Character vector of sentences describing what was done
+#'   (test used, options, sample size, significance level), written from the
+#'   actual run. Shown as copyable text and collected in the report's methods
+#'   section; leave empty if an analysis has nothing to say.
 #' @noRd
 AnalysisResult <- new_class(
   "AnalysisResult",
@@ -49,12 +53,13 @@ AnalysisResult <- new_class(
     plots = class_list,
     notes = class_character,
     summary = class_character,
-    payload = class_list
+    payload = class_list,
+    methods = class_character
   ),
   constructor = function(tables = list(), plots = list(), notes = character(),
-                         summary = "", payload = list()) {
+                         summary = "", payload = list(), methods = character()) {
     new_object(S7_object(), tables = tables, plots = plots, notes = notes,
-               summary = summary, payload = payload)
+               summary = summary, payload = payload, methods = methods)
   }
 )
 
