@@ -13,7 +13,7 @@ mod_data_prep_ui <- function(id) {
   studio_card(
     class = "prep-card",
     title = "Prepare your data",
-    subtitle = paste("Add columns, transform variables and filter rows. These steps run first, on every",
+    subtitle = paste("Add columns, transform variables, and filter rows or columns. These steps run first, on every",
                      "analysis; each chapter can then narrow the rows further with its own filter."),
     uiOutput(ns("steps")),
     tags$details(class = "filter-form",
