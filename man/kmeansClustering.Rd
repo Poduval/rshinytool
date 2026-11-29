@@ -10,14 +10,13 @@ kmeansClustering()
 Nothing
 }
 \description{
-Simplest shiny application available in shiny galary
+Interactive k-means clustering of the iris data.
 }
 \details{
-Used for demo R package with shiny tools
+Thin wrapper around \code{run_app(KmeansTool())}.
 }
 \examples{
 if (interactive()) {
   kmeansClustering()
 }
-
 }

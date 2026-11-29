@@ -10,14 +10,13 @@ helloWorld()
 Nothing
 }
 \description{
-Simplest shiny application available in shiny galary
+Simplest shiny application available in shiny gallery.
 }
 \details{
-Used for demo R package with shiny tools
+Thin wrapper around \code{run_app(HelloWorldTool())}.
 }
 \examples{
 if (interactive()) {
   helloWorld()
 }
-
 }
