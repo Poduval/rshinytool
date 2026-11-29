@@ -78,6 +78,21 @@ test_that("write_report writes UTF-8 and reuses the cache", {
   expect_match(paste(readLines(f, warn = FALSE, encoding = "UTF-8"), collapse = "\n"), "×", fixed = TRUE)
 })
 
+test_that("the report collects methods text per analysis, with subset, software and reference", {
+  html <- build_report(report_project())
+  expect_match(html, "<h3>Statistical methods</h3>", fixed = TRUE)
+  expect_match(html, "Vitamin C, Descriptive statistics.", fixed = TRUE)
+  expect_match(html, "This chapter used the subset supp = VC (30 of 60 rows).", fixed = TRUE)
+  expect_match(html, "All rows, Hypothesis tests.", fixed = TRUE)
+  expect_match(html, "Welch&#39;s two-sample t-test|Welch's two-sample t-test")
+  expect_match(html, sprintf("R Core Team (%s). R: A language and environment", R.version$year), fixed = TRUE)
+  expect_match(html, sprintf("R version %s.%s", R.version$major, R.version$minor), fixed = TRUE)
+  # the failed item contributes no methods text
+  expect_equal(length(gregexpr("<strong>[^<]*, Hypothesis tests\\.</strong>", html)[[1]]), 1L)
+  # the second chapter has no filter, so no subset sentence follows its methods
+  expect_no_match(html, "All rows, Hypothesis tests.</strong>[^<]*This chapter used", perl = TRUE)
+})
+
 test_that("the app shows the methods text next to the results", {
   p <- Project(datasets::ToothGrowth, "m")
   p <- project_add_chapter(p, "C")

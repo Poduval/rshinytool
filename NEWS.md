@@ -15,7 +15,8 @@
   chapter (they then use that chapter's rows), and notes can be edited in place.
 * Every analysis now writes a **methods text** from what it actually ran (test
   or model, options, sample size, significance level). It is shown as copyable
-  text next to the results.
+  text next to the results and collected in the report's "Statistical methods"
+  section, together with the software sentence and the R reference.
 * **Export report** writes the project as one self-contained HTML file: chapters
   with their subset, each analysis's conclusion, numbered tables and figures,
   your notes, and a methods and reproducibility appendix (data fingerprint,

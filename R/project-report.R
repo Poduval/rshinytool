@@ -31,6 +31,7 @@ h3 { font-size: 1.15rem; margin: 1.8em 0 .2em; }
 .data-table tr:last-child td { border-bottom: 2px solid var(--text); }
 .data-table .num { text-align: right; }
 .table-note { color: var(--muted); font-size: .8rem; }
+.spec td { white-space: normal; vertical-align: top; }
 figure { margin: 1.2em 0; page-break-inside: avoid; }
 figure img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
 figcaption { font-size: .9rem; margin-top: .3em; }
@@ -87,6 +88,11 @@ report_item <- function(project, chapter, item, base, cache, counts) {
       tags$ul(lapply(res$problems, tags$li)))))
   }
   r <- res$result
+  if (length(r@methods)) {
+    counts$methods <- c(counts$methods, list(list(
+      chapter = chapter@title, analysis = title, text = paste(r@methods, collapse = " "),
+      subset = counts$subset)))
+  }
   tagList(
     head,
     p(class = "conclusion", r@summary),
@@ -114,6 +120,10 @@ report_chapter <- function(project, chapter, number, base, cache, counts) {
   } else {
     sprintf("All %s rows", format(cd$n_total, big.mark = ","))
   }
+  counts$subset <- if (!length(cd$problems) && length(chapter@filter@conditions)) {
+    sprintf("This chapter used the subset %s (%s of %s rows).", cd$description,
+            format(cd$n_kept, big.mark = ","), format(cd$n_total, big.mark = ","))
+  } else ""
   tagList(
     h2(id = paste0("ch-", chapter@id), sprintf("%d. %s", number, chapter@title)),
     p(class = "subset", subset_txt),
@@ -135,6 +145,8 @@ build_report <- function(project, cache = NULL, now = Sys.time()) {
   counts$table <- 0L
   counts$figure <- 0L
   counts$specs <- list()
+  counts$methods <- list()
+  counts$subset <- ""
 
   chapters <- lapply(seq_along(project@chapters), function(i) {
     report_chapter(project, project@chapters[[i]], i, base, cache, counts)
@@ -144,8 +156,16 @@ build_report <- function(project, cache = NULL, now = Sys.time()) {
                       error = function(e) "unknown")
   overrides <- project@overrides
   specs <- if (length(counts$specs)) do.call(rbind, counts$specs)
+  r_version <- paste(R.version$major, R.version$minor, sep = ".")
+  methods_section <- if (length(counts$methods)) tagList(
+    h3("Statistical methods"),
+    lapply(counts$methods, function(m) {
+      p(strong(sprintf("%s, %s.", m$chapter, m$analysis)), " ", m$text,
+        if (nzchar(m$subset)) paste0(" ", m$subset))
+    }))
   appendix <- tagList(
     h2("Methods and reproducibility"),
+    methods_section,
     h3("Data"),
     tags$dl(
       tags$dt("Data set"), tags$dd(project@data_name),
@@ -155,10 +175,13 @@ build_report <- function(project, cache = NULL, now = Sys.time()) {
         tags$dt("Column types set by hand"),
         tags$dd(paste(sprintf("%s as %s", names(overrides), overrides), collapse = "; ")))),
     h3("Software"),
-    tags$dl(
-      tags$dt("Analysis"), tags$dd(sprintf("Stat Studio (R package statstudio %s)", version)),
-      tags$dt("R"), tags$dd(R.version.string)),
-    if (!is.null(specs)) tagList(h3("Analysis specifications"), results_table(specs, max_rows = 500L)))
+    p(sprintf("All analyses were run in R version %s (R Core Team, %s) using Stat Studio (R package statstudio %s).",
+              r_version, R.version$year, version)),
+    tags$dl(tags$dt("R build"), tags$dd(R.version.string)),
+    h3("References"),
+    p(sprintf("R Core Team (%s). R: A language and environment for statistical computing. R Foundation for Statistical Computing, Vienna, Austria. https://www.R-project.org/",
+              R.version$year)),
+    if (!is.null(specs)) tagList(h3("Analysis specifications"), results_table(specs, max_rows = 500L, class = "spec")))
 
   # <head> is assembled by hand: as.character() on a tag drops tags$head()
   head_html <- as.character(tagList(
