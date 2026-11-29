@@ -44,7 +44,7 @@ flowchart TB
   end
   subgraph proj["Project document: project-* (pure R)"]
     direction LR
-    p1[project-model] --- p2[project-filter] --- p7[project-prep] --- p3[project-resolve] --- p4[project-io] --- p8[project-family] --- p5[project-report] --- p6[project-script]
+    p1[project-model] --- p2[project-filter] --- p7[project-prep] --- p3[project-resolve] --- p4[project-io] --- p9[project-workspace] --- p8[project-family] --- p5[project-report] --- p6[project-script]
   end
   subgraph ana["Per analysis: one quartet"]
     direction LR
@@ -66,7 +66,7 @@ Arrows mean "may depend on". Never point the other way (e.g. a `calc-` file must
 |---|---|---|
 | (none) | `studio-class.R`, `stat-studio.R`, `statstudio-package.R` | Exported surface: S7 `StudioApp`/`StatStudioApp`, `run_app()` generic, `statStudio()`, package imports and `.onLoad`. |
 | `studio-` | `ui`, `server`, `app`, `state`, `contract`, `registry` | Page skeleton, router, app object, shared state, extension contract (S7 classes), analysis list. |
-| `project-` | `model`, `filter`, `prep`, `resolve`, `family` (p-values of a chapter's analyses, adjustment, warning), `io`, `report`, `script` | The project document (`Project` > `Chapter` > `Item`, plus ordered data-preparation `PrepStep`s), structured row filters, `project-prep` (step types, checking, applying, describing, and the script lines of each step), item -> result resolver with cache keys, `.ssproj` save/load, the self-contained HTML report, and the R script export assembler (with the `script_str()`/`script_num()`/... escaping helpers). No Shiny. |
+| `project-` | `model`, `filter`, `prep`, `resolve`, `family` (p-values of a chapter's analyses, adjustment, warning), `io`, `report`, `script` | The project document (`Project` > `Chapter` > `Item`, plus ordered data-preparation `PrepStep`s: new columns, row filters, column filters), structured row filters, `project-prep` (step types, checking, applying, describing, and the script lines of each step), item -> result resolver with cache keys, `.ssproj` save/load, `project-workspace` (autosaved `<id>.ssproj` + `<id>.json` summary per project in `getOption("statstudio.workspace")`; lists/loads/deletes for the landing-page dashboard), the self-contained HTML report, and the R script export assembler (with the `script_str()`/`script_num()`/... escaping helpers). No Shiny. |
 | `mod-` | `landing`, `data-overview`, `data-prep` (`-ui`, `-server`; a card inside the overview page), `project`, `hub`, `wizard` (`-ui`, `-server`, `-results`) | One Shiny module per screen. UI and server in separate files, coupled only by `id` and arguments. |
 | `analysis-` | `descriptives`, `tests`, `anova`, `regression`, `clustering`, `visualisation` (+ `analysis-info.R`: info popup texts, one `info_X()` each) | The `Analysis` spec: roles, options UI, plot-options UI, and a `run_*()` that glues calc + plot into an `AnalysisResult`. |
 | `calc-` | same five | Pure statistics. No Shiny. Raise readable `stop(call. = FALSE)` errors. |
@@ -83,7 +83,7 @@ Arrows mean "may depend on". Never point the other way (e.g. a `calc-` file must
 
 ```mermaid
 flowchart TB
-  SS["studio_server()"] --> ST[("studio_state()<br/>rv: project, data, active, view, reset, edit<br/>data(), chapter_data(): reactives; result cache")]
+  SS["studio_server()"] --> ST[("studio_state()<br/>rv: project, data, active, view, reset, edit, project_id, workspace<br/>data(), chapter_data(): reactives; result cache")]
   SS --> ROUTER{{"router<br/>observeEvent(input$studio_nav)"}}
   SS --> LAND["mod_landing_server('landing')"]
   SS --> OV["mod_data_overview_server('overview')"]
@@ -262,9 +262,9 @@ flowchart LR
 | `detect_type()`, `apply_types()` or `profile_data()` | `validate_roles()` (`accepts`), wizard variable chips, `mod-data-overview-server.R`, `test-core.R` |
 | `validate_roles()` messages | wizard issue callout and toast, `test-core.R`, `test-studio-app.R` |
 | `AnalysisResult@methods` or `methods_*()` helpers in `core-methods.R` | each `methods_X()` in `analysis-X.R` (built from the fitted result and the options, so it must follow `calc-X`), `result_body_ui()` in `mod-wizard-results.R`, `.methods-text` in `results.css`, `test-methods.R` |
-| `core-results.R` helpers (`fmt_*`, `opt_*`, `tidy_*`, `with_seed`) | all `calc-*` and `analysis-*` (grep before editing) |
 | `AnalysisResult@pvalues` (filled by `run_tests`, `run_anova`; raw p-values, named by what they test) | `project-family.R` (chapter family), `mod-project-server.R` (`output$family`), `project-report.R` (`report_family`), `test-project-family.R`; a new analysis that tests hypotheses should fill it |
 | `core-adjust.R` (`adjust_choices`, `adjust_method()`, `pairwise_table()`) | `calc-tests.R` (`calc_test_multi`, Kruskal post-hoc), `calc-anova.R` (pairwise post-hoc), their `analysis-`/`script-`/`plot-` files and `test-calc.R` |
+| `core-results.R` helpers (`fmt_*`, `opt_*`, `tidy_*`, `with_seed`) | all `calc-*` and `analysis-*` (grep before editing) |
 | `core-plot-theme.R` (`studio_palette`, `local_studio_par`) | every `plot-*.R`, `test-plots.R` (checks `par()` is restored) |
 | `ui-components.R` / `ui-icons.R` | all `mod-*-ui.R`; a new icon name must exist in `studio_icon()` before an `Analysis@icon` uses it; matching CSS in `www/css/components.css` |
 | An HTML class name or `data-*` attribute | the matching selector in `www/css/*` and `www/js/*` (grep both) |
@@ -291,6 +291,7 @@ flowchart LR
 | `test-project-family.R` | Analyses expose raw `AnalysisResult@pvalues`, chapter family, adjustment/warning text, report section, project-page outputs | `project-family.R`, `studio-contract.R`, `mod-project-server.R` |
 | `test-project-report.R` | Report HTML content, numbering, escaping, items that cannot be computed | `project-report.R` |
 | `test-project-prep.R` | Each prep step against direct R, refused/skipped steps, cache key, save/load, the exported script rebuilding the prepared data, the prep module | `project-prep.R`, `mod-data-prep-*.R` |
+| `test-project-workspace.R` | Workspace save/list/load/delete, id safety, dashboard open/delete/report via the landing module | `project-workspace.R`, `mod-landing-server.R` |
 | `test-project-script.R` | Escaping helpers, assembled script; the generated script is run and its numbers compared with each engine | `project-script.R`, `script-*.R` |
 | `test-studio-project.R` | State/project behaviour: dataset -> project, overrides reset views | `studio-state.R`, `mod-project-*.R` |
 | `test-methods.R` | Wording helpers; every analysis returns methods text that names the options actually used; the wizard block appears only when there is text | `core-methods.R`, `analysis-*.R`, `mod-wizard-results.R` |
