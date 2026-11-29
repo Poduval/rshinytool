@@ -39,6 +39,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   // ==== STEPS (file names are referenced from README.md) ====
   await nav('new');
   await shot('08-new-project');
+  await nav('datasets');
+  await shot('09-data-library');
+  await nav('new');
 
   await p.click('button[id$="sample_iris"]');
   await sleep(2800);                       // let the "Loaded sample" toast fade
