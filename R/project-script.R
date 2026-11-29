@@ -41,6 +41,13 @@ script_data_file <- function(project) {
 
 # ---- data and column types -------------------------------------------------
 
+#' Is the data small enough to be embedded in the script (else it is read
+#' from a CSV file next to it)?
+#' @noRd
+script_embeds_data <- function(project, embed_limit = 20000L) {
+  nrow(project@data) * ncol(project@data) <= embed_limit
+}
+
 #' Lines that create `data` (embedded CSV, or read from a file when large).
 #' @noRd
 script_data_lines <- function(project, embed_limit = 20000L) {
@@ -49,7 +56,7 @@ script_data_lines <- function(project, embed_limit = 20000L) {
   on.exit(unlink(tmp), add = TRUE)
   utils::write.csv(df, tmp, row.names = FALSE, fileEncoding = "UTF-8")
   csv <- readLines(tmp, encoding = "UTF-8", warn = FALSE)
-  if (nrow(df) * ncol(df) <= embed_limit) {
+  if (script_embeds_data(project, embed_limit)) {
     text <- paste(csv, collapse = "\n")
     dashes <- "-"
     while (grepl(paste0(")", dashes, "\""), text, fixed = TRUE)) dashes <- paste0(dashes, "-")
@@ -60,8 +67,8 @@ script_data_lines <- function(project, embed_limit = 20000L) {
       "                 check.names = FALSE, stringsAsFactors = FALSE)")
   } else {
     c("## ---- Data ----------------------------------------------------------------",
-      sprintf("# The data set is large, so it is read from a file. Use Export > Data (CSV) in"),
-      sprintf("# STATS Studio and keep that file next to this script (%s rows, %d columns).",
+      "# The data set is large, so it is read from a file. Keep that .csv next to this",
+      sprintf("# script (it is in the saved project folder; %s rows, %d columns).",
               format(nrow(df), big.mark = ","), ncol(df)),
       sprintf("data <- read.csv(%s, check.names = FALSE, stringsAsFactors = FALSE,",
               script_str(script_data_file(project))),

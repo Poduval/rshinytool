@@ -78,7 +78,7 @@
 .move-menu .menu button:hover { background: var(--accent-soft); color: var(--accent); }
 .move-menu .menu a { display: block; text-align: left; padding: 8px 10px; border-radius: 6px; color: var(--text); font-weight: 600; text-decoration: none; }
 .move-menu .menu a:hover { background: var(--accent-soft); color: var(--accent); }
-.export-menu .menu { min-width: 170px; }
+.export-menu .menu { min-width: 215px; max-height: none; }
 .export-menu summary { display: inline-flex; align-items: center; gap: 6px; }
 
 /* Data preparation steps (overview page) */
@@ -108,7 +108,10 @@
 .project-card-top h3 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .badge-open { padding: 1px 8px; border-radius: 999px; font-size: .7rem; font-weight: 700; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
 .project-meta { font-size: .85rem; color: var(--text-2); }
-.project-card-actions { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.project-card-actions { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.empty-projects { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; color: var(--accent); }
+.empty-projects h3 { color: var(--text); }
+.landing > .dropzone-compact { align-self: flex-start; }
 .page-head-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 button.dataset-chip { cursor: pointer; font-family: inherit; }
 button.dataset-chip:hover { border-color: var(--accent); }

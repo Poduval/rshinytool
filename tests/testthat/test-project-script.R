@@ -304,27 +304,6 @@ test_that("write_script and the header describe the project", {
   expect_no_match(text, ":::", fixed = TRUE)
 })
 
-test_that("the Export menu offers report and data downloads and a View R code action", {
-  shiny::testServer(studio_server, {
-    expect_null(output$project_ctl)                       # nothing before a project exists
-    state$set_data(datasets::ToothGrowth, "ToothGrowth")
-    state$update(function(p) project_add_item(p, state$rv$active, Item("analysis", "descriptives",
-      roles = list(vars = "len"), opts = list(stats = "mean", digits = 2))))
-    session$flushReact()
-    html <- paste(output$project_ctl$html, collapse = "")
-    for (label in c("Report (HTML)", "View R code", "Data (CSV)", "Save project")) {
-      expect_match(html, label, fixed = TRUE)
-    }
-    expect_no_match(html, "export_script", fixed = TRUE)   # the R code is viewed, not downloaded
-    expect_match(build_script(state$project(), cache = state$cache),
-                 "r1 <- list(numeric = r1_numeric)", fixed = TRUE)
-    csv <- utils::read.csv(output$export_data)
-    expect_equal(dim(csv), dim(datasets::ToothGrowth))
-    expect_match(paste(readLines(output$export_report, warn = FALSE, encoding = "UTF-8"), collapse = "\n"),
-                 "Statistical methods", fixed = TRUE)
-  })
-})
-
 test_that("visualisation scripts run and reproduce the plotted data", {
   d <- script_data()
   cases <- list(

@@ -135,23 +135,36 @@ build_markdown <- function(project, fig_dir, format = "md", cache = NULL, now = 
   paste0(paste(out, collapse = "\n"), "\n")
 }
 
-#' Write a zip with `<name>.<ext>` and `figures/` to `path`.
+#' Write `<name>.<ext>` and `figures/` into `dir`; returns the document name.
 #' @noRd
-write_markdown_zip <- function(project, path, format = c("md", "rmd", "qmd"), cache = NULL) {
+write_markdown_files <- function(project, dir, format = c("md", "rmd", "qmd"), cache = NULL) {
   format <- match.arg(format)
-  dir <- tempfile("md-export-")
-  dir.create(dir)
-  on.exit(unlink(dir, recursive = TRUE), add = TRUE)
-  doc <- paste0(slugify(project@name) %||% "report", ".", md_formats[[format]])
-  if (!nzchar(slugify(project@name))) doc <- paste0("report.", md_formats[[format]])
+  dir.create(dir, showWarnings = FALSE, recursive = TRUE)
+  base <- slugify(project@name)
+  doc <- paste0(if (nzchar(base)) base else "report", ".", md_formats[[format]])
   txt <- build_markdown(project, file.path(dir, "figures"), format, cache)
   writeLines(enc2utf8(txt), file.path(dir, doc), useBytes = TRUE)
-  old <- setwd(dir)
+  doc
+}
+
+#' Zip `files` (relative to `root`) into `path`.
+#' @noRd
+zip_files <- function(path, root, files) {
+  old <- setwd(root)
   on.exit(setwd(old), add = TRUE)
-  files <- c(doc, list.files("figures", full.names = TRUE))
   status <- utils::zip(zipfile = normalizePath(path, mustWork = FALSE), files = files, flags = "-r9Xq")
   if (!identical(as.integer(status), 0L) || !file.exists(path)) {
     stop("The zip file could not be created (is a zip tool installed?).", call. = FALSE)
   }
   invisible(path)
+}
+
+#' Write a zip with `<name>.<ext>` and `figures/` to `path`.
+#' @noRd
+write_markdown_zip <- function(project, path, format = c("md", "rmd", "qmd"), cache = NULL) {
+  format <- match.arg(format)
+  dir <- tempfile("md-export-")
+  on.exit(unlink(dir, recursive = TRUE), add = TRUE)
+  doc <- write_markdown_files(project, dir, format, cache)
+  zip_files(path, dir, c(doc, "figures"))
 }

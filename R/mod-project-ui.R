@@ -9,8 +9,6 @@ mod_project_ui <- function(id) {
       div(h1(textOutput(ns("title"), inline = TRUE)),
           p(class = "muted", textOutput(ns("subtitle"), inline = TRUE))),
       div(class = "page-head-actions",
-        downloadLink("export_report_page", class = "btn btn-secondary",
-                     label = tagList(studio_icon("download", 16), "Export report")),
         tags$button(type = "button", class = "btn btn-secondary", `data-set-input` = "studio_nav",
                     `data-value` = "overview", studio_icon("table", 16), "View data"))),
     div(class = "project-body",

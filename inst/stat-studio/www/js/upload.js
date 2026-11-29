@@ -1,4 +1,4 @@
-// File drop zone on the landing page, wired to Shiny's fileInput.
+// File drop zones (new project page, open a project file), wired to Shiny's fileInput.
 (function () {
   "use strict";
 
@@ -16,14 +16,14 @@
     var zone = e.target.closest(".dropzone");
     if (!zone || e.target.closest("input")) return;
     var input = fileInputOf(zone);
-    if (input) input.click();
+    if (input) { input.value = ""; input.click(); }   // cleared, so the same file can be chosen again
   });
   document.addEventListener("keydown", function (e) {
     var zone = e.target.closest && e.target.closest(".dropzone");
     if (zone && (e.key === "Enter" || e.key === " ") && e.target === zone) {
       e.preventDefault();
       var input = fileInputOf(zone);
-      if (input) input.click();
+      if (input) { input.value = ""; input.click(); }
     }
   });
   document.addEventListener("dragover", function (e) {

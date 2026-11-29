@@ -58,9 +58,12 @@ studio_state <- function() {
     chapter_data = active_chapter_data,
     cache = cache,
     has_data = function() !is.null(rv$project),
-    # Start a new project from an imported data frame.
-    set_data = function(df, name, go = TRUE) {
-      p <- Project(df, name = name, data_name = name)
+    # Start a new project from an imported data frame. `name` is the project
+    # name (the data name when empty).
+    set_data = function(df, data_name, go = TRUE, name = data_name) {
+      name <- trimws(as.character(name)[[1L]])
+      if (is.na(name) || !nzchar(name)) name <- data_name
+      p <- Project(df, name = name, data_name = data_name)
       p <- project_add_chapter(p, "Chapter 1")
       clear_cache()
       rv$project <- p
@@ -127,6 +130,6 @@ studio_state <- function() {
 #' Views the router accepts.
 #' @noRd
 studio_views <- function() {
-  c("landing", "overview", "project", "hub",
+  c("landing", "new", "overview", "project", "hub",
     paste0("wiz-", vapply(analysis_registry(), function(a) a@id, character(1))))
 }
