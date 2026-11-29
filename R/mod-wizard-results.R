@@ -6,15 +6,17 @@
 #' @param output The module's `output`.
 #' @param analysis The `Analysis` being shown.
 #' @param res The `AnalysisResult`.
-#' @param popts Reactive returning the plot options list.
+#' @param popts Function (or reactive) returning the plot options list.
+#' @param prefix Prepended to every output id, so several results can live in
+#'   one module (the project view shows one per item).
 #' @noRd
-wizard_register_outputs <- function(output, analysis, res, popts) {
+wizard_register_outputs <- function(output, analysis, res, popts, prefix = "") {
   for (i in seq_along(res@plots)) local({
     i <- i; fn <- res@plots[[i]]; nm <- names(res@plots)[i]
-    output[[paste0("plot_", i)]] <- renderPlot({
+    output[[paste0(prefix, "plot_", i)]] <- renderPlot({
       tryCatch(fn(res, popts()), error = function(e) plot_message(conditionMessage(e)))
     }, res = 110, bg = "white")
-    output[[paste0("dl_plot_", i)]] <- downloadHandler(
+    output[[paste0(prefix, "dl_plot_", i)]] <- downloadHandler(
       filename = function() paste0(analysis@id, "-", slugify(nm), ".png"),
       content = function(file) {
         grDevices::png(file, width = 1800, height = 1200, res = 200, bg = "white")
@@ -24,7 +26,7 @@ wizard_register_outputs <- function(output, analysis, res, popts) {
   })
   for (i in seq_along(res@tables)) local({
     i <- i; nm <- names(res@tables)[i]; tab <- res@tables[[i]]
-    output[[paste0("dl_table_", i)]] <- downloadHandler(
+    output[[paste0(prefix, "dl_table_", i)]] <- downloadHandler(
       filename = function() paste0(analysis@id, "-", slugify(nm), ".csv"),
       content = function(file) utils::write.csv(tab, file, row.names = FALSE))
   })
@@ -45,35 +47,48 @@ wizard_results_ui <- function(st, ns) {
       tags$button(type = "button", class = "btn btn-secondary", `data-set-input` = ns("step_go"),
                   `data-value` = "1", studio_icon("left", 16), "Edit variables")))
   }
-  res <- st$result
-  plot_names <- names(res@plots)
-  tab_ids <- c("Summary", plot_names)
   div(class = "results",
     div(class = "results-head", h2("Results"),
-        tags$button(type = "button", class = "btn btn-secondary", `data-set-input` = ns("step_go"),
-                    `data-value` = "3", "Plot options")),
-    div(class = "tabset",
-      div(class = "tab-bar", role = "tablist",
-          lapply(seq_along(tab_ids), function(i) {
-            tags$button(type = "button", role = "tab", class = if (i == 1) "tab-btn is-active" else "tab-btn",
-                        `data-tab` = i, tab_ids[i])
-          })),
-      div(class = "tab-panel is-active", `data-tab` = "1",
-        div(class = "callout callout-info", studio_icon("info", 18), p(res@summary)),
-        lapply(res@notes, function(n) div(class = "callout callout-warn", studio_icon("alert", 18), p(n))),
-        lapply(seq_along(res@tables), function(i) {
-          studio_card(
-            div(class = "table-head", h3(names(res@tables)[i]),
-                downloadLink(ns(paste0("dl_table_", i)), label = tagList(studio_icon("download", 14), "CSV"),
-                             class = "btn-link")),
-            results_table(res@tables[[i]]), class = "table-card")
+        div(class = "results-actions",
+            tags$button(type = "button", class = "btn btn-secondary", `data-set-input` = ns("step_go"),
+                        `data-value` = "3", "Plot options"),
+            tags$button(type = "button", class = "btn btn-primary", `data-set-input` = "studio_nav",
+                        `data-value` = "project", "Back to project", studio_icon("right", 16)))),
+    div(class = "callout callout-info", studio_icon("check", 18),
+        p("Added to your project. Going back and running again updates the same item.")),
+    result_body_ui(st$result, ns))
+}
+
+#' Tabset showing one `AnalysisResult`: summary, tables and plots.
+#' @param res The `AnalysisResult`.
+#' @param ns Namespace function of the module that registered the outputs.
+#' @param prefix Same prefix given to `wizard_register_outputs()`.
+#' @noRd
+result_body_ui <- function(res, ns, prefix = "") {
+  plot_names <- names(res@plots)
+  tab_ids <- c("Summary", plot_names)
+  div(class = "tabset",
+    div(class = "tab-bar", role = "tablist",
+        lapply(seq_along(tab_ids), function(i) {
+          tags$button(type = "button", role = "tab", class = if (i == 1) "tab-btn is-active" else "tab-btn",
+                      `data-tab` = i, tab_ids[i])
         })),
-      lapply(seq_along(plot_names), function(i) {
-        div(class = "tab-panel", `data-tab` = i + 1L,
-          div(class = "plot-card",
-              div(class = "plot-head", h3(plot_names[i]),
-                  downloadLink(ns(paste0("dl_plot_", i)), label = tagList(studio_icon("download", 14), "PNG"),
-                               class = "btn-link")),
-              plotOutput(ns(paste0("plot_", i)), height = "460px")))
-      })))
+    div(class = "tab-panel is-active", `data-tab` = "1",
+      div(class = "callout callout-info", studio_icon("info", 18), p(res@summary)),
+      lapply(res@notes, function(n) div(class = "callout callout-warn", studio_icon("alert", 18), p(n))),
+      lapply(seq_along(res@tables), function(i) {
+        studio_card(
+          div(class = "table-head", h3(names(res@tables)[i]),
+              downloadLink(ns(paste0(prefix, "dl_table_", i)), label = tagList(studio_icon("download", 14), "CSV"),
+                           class = "btn-link")),
+          results_table(res@tables[[i]]), class = "table-card")
+      })),
+    lapply(seq_along(plot_names), function(i) {
+      div(class = "tab-panel", `data-tab` = i + 1L,
+        div(class = "plot-card",
+            div(class = "plot-head", h3(plot_names[i]),
+                downloadLink(ns(paste0(prefix, "dl_plot_", i)), label = tagList(studio_icon("download", 14), "PNG"),
+                             class = "btn-link")),
+            plotOutput(ns(paste0(prefix, "plot_", i)), height = "460px")))
+    }))
 }

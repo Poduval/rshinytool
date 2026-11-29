@@ -178,8 +178,36 @@
 
   document.addEventListener("studio:reset", resetAll);
 
+  // Fill the slots from a saved assignment ({role: [variables]}). The variable
+  // list renders when the wizard first becomes visible, so retry briefly.
+  function applyRoles(rootId, roles, tries) {
+    var root = document.getElementById(rootId);
+    if (!root) return;
+    var chips = root.querySelectorAll(".data-pane .chip");
+    if (!chips.length && tries > 0) {
+      setTimeout(function () { applyRoles(rootId, roles, tries - 1); }, 60);
+      return;
+    }
+    var types = {};
+    Array.prototype.forEach.call(chips, function (c) {
+      types[c.getAttribute("data-var")] = c.getAttribute("data-type");
+    });
+    deselect();
+    root.querySelectorAll(".role-slot").forEach(function (slot) {
+      var box = slot.querySelector(".slot-chips");
+      box.innerHTML = "";
+      [].concat(roles[slot.getAttribute("data-role")] || []).forEach(function (name) {
+        if (types[name] && compatible(slot, types[name])) box.appendChild(makeChip(name, types[name]));
+      });
+    });
+    emitRoles(root);
+  }
+
   function register() {
     document.querySelectorAll(".wizard").forEach(emitRoles);
+    Shiny.addCustomMessageHandler("studio:set-roles", function (m) {
+      applyRoles(m.root, m.roles || {}, 50);
+    });
   }
   document.addEventListener("DOMContentLoaded", function () {
     if (window.Shiny && Shiny.addCustomMessageHandler) register();

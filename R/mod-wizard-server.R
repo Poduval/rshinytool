@@ -6,7 +6,8 @@ mod_wizard_server <- function(id, analysis, state) {
   force(analysis)
   moduleServer(id, function(input, output, session) {
     ns <- session$ns
-    data <- state$data
+    data <- state$data                 # typed data, for the variables pane
+    chapter_rows <- state$chapter_data # active chapter's rows, for validating
 
     # -- variables pane ------------------------------------------------------
     output$vars <- renderUI({
@@ -23,7 +24,14 @@ mod_wizard_server <- function(id, analysis, state) {
     })
     issues <- reactive({
       if (!state$has_data()) return("Load a dataset first.")
-      validate_roles(analysis, roles(), data())
+      cd <- chapter_rows()
+      if (length(cd$problems)) {
+        return(paste("The chapter filter cannot be applied:", cd$problems))
+      }
+      if (cd$n_kept == 0L) {
+        return("The chapter filter leaves no rows. Change the filter in the project first.")
+      }
+      validate_roles(analysis, roles(), cd$data)
     })
     output$issues <- renderUI({
       msgs <- issues()
@@ -48,13 +56,71 @@ mod_wizard_server <- function(id, analysis, state) {
       session$sendCustomMessage("studio:step", list(root = ns("root"), step = n))
     }
 
-    run_analysis <- function() {
-      opts <- collect("opt_")
-      out <- tryCatch(
-        list(status = "ok", result = analysis@run(data(), roles(), opts)),
-        error = function(e) list(status = "error", message = conditionMessage(e)))
-      run_state(out)
+    # The analysis becomes an item of the active chapter and is resolved like
+    # any other item (project-resolve.R). Running again updates the same item.
+    bound <- reactiveVal(NULL)  # list(chapter =, item =) of the item being edited
+    item_exists <- function(p, b) {
+      !is.null(b) && !is.null(tryCatch(project_get_item(p, b$chapter, b$item),
+                                       error = function(e) NULL))
     }
+    run_analysis <- function() {
+      spec <- list(roles = roles(), opts = collect("opt_"), popts = popts())
+      p <- state$rv$project
+      b <- bound()
+      if (item_exists(p, b)) {
+        p <- do.call(project_update_item, c(list(p, b$chapter, b$item), spec))
+      } else {
+        cid <- state$rv$active
+        p <- project_add_item(p, cid, do.call(Item, c(list("analysis", analysis@id), spec)))
+        ch <- project_get_chapter(p, cid)
+        b <- list(chapter = cid, item = ch@items[[length(ch@items)]]@id)
+        bound(b)
+      }
+      state$update(function(old) p)
+      res <- resolve_item(p, b$chapter, b$item, state$cache, base = state$rv$data)
+      run_state(if (res$status == "ok") {
+        list(status = "ok", result = res$result)
+      } else {
+        list(status = "error", message = paste(res$problems, collapse = " "))
+      })
+    }
+
+    # Opening an existing item (project view -> Edit): refill the variable
+    # slots and every option, then show its results.
+    send_values <- function(prefix, vals) {
+      for (nm in names(vals)) {
+        v <- vals[[nm]]
+        session$sendInputMessage(paste0(prefix, nm), list(value = if (is.null(v)) character() else v))
+      }
+    }
+    observeEvent(state$rv$edit, {
+      e <- state$rv$edit
+      req(identical(e$analysis, analysis@id))
+      p <- state$rv$project
+      item <- tryCatch(project_get_item(p, e$chapter, e$item), error = function(err) NULL)
+      req(item)
+      bound(list(chapter = e$chapter, item = e$item))
+      session$sendCustomMessage("studio:set-roles", list(root = ns("root"), roles = item@roles))
+      send_values("opt_", item@opts)
+      send_values("popt_", item@popts)
+      res <- resolve_item(p, e$chapter, e$item, state$cache, base = state$rv$data)
+      run_state(if (res$status == "ok") {
+        list(status = "ok", result = res$result)
+      } else {
+        list(status = "error", message = paste(res$problems, collapse = " "))
+      })
+      set_step(if (res$status == "ok") 4L else 1L)
+    })
+
+    # keep the item's plot options in step with the controls on the results page
+    popts_settled <- debounce(popts, 600)
+    observeEvent(popts_settled(), {
+      p <- state$rv$project
+      b <- bound()
+      if (item_exists(p, b) && !identical(project_get_item(p, b$chapter, b$item)@popts, popts_settled())) {
+        state$update(function(old) project_update_item(old, b$chapter, b$item, popts = popts_settled()))
+      }
+    }, ignoreInit = TRUE)
 
     observeEvent(input$step_go, {
       go <- input$step_go
@@ -72,9 +138,11 @@ mod_wizard_server <- function(id, analysis, state) {
       set_step(target)
     })
 
-    # reset when the dataset changes (JS clears the slots)
-    observeEvent(list(state$rv$raw, state$rv$overrides), {
+    # start clean when the dataset, a type or the entry point changes (JS
+    # clears the slots)
+    observeEvent(state$rv$reset, {
       run_state(list(status = "idle"))
+      bound(NULL)
       set_step(1L)
     }, ignoreInit = TRUE)
 
