@@ -29,6 +29,7 @@ studio_ui <- function() {
       tags$main(id = "main",
         div(class = "view is-active", `data-view` = "landing", mod_landing_ui("landing")),
         div(class = "view", `data-view` = "new", mod_newproject_ui("new")),
+        div(class = "view", `data-view` = "datasets", mod_datasets_ui("datasets")),
         div(class = "view", `data-view` = "overview", mod_data_overview_ui("overview")),
         div(class = "view", `data-view` = "project", mod_project_ui("project")),
         div(class = "view", `data-view` = "hub", mod_hub_ui("hub")),

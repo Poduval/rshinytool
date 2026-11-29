@@ -5,6 +5,7 @@ studio_server <- function(input, output, session) {
 
   mod_landing_server("landing", state)
   mod_newproject_server("new", state)
+  mod_datasets_server("datasets", state)
   mod_data_overview_server("overview", state)
   mod_hub_server("hub", state)
   mod_project_server("project", state)
@@ -38,7 +39,7 @@ studio_server <- function(input, output, session) {
   observeEvent(input$studio_nav, {
     view <- input$studio_nav
     if (!view %in% studio_views()) return()
-    if (!view %in% c("landing", "new") && !state$has_data()) {
+    if (!view %in% c("landing", "new", "datasets") && !state$has_data()) {
       studio_toast(session, "Start a project first: create a new one or open one from the list.", "warn")
       view <- "landing"
     }

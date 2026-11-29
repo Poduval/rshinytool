@@ -41,7 +41,10 @@ mod_newproject_ui <- function(id) {
               actionButton(ns(paste0("sample_", nm)), class = "sample-btn",
                 label = tagList(span(class = "sample-name", nm),
                                 span(class = "sample-desc", samples[[nm]]$description)))
-            }))),
+            })),
+          tags$button(type = "button", class = "btn btn-secondary btn-sm library-link",
+                      `data-set-input` = "studio_nav", `data-value` = "datasets",
+                      sprintf("Browse all %d example data sets", nrow(dataset_library())))),
         p(class = "muted new-note",
           "Your data stays on this computer. The project is saved automatically and appears on the Projects page.")))
   )
