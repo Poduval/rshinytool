@@ -9,6 +9,7 @@ mod_landing_ui <- function(id) {
       h1("Analyse your data in minutes."),
       p(class = "lead", "Upload a file, pick an analysis, drag variables into place and read the results in plain language. Everything runs in R, on your machine.")
     ),
+    uiOutput(ns("projects"), class = "projects-dash"),
     div(class = "landing-main",
       div(class = "landing-upload",
         div(class = "dropzone", id = ns("dropzone"), tabindex = "0", role = "button",

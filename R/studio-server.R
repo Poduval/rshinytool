@@ -13,8 +13,24 @@ studio_server <- function(input, output, session) {
   output$dataset_chip <- renderUI({
     if (!state$has_data()) return(NULL)
     d <- state$data()
-    span(class = "dataset-chip", studio_icon("database", 14), span(class = "dataset-name", state$project()@name),
-         span(class = "dataset-dim", sprintf("%d \u00d7 %d", nrow(d), ncol(d))))
+    tags$button(type = "button", class = "dataset-chip", `data-set-input` = "studio_nav",
+                `data-value` = "project", title = "The project you are working on",
+                span(class = "dataset-label", "Project"),
+                span(class = "dataset-name", state$project()@name),
+                span(class = "dataset-dim", sprintf("%d \u00d7 %d", nrow(d), ncol(d))))
+  })
+
+  # Autosave the open project into the workspace (the dashboard on the
+  # landing page lists it), shortly after the last edit.
+  autosave <- debounce(reactive(list(project = state$project(), id = state$rv$project_id)), 1500)
+  observeEvent(autosave(), {
+    x <- autosave()
+    req(x$project, x$id)
+    tryCatch({
+      if (!is.null(workspace_save(x$project, x$id))) state$workspace_changed()
+    }, error = function(e) {
+      studio_toast(session, paste("Could not autosave the project:", conditionMessage(e)), "warn")
+    })
   })
 
   # router: the client asks, the server decides (guards against missing data)
@@ -51,10 +67,12 @@ studio_server <- function(input, output, session) {
       downloadLink("save_project", class = "btn btn-secondary btn-sm",
                    label = tagList(studio_icon("save", 16), "Save project")))
   })
-  output$export_report <- downloadHandler(
+  report_download <- downloadHandler(
     filename = function() paste0(slugify(state$project()@name), "-report.html"),
     content = function(file) write_report(state$project(), file, cache = state$cache)
   )
+  output$export_report <- report_download        # Export menu in the top bar
+  output$export_report_page <- report_download   # button on the project page
   # The R code is shown in a dialog (with a copy icon) instead of downloaded.
   observeEvent(input$view_code, {
     code <- tryCatch(build_script(state$project(), cache = state$cache),

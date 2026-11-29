@@ -8,12 +8,14 @@
 # the data do not re-render on every project edit.
 
 #' @return List with `rv` (reactiveValues: project, data, active, view,
-#'   reset, edit), reactives (`project`, `data`, `active`, `chapter_data`), a
+#'   reset, edit, project_id (workspace file id), workspace (bumped when the
+#'   workspace folder changes)), reactives (`project`, `data`, `active`, `chapter_data`), a
 #'   result `cache`, and helpers to change them.
 #' @noRd
 studio_state <- function() {
   rv <- reactiveValues(project = NULL, data = NULL, active = NULL,
-                       view = "landing", reset = 0L, edit = NULL)
+                       view = "landing", reset = 0L, edit = NULL,
+                       project_id = NULL, workspace = 0L)
   cache <- new_result_cache()
 
   project <- reactive(rv$project)
@@ -62,15 +64,18 @@ studio_state <- function() {
       p <- project_add_chapter(p, "Chapter 1")
       clear_cache()
       rv$project <- p
+      rv$project_id <- new_project_id(name)
       rv$data <- project_data(p)
       rv$active <- p@chapters[[1L]]@id
       bump_reset()
       if (go) rv$view <- "overview"
     },
-    # Replace the whole project, e.g. one opened from a file.
-    set_project = function(p, view = "project") {
+    # Replace the whole project, e.g. one opened from a file. `id` is its
+    # workspace id (a new one when it does not come from the workspace).
+    set_project = function(p, view = "project", id = NULL) {
       clear_cache()
       rv$project <- p
+      rv$project_id <- id %||% new_project_id(p@name)
       rv$data <- project_data(p)
       rv$active <- NULL
       ensure_chapter()
@@ -111,6 +116,8 @@ studio_state <- function() {
                       n = (isolate(rv$edit)$n %||% 0L) + 1L)
       rv$view <- paste0("wiz-", item@analysis_id)
     },
+    project_id = function() rv$project_id,
+    workspace_changed = function() rv$workspace <- isolate(rv$workspace) + 1L,
     ensure_chapter = ensure_chapter,
     bump_reset = bump_reset,
     go = function(view) rv$view <- view

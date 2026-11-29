@@ -90,3 +90,19 @@
 .code-actions .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--text-2); font-size: 1.2rem; line-height: 1; cursor: pointer; }
 .code-actions .icon-btn:hover { background: var(--surface-2); }
 .code-body { margin: 0; padding: 16px; overflow: auto; background: var(--surface-2); font-family: var(--mono); font-size: .82rem; line-height: 1.5; tab-size: 2; white-space: pre; }
+
+/* Projects dashboard (landing page) and the project chip in the top bar */
+.projects { margin: 8px 0 32px; }
+.projects-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.project-card { display: flex; flex-direction: column; gap: 6px; }
+.project-card.is-open { border-color: var(--accent); }
+.project-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.project-card-top h3 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.badge-open { padding: 1px 8px; border-radius: 999px; font-size: .7rem; font-weight: 700; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+.project-meta { font-size: .85rem; color: var(--text-2); }
+.project-card-actions { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.page-head-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+button.dataset-chip { cursor: pointer; font-family: inherit; }
+button.dataset-chip:hover { border-color: var(--accent); }
+.dataset-label { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); }

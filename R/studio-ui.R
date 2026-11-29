@@ -19,7 +19,7 @@ studio_ui <- function() {
         tags$button(type = "button", class = "brand", `data-set-input` = "studio_nav", `data-value` = "landing",
                     span(class = "brand-mark", studio_icon("logo", 28)), span(class = "brand-name", "STATS Studio")),
         tags$nav(class = "crumbs", `aria-label` = "Sections",
-          tags$button(type = "button", class = "crumb", `data-view-btn` = "landing", `data-set-input` = "studio_nav", `data-value` = "landing", "Home"),
+          tags$button(type = "button", class = "crumb", `data-view-btn` = "landing", `data-set-input` = "studio_nav", `data-value` = "landing", "Projects"),
           tags$button(type = "button", class = "crumb", `data-view-btn` = "overview", `data-set-input` = "studio_nav", `data-value` = "overview", "Data"),
           tags$button(type = "button", class = "crumb", `data-view-btn` = "project", `data-set-input` = "studio_nav", `data-value` = "project", "Project")),
         div(class = "topbar-right",
