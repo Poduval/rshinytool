@@ -201,6 +201,31 @@ mod_project_server <- function(id, state) {
       })
     })
 
+    # -- multiple testing across the chapter -----------------------------------
+    family <- reactive(chapter_family(resolved()))
+    output$family <- renderUI({
+      fam <- family()
+      if (nrow(fam) < 2L) return(NULL)
+      studio_card(class = "family-card",
+        div(class = "filter-head", studio_icon("alert", 16), h3("Multiple testing in this chapter")),
+        div(class = "callout callout-warn", studio_icon("alert", 18), p(family_warning(fam))),
+        selectInput(ns("family_adjust"), "p-value adjustment across the chapter",
+                    choices = adjust_choices[adjust_choices != "none"],
+                    selected = adjust_method(isolate(input$family_adjust) %||% "holm"),
+                    selectize = FALSE),
+        uiOutput(ns("family_table")))
+    })
+    output$family_table <- renderUI({
+      fam <- family()
+      req(nrow(fam) >= 2L)
+      method <- adjust_method(input$family_adjust %||% "holm")
+      adj <- family_adjust(fam, method)
+      tagList(
+        p(class = "muted", family_summary(adj, method)),
+        results_table(family_display(adj), max_rows = 200L),
+        p(class = "muted", "p-values from analyses that already adjust within themselves (several variables in one test) are listed unadjusted here."))
+    })
+
     output$items <- renderUI({
       xs <- resolved()
       if (!length(xs)) {

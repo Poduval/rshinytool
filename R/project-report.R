@@ -77,6 +77,10 @@ report_item <- function(project, chapter, item, base, cache, counts) {
   analysis <- get_analysis(item@analysis_id)
   title <- if (nzchar(item@title)) item@title else if (is.null(analysis)) item@analysis_id else analysis@title
   res <- resolve_item(project, chapter@id, item@id, cache, base = base)
+  if (res$status == "ok") {
+    counts$family <- c(counts$family, list(
+      family_rows(title, counts$item_pos, res$result)))
+  }
   roles_txt <- if (is.null(analysis)) "" else describe_roles(analysis, item@roles)
   counts$specs <- c(counts$specs, list(data.frame(
     Chapter = chapter@title, Analysis = title, Variables = roles_txt,
@@ -124,11 +128,30 @@ report_chapter <- function(project, chapter, number, base, cache, counts) {
     sprintf("This chapter used the subset %s (%s of %s rows).", cd$description,
             format(cd$n_kept, big.mark = ","), format(cd$n_total, big.mark = ","))
   } else ""
+  counts$family <- list()
+  items <- lapply(seq_along(chapter@items), function(i) {
+    counts$item_pos <- i
+    report_item(project, chapter, chapter@items[[i]], base, cache, counts)
+  })
   tagList(
     h2(id = paste0("ch-", chapter@id), sprintf("%d. %s", number, chapter@title)),
     p(class = "subset", subset_txt),
     if (!length(chapter@items)) p(class = "meta", "This chapter has no items."),
-    lapply(chapter@items, function(it) report_item(project, chapter, it, base, cache, counts)))
+    items, report_family(counts$family))
+}
+
+# Multiple-testing section of a chapter (Holm across all its p-values).
+report_family <- function(rows) {
+  rows <- rows[!vapply(rows, is.null, logical(1))]
+  if (!length(rows)) return(NULL)
+  fam <- do.call(rbind, rows)
+  if (nrow(fam) < 2L) return(NULL)
+  adj <- family_adjust(fam, "holm")
+  tagList(
+    h3("Multiple testing in this chapter"),
+    p(class = "note-line", family_warning(fam)),
+    p(family_summary(adj, "holm")),
+    results_table(family_display(adj), max_rows = 500L))
 }
 
 #' Build the HTML report of a project.
@@ -147,6 +170,8 @@ build_report <- function(project, cache = NULL, now = Sys.time()) {
   counts$specs <- list()
   counts$methods <- list()
   counts$subset <- ""
+  counts$family <- list()
+  counts$item_pos <- 0L
 
   chapters <- lapply(seq_along(project@chapters), function(i) {
     report_chapter(project, project@chapters[[i]], i, base, cache, counts)

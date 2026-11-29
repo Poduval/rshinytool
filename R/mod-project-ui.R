@@ -41,6 +41,7 @@ mod_project_ui <- function(id) {
               actionButton(ns("f_add"), "Add filter", class = "btn btn-secondary")),
             radioButtons(ns("f_combine"), "When there are several filters, keep rows that match",
                          choices = c("all of them" = "and", "any of them" = "or"), inline = TRUE))),
+        uiOutput(ns("family")),
         uiOutput(ns("items"), class = "items"),
         studio_card(class = "note-card",
           textAreaInput(ns("note_text"), "Add a note to this chapter", rows = 2, width = "100%",
