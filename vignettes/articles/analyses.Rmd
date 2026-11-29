@@ -15,8 +15,8 @@ The result is added to your project automatically. Going back and running again 
 | Analysis | Based on |
 |---|---|
 | [Descriptive statistics](#descriptive-statistics) | `summary`, `sd`, `quantile`, `table` |
-| [Hypothesis tests](#hypothesis-tests) | `t.test`, `wilcox.test`, `var.test`, `shapiro.test`, `chisq.test` |
-| [ANOVA](#anova) | `aov`, `TukeyHSD`, `bartlett.test`, `kruskal.test` |
+| [Hypothesis tests](#hypothesis-tests) | `t.test`, `wilcox.test`, `kruskal.test`, `var.test`, `shapiro.test`, `chisq.test`, `fisher.test`, `mcnemar.test`, `p.adjust` |
+| [ANOVA](#anova) | `aov`, `TukeyHSD`, `pairwise.t.test`, `pairwise.wilcox.test`, `bartlett.test`, `kruskal.test` |
 | [Correlation and regression](#correlation-and-regression) | `cor`, `cor.test`, `lm` |
 | [Clustering](#clustering-k-means) | `kmeans` |
 
@@ -53,7 +53,10 @@ Seven tests, each with a plot and a plain-language conclusion:
 | Wilcoxon / Mann-Whitney | numeric variable and a 2-level group, or a one-sample / paired version |
 | F-test for equal variances | numeric variable and a 2-level group |
 | Shapiro-Wilk normality test | one numeric variable |
+| Kruskal-Wallis | numeric variable and a grouping variable with 2 or more groups (adjusted pairwise Wilcoxon post-hoc for 3+) |
 | Chi-square test of independence | two categorical variables |
+| Fisher's exact test | two categorical variables (small counts) |
+| McNemar test | two paired categorical variables with the same categories |
 
 Options are the alternative hypothesis (two-sided, less, greater), the hypothesised value for one-sample tests, the confidence level and whether to assume equal variances. The conclusion states the p-value against your significance level, for example *"p = 0.0606 is not below 0.05: no statistically significant evidence of a difference between the group means."*
 
@@ -67,6 +70,8 @@ Options are the alternative hypothesis (two-sided, less, greater), the hypothesi
 
 ![A normal Q-Q plot to check the normality assumption.](images/tests-5-qq.png)
 
+**Several variables at once.** Drop more than one variable into *Variable* and the chosen test is run for each of them (against the same second variable). Because every extra test raises the chance of a false positive, the results table shows raw and adjusted p-values (Holm by default; choose Bonferroni, Benjamini-Hochberg or none under *p-value adjustment*) and which tests stay significant after adjustment.
+
 When a test does not fit the data (for example a chi-square test on a numeric column, or three groups for a t-test) the wizard explains what to change instead of failing silently. If expected counts in a chi-square table are below 5, a note warns that the approximation may be unreliable.
 
 ## ANOVA
@@ -74,8 +79,8 @@ When a test does not fit the data (for example a chi-square test on a numeric co
 Compare means across one or two factors, with assumption checks.
 
 * **Response** (required, numeric) and **Factors** (required, one or two categorical variables).
-* **Options**: include the interaction for two factors, Tukey HSD post-hoc comparisons (on by default) and the significance level.
-* **Outputs**: the ANOVA table, Tukey comparisons, assumption tests (Bartlett for equal variances, Kruskal-Wallis as the non-parametric alternative), and boxplot, means, Tukey and residual plots.
+* **Options**: include the interaction for two factors, post-hoc comparisons (on by default) with the method (Tukey HSD, pairwise t-tests or pairwise Wilcoxon tests) and, for the last two, the p-value adjustment (Holm, Bonferroni, Benjamini-Hochberg, ...), and the significance level.
+* **Outputs**: the ANOVA table, post-hoc comparisons with adjusted p-values, assumption tests (Bartlett for equal variances, Kruskal-Wallis as the non-parametric alternative), and boxplot, means, Tukey and residual plots.
 
 ![Weight by group in PlantGrowth.](images/anova-1-variables.png)
 
