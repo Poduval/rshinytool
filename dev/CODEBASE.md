@@ -270,7 +270,7 @@ flowchart LR
 | `studio-ui.R` css/js lists | files in `inst/stat-studio/www/` |
 | Roxygen on an exported object (`studio-class.R`, `stat-studio.R`) | run `devtools::document()`; `man/` and `NAMESPACE` are generated, never hand-edit; `test-apps.R`, `test-s7.R` |
 | Package version | `DESCRIPTION` + `NEWS.md` together (`/release-package`) |
-| UI or CSS visible in the app | `man/figures/*.png` and README (`/update-screenshots`) |
+| UI or CSS visible in the app | `man/figures/*.png` and README (`/update-screenshots`); also `vignettes/articles/images/` via `dev/screenshots/shoot-docs.js` |
 | Any file added, moved or removed in `R/` | this file, `CLAUDE.md` layout table, then `/check-package` |
 
 ---

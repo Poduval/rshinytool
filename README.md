@@ -40,6 +40,15 @@ STATS Studio is meant for **basic, routine analyses**. It is not a replacement f
 
 ![Project view with a chapter, its row filter and a regression result](man/figures/07-project.png)
 
+## Documentation
+
+The full documentation, with a detailed screenshot of every step, is at <https://poduval.github.io/statstudio/>:
+
+* [Getting started](https://poduval.github.io/statstudio/articles/getting-started.html): install, launch, load and check data.
+* [Analyses in detail](https://poduval.github.io/statstudio/articles/analyses.html): variables, options, tables and plots of every analysis.
+* [Projects, reports and scripts](https://poduval.github.io/statstudio/articles/projects-and-export.html): chapters, row filters, and the HTML report, R script and data exports.
+* [Reproducibility and methods](https://poduval.github.io/statstudio/articles/reproducibility.html): methods text, exported scripts and what runs where.
+
 ## Available analyses
 
 | Analysis | Based on |
