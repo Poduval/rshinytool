@@ -122,6 +122,58 @@ test_that("ANOVA in the script matches the app, with and without interaction and
   expect_false(exists("r2_tukey", r$env))   # post-hoc was switched off for item 2
 })
 
+test_that("Kruskal-Wallis, Fisher, McNemar and multi-variable tests in the script match the app", {
+  d <- script_data()
+  d$flag2 <- rep(c("u", "v", "v", "u"), length.out = nrow(d))
+  cases <- list(
+    list(list(x = "len", y = "grp3"), list(test = "kruskal", adjust = "bonferroni")),
+    list(list(x = "supp", y = "flag"), list(test = "fisher", alternative = "two.sided", conf = 0.9)),
+    list(list(x = "flag", y = "flag2"), list(test = "mcnemar")))
+  multi <- list(
+    list(list(x = c("len", "other"), y = "supp"), list(test = "t2", adjust = "holm")),
+    list(list(x = c("len", "other"), y = "grp3"), list(test = "kruskal", adjust = "BH")),
+    list(list(x = c("len", "other"), y = "supp"), list(test = "wilcox", adjust = "bonferroni")),
+    list(list(x = c("len", "other")), list(test = "t1", mu = 10, adjust = "none")),
+    list(list(x = c("len", "other")), list(test = "shapiro", adjust = "hochberg")),
+    list(list(x = c("supp", "flag"), y = "flag2"), list(test = "chisq", adjust = "holm")))
+  p <- project_with(lapply(c(cases, multi), function(cs) item("tests", cs[[1]], cs[[2]])), data = d)
+  r <- run_script(p)
+  for (i in seq_along(cases)) {
+    ref <- engine(p, i)@payload$res$test
+    got <- r$env[[paste0("r", i)]]
+    expect_equal(got$p.value, ref$p.value, info = i)
+    expect_equal(got$method, ref$method, info = i)
+  }
+  for (j in seq_along(multi)) {
+    i <- length(cases) + j
+    ref <- engine(p, i)@payload$res
+    got <- r$env[[paste0("r", i)]]
+    expect_equal(got[["p-value"]], unname(ref$pvals), info = j)
+    expect_equal(got[["Adjusted p"]], unname(ref$adjusted), info = j)
+    expect_equal(got$Variable, ref$x, info = j)
+  }
+  expect_equal(r$env$r4[["Adjusted p"]], p.adjust(r$env$r4[["p-value"]], "holm"))
+})
+
+test_that("ANOVA pairwise post-hoc in the script matches the app", {
+  d <- script_data()
+  d$dose <- factor(d$dose)
+  cases <- list(
+    list(list(response = "len", factors = "dose"), list(posthoc_method = "t", adjust = "bonferroni")),
+    list(list(response = "len", factors = c("supp", "grp3")), list(posthoc_method = "wilcox", adjust = "BH")))
+  p <- project_with(lapply(cases, function(cs) item("anova", cs[[1]], cs[[2]])), data = d)
+  r <- run_script(p)
+  for (i in seq_along(cases)) {
+    ref <- engine(p, i)@payload$res
+    got <- r$env[[paste0("r", i, "_pairwise")]]
+    expect_false(exists(paste0("r", i, "_tukey"), r$env))
+    for (f in ref$factors) {
+      m <- got[[f]]$p.value
+      expect_equal(m[!is.na(m)], ref$pairwise$`p adj`[ref$pairwise$Term == f], info = paste(i, f))
+    }
+  }
+})
+
 test_that("correlation and regression in the script match the app", {
   d <- script_data()
   p <- project_with(list(

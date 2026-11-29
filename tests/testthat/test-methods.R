@@ -62,6 +62,19 @@ test_that("the methods describe the options that were actually used", {
   m <- meth("anova", tg, list(response = "len", factors = "supp"))
   expect_match(m, "one-way analysis of variance")
   expect_match(m, "Tukey")
+  m <- meth("anova", tg_cat, list(response = "len", factors = "dose"),
+            list(posthoc_method = "t", adjust = "bonferroni"))
+  expect_match(m, "Bonferroni p-value adjustment")
+  expect_no_match(m, "Tukey")
+
+  ir <- apply_types(datasets::iris)
+  m <- meth("tests", ir, list(x = names(ir)[1:2], y = "Species"), list(test = "kruskal", adjust = "BH"))
+  expect_match(m, "run separately for each of 2 variables")
+  expect_match(m, "Benjamini-Hochberg method, which controls the false discovery rate")
+  m <- meth("tests", ir, list(x = "Sepal.Length", y = "Species"), list(test = "kruskal", adjust = "holm"))
+  expect_match(m, "Kruskal-Wallis")
+  expect_match(m, "Holm p-value adjustment")
+
   m <- meth("anova", tg_cat, list(response = "len", factors = c("supp", "dose")), list(interaction = TRUE))
   expect_match(m, "two-way analysis of variance")
   expect_match(m, "including their interaction")

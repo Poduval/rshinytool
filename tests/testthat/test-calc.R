@@ -29,6 +29,68 @@ test_that("tests match the underlying R functions", {
   expect_error(calc_test(ir, "Sepal.Length", test = "chisq"), "second variable")
 })
 
+test_that("new tests match the underlying R functions", {
+  expect_equal(calc_test(ir, "Sepal.Length", "Species", "kruskal")$test$p.value,
+               stats::kruskal.test(Sepal.Length ~ Species, ir)$p.value)
+  expect_error(calc_test(ir, "Sepal.Length", test = "kruskal"), "grouping")
+  tab <- table(mt$am, mt$vs)
+  mt$am <- factor(mt$am); mt$vs <- factor(mt$vs)
+  expect_equal(calc_test(mt, "am", "vs", "fisher")$test$p.value, stats::fisher.test(tab)$p.value)
+  expect_equal(calc_test(mt, "am", "vs", "mcnemar")$test$p.value, stats::mcnemar.test(tab)$p.value)
+  expect_error(calc_test(mt, "am", test = "fisher"), "second variable")
+})
+
+test_that("Kruskal-Wallis post-hoc pairs use the chosen adjustment", {
+  r <- calc_test(ir, "Sepal.Length", "Species", "kruskal", adjust = "bonferroni")
+  ref <- stats::pairwise.wilcox.test(ir$Sepal.Length, ir$Species, p.adjust.method = "bonferroni")$p.value
+  expect_equal(r$pairwise$`p adj`, ref[!is.na(ref)])
+  expect_null(calc_test(tg, "len", "supp", "kruskal")$pairwise)   # 2 groups: no post-hoc
+})
+
+test_that("several variables get adjusted p-values", {
+  xs <- names(ir)[1:4]
+  for (m in c("holm", "bonferroni", "BH", "none")) {
+    r <- calc_test_multi(ir, xs, "Species", "kruskal", adjust = m)
+    raw <- vapply(xs, function(v) stats::kruskal.test(ir[[v]] ~ ir$Species)$p.value, numeric(1))
+    expect_equal(r$pvals, raw, info = m)
+    expect_equal(r$adjusted, stats::p.adjust(raw, m), info = m)
+  }
+  r <- calc_test_multi(ir, c("Sepal.Length", "Species"), "Species", "kruskal")   # one variable cannot run
+  expect_equal(r$x, "Sepal.Length")
+  expect_equal(names(r$failed), "Species")
+  expect_error(calc_test_multi(ir, c("Species", "Species"), "Species", "kruskal"), "numeric")
+  expect_error(calc_test_multi(ir, xs[1:2], xs[3], "tpair"), "single first variable")
+  res <- run_tests(ir, list(x = xs, y = "Species"), list(test = "kruskal", adjust = "holm"))
+  expect_match(res@summary, "4 of 4 tests are significant")
+  expect_equal(names(res@tables)[1], "Adjusted p-values")
+})
+
+test_that("pairwise_table matches pairwise.t.test and pairwise.wilcox.test", {
+  g <- ir$Species; y <- ir$Sepal.Width
+  for (a in c("holm", "bonferroni", "BH")) {
+    t1 <- pairwise_table(y, g, "t", a)
+    ref <- stats::pairwise.t.test(y, g, p.adjust.method = a)$p.value
+    expect_equal(t1$`p adj`, ref[!is.na(ref)], info = a)
+    w1 <- suppressWarnings(pairwise_table(y, g, "wilcox", a))
+    refw <- suppressWarnings(stats::pairwise.wilcox.test(y, g, p.adjust.method = a)$p.value)
+    expect_equal(w1$`p adj`, refw[!is.na(refw)], info = a)
+  }
+  expect_equal(t1$Comparison, c("versicolor-setosa", "virginica-setosa", "virginica-versicolor"))
+  expect_equal(t1$Difference[1], mean(y[g == "versicolor"]) - mean(y[g == "setosa"]))
+})
+
+test_that("anova post-hoc method and adjustment are honoured", {
+  d <- apply_types(s$ToothGrowth$data, c(dose = "categorical"))
+  r <- calc_anova(d, "len", c("supp", "dose"), posthoc_method = "t", adjust = "bonferroni")
+  expect_null(r$tukey)
+  expect_equal(unique(r$pairwise$Term), c("supp", "dose"))
+  ref <- stats::pairwise.t.test(d$len, d$dose, p.adjust.method = "bonferroni")$p.value
+  expect_equal(r$pairwise$`p adj`[r$pairwise$Term == "dose"], ref[!is.na(ref)])
+  expect_null(calc_anova(d, "len", "dose", posthoc = FALSE, posthoc_method = "t")$pairwise)
+  expect_false(is.null(calc_anova(d, "len", "dose")$tukey))   # default stays Tukey
+  expect_equal(calc_anova(d, "len", "dose", adjust = "nonsense")$adjust, "holm")
+})
+
 test_that("anova matches aov and Tukey", {
   d <- apply_types(s$ToothGrowth$data, c(dose = "categorical"))
   r <- calc_anova(d, "len", c("supp", "dose"), interaction = TRUE)
