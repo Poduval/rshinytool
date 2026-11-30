@@ -123,4 +123,4 @@ Analyses are plug-ins registered in `analysis_registry()` (`R/studio-registry.R`
 
 ## Contributors
 
-* Rakesh Poduval: <https://www.linkedin.com/in/poduvalrakesh/>
+* Rakesh Poduval (author, maintainer)

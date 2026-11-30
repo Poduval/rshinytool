@@ -44,7 +44,7 @@ build_markdown <- function(project, fig_dir, format = "md", cache = NULL, now = 
   base <- project_data(project)
   nfig <- 0L; ntab <- 0L
   out <- c(md_yaml(project, format, now),
-           sprintf("Data: %s · %s rows × %d columns · Generated %s",
+           sprintf("Data: %s \u00b7 %s rows \u00d7 %d columns \u00b7 Generated %s",
                    project@data_name, format(nrow(base), big.mark = ","), ncol(base),
                    format(now, "%Y-%m-%d %H:%M")), "")
   if (!length(project@chapters)) out <- c(out, "This project has no chapters yet.", "")
