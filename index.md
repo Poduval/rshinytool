@@ -208,4 +208,4 @@ plots (`R/plot-*.R`) and a spec (`R/analysis-*.R`); see
 
 ## Contributors
 
-- Rakesh Poduval: <https://www.linkedin.com/in/poduvalrakesh/>
+- Rakesh Poduval (author, maintainer)
