@@ -57,7 +57,7 @@
 </h1>
 </div>
 <p>A simple R package that ships <strong>STATS Studio</strong>, a no-code, drag-and-drop statistical analysis app built with Shiny.</p>
-<p><strong>How it works:</strong> install the package once, then launch the app from inside R with <code><a href="reference/statStudio.html">statstudio::statStudio()</a></code>. It opens a point-and-click interface in your browser, running locally on your own computer. You do the analysis in the UI, with no coding, no server and no account. Your data never leaves your machine.</p>
+<p><strong>How it works:</strong> install the package once, then launch the app from inside R with <code><a href="reference/app.html">statstudio::app()</a></code>. It opens a point-and-click interface in your browser, running locally on your own computer. You do the analysis in the UI, with no coding, no server and no account. Your data never leaves your machine.</p>
 <div class="section level2">
 <h2 id="why-stats-studio">Why STATS Studio?<a class="anchor" aria-label="anchor" href="#why-stats-studio"></a>
 </h2>
@@ -73,7 +73,7 @@
 <div class="section level2">
 <h2 id="tour">Tour<a class="anchor" aria-label="anchor" href="#tour"></a>
 </h2>
-<p><strong>1. Start a project.</strong> The home page lists your projects and explains the workflow; every export (report, R code, data, a project folder) is made from a project’s card. Click <strong>New project</strong>, name it, then drop in a CSV/TSV/TXT file or try a built-in sample. Import settings cover delimiter and decimal mark.</p>
+<p><strong>1. Start a project.</strong> The home page shows totals over your projects, lists them in a table you can search and sort, and explains the workflow; every export (report, R code, data, a project folder) is made from a project’s row. Click <strong>New project</strong>, name it, then drop in a CSV/TSV/TXT file or try a built-in sample. Import settings cover delimiter and decimal mark.</p>
 <p>No data at hand? Open the <strong>Data library</strong> (from the home page or the New project page): 41 classic example data sets from R’s <code>datasets</code>, <code>MASS</code> and <code>survival</code> packages, each with a description, size, share of missing values and the methods it suits. Search, filter by field and press <strong>Start project</strong>.</p>
 <div class="float">
 <img src="https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/09-data-library.png" alt="Data library: searchable example data sets"><div class="figcaption">Data library: searchable example data sets</div>
@@ -101,7 +101,7 @@
 </div>
 <p><strong>7. Save and export from the home page.</strong> Back on the project list, <strong>Save</strong> downloads a folder named after the project with the full R code, the prepared data (<code>.RData</code>) and the report (<code>.html</code> and <code>.qmd</code>); the <strong>Export</strong> menu has the single formats.</p>
 <div class="float">
-<img src="https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/01-landing.png" alt="Home page: guide and project cards"><div class="figcaption">Home page: guide and project cards</div>
+<img src="https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/01-landing.png" alt="Home page: totals and the table of your projects"><div class="figcaption">Home page: totals and the table of your projects</div>
 </div>
 </div>
 <div class="section level2">
@@ -234,8 +234,7 @@
 </h2>
 <p>Start R (or RStudio / Positron), then run:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://poduval.github.io/statstudio/">statstudio</a></span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/statStudio.html">statStudio</a></span><span class="op">(</span><span class="op">)</span>   <span class="co"># or statstudio::statStudio()</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu">statstudio</span><span class="fu">::</span><span class="fu"><a href="reference/app.html">app</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>The app opens in your browser (or the RStudio viewer) and runs locally on your computer. From there, everything is done in the UI: upload data, pick an analysis, drag variables into slots and read the results. Stop the app by interrupting the R console (Esc / Ctrl+C) or closing the R session.</p>
 <p>If the browser does not open automatically, copy the address printed in the console (e.g. <code>http://127.0.0.1:1234</code>) into your browser.</p>
 </div>

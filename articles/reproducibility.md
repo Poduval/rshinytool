@@ -17,10 +17,10 @@ together with a sentence naming the software and the R reference.
 
 ## An R script that matches the app
 
-**Export \> View R code** (on a project card) shows ordinary base-R
-code. Each analysis calls the same function the app does (`t.test`,
-`aov`, `TukeyHSD`, `lm`, `kmeans`, …) with the options you chose, so you
-can:
+**Export \> View R code** (on a project’s row on the home page) shows
+ordinary base-R code. Each analysis calls the same function the app does
+(`t.test`, `aov`, `TukeyHSD`, `lm`, `kmeans`, …) with the options you
+chose, so you can:
 
 - re-run the analysis without the app, on any machine with R;
 - read exactly what was done, which is a gentle way to learn R;

@@ -67,7 +67,7 @@ page (**Projects**). Start a new one with **New project**: give it a
 name, then upload data, pick a sample, or choose one of the 41 example
 data sets from the **Data library**.
 
-All saving and exporting is done from a project’s card on the home page.
+All saving and exporting is done from a project’s row on the home page.
 
 ## Save a project folder
 
@@ -84,7 +84,7 @@ All saving and exporting is done from a project’s card on the home page.
 
 ## Export
 
-The card’s **Export** menu offers single downloads, including the
+The row’s **Export** menu offers single downloads, including the
 **Project file (.ssproj)**: one file (JSON, gzip-compressed) with the
 data, column types, chapters, filters, analyses and notes. Open it again
 with **Open a project file** on the home page, for example on another

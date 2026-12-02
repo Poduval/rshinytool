@@ -5,7 +5,7 @@ statistical analysis app built with Shiny.
 
 **How it works:** install the package once, then launch the app from
 inside R with
-[`statstudio::statStudio()`](https://poduval.github.io/statstudio/reference/statStudio.md).
+[`statstudio::app()`](https://poduval.github.io/statstudio/reference/app.md).
 It opens a point-and-click interface in your browser, running locally on
 your own computer. You do the analysis in the UI, with no coding, no
 server and no account. Your data never leaves your machine.
@@ -34,10 +34,11 @@ replacement for a full modelling workflow.
 
 ## Tour
 
-**1. Start a project.** The home page lists your projects and explains
-the workflow; every export (report, R code, data, a project folder) is
-made from a project’s card. Click **New project**, name it, then drop in
-a CSV/TSV/TXT file or try a built-in sample. Import settings cover
+**1. Start a project.** The home page shows totals over your projects,
+lists them in a table you can search and sort, and explains the
+workflow; every export (report, R code, data, a project folder) is made
+from a project’s row. Click **New project**, name it, then drop in a
+CSV/TSV/TXT file or try a built-in sample. Import settings cover
 delimiter and decimal mark.
 
 No data at hand? Open the **Data library** (from the home page or the
@@ -104,10 +105,10 @@ Project view with a chapter, its row filter and a regression result
 code, the prepared data (`.RData`) and the report (`.html` and `.qmd`);
 the **Export** menu has the single formats.
 
-![Home page: guide and project
-cards](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/01-landing.png)
+![Home page: totals and the table of your
+projects](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/01-landing.png)
 
-Home page: guide and project cards
+Home page: totals and the table of your projects
 
 ## Documentation
 
@@ -188,8 +189,7 @@ Start R (or RStudio / Positron), then run:
 
 ``` r
 
-library(statstudio)
-statStudio()   # or statstudio::statStudio()
+statstudio::app()
 ```
 
 The app opens in your browser (or the RStudio viewer) and runs locally

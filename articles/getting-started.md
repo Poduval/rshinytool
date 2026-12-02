@@ -24,8 +24,7 @@ The package needs R 4.1 or newer. Its only dependencies are `shiny`,
 
 ``` r
 
-library(statstudio)
-statStudio()
+statstudio::app()
 ```
 
 The app opens in your browser (or the RStudio / Positron viewer). Stop
@@ -48,10 +47,11 @@ for.](images/data-library.png)
 
 The Data library lists example data sets and what each is good for.
 
-![The home page: a short guide, your projects and the New project
-button.](images/landing-light.png)
+![The home page: totals over all projects, the project table and the New
+project button.](images/landing-light.png)
 
-The home page: a short guide, your projects and the New project button.
+The home page: totals over all projects, the project table and the New
+project button.
 
 - **Files**: CSV, TSV, TXT, TAB and DAT, up to 50 MB. The delimiter is
   detected automatically (comma, semicolon, tab or pipe) and semicolon
@@ -63,7 +63,10 @@ The home page: a short guide, your projects and the New project button.
   scripts](https://poduval.github.io/statstudio/articles/projects-and-export.md).
 
 The home page keeps all your projects: open one, or save and export it
-from its card.
+from its row. The totals above the table show the number of projects,
+the size of their data, the saved analyses by type, preparation steps
+and chapters. Search by project or data name, or sort by date, name,
+data size or number of analyses.
 
 Everything has a dark theme as well. Use the moon button in the top bar;
 the app remembers your choice.
