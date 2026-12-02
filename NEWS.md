@@ -1,5 +1,7 @@
 # statstudio (development version)
 
+* The home page shows totals over all projects and lists them in a table you can
+  search and sort.
 * **Report preview**: see the report in the app before exporting it
   (Project > Preview report). Your own text can be edited there: project title,
   introduction, closing remarks, chapter titles, headings and notes. Everything

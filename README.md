@@ -76,6 +76,7 @@ The full documentation, with a detailed screenshot of every step, is at <https:/
 | **[shiny](https://CRAN.R-project.org/package=shiny)** | web app framework |
 | **[S7](https://CRAN.R-project.org/package=S7)** | 0.2.0 or newer, object system |
 | **[jsonlite](https://CRAN.R-project.org/package=jsonlite)** | project files (`.ssproj`) |
+| **[commonmark](https://CRAN.R-project.org/package=commonmark)** | 1.7 or newer, Markdown notes |
 | Base R packages | `stats`, `graphics`, `grDevices`, `tools`, `utils` (ship with R) |
 | A web browser | the interface runs in your browser, no internet connection needed |
 
@@ -84,7 +85,7 @@ All statistical analysis uses base R; there are no other R dependencies. The int
 ## Installation
 
 1. Install [R](https://cran.r-project.org/) (4.1.0 or newer). An IDE such as RStudio or Positron is optional.
-2. Start R and install the package from GitHub (this also installs `shiny`, `S7` and `jsonlite` from CRAN if missing):
+2. Start R and install the package from GitHub (this also installs `shiny`, `S7`, `jsonlite` and `commonmark` from CRAN if missing):
 
 ```r
 install.packages("remotes")   # once, if you don't have it
@@ -118,7 +119,7 @@ If the browser does not open automatically, copy the address printed in the cons
 
 ## Extending
 
-Analyses are plug-ins registered in `analysis_registry()` (`R/studio-registry.R`). A new analysis is an engine (`R/calc-*.R`), plots (`R/plot-*.R`) and a spec (`R/analysis-*.R`).
+Analyses are plug-ins registered in `analysis_registry()` (`R/studio-registry.R`). A new analysis is an engine (`R/calc-*.R`), plots (`R/plot-*.R`) and an R script generator (`R/script-*.R`) and a spec (`R/analysis-*.R`).
 
 ## Contributors
 

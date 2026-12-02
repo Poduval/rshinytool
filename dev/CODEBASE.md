@@ -23,7 +23,7 @@ flowchart LR
   UI -.->|"link / script tags"| WWW
 ```
 
-The R side depends only on **shiny + S7**. The UI is hand-written HTML/CSS/JS; there is no Bootstrap, bslib, DT or ggplot2.
+The R side depends only on **shiny, S7, jsonlite and commonmark** (plus base R). The UI is hand-written HTML/CSS/JS; there is no Bootstrap, bslib, DT or ggplot2.
 
 ---
 
@@ -68,9 +68,9 @@ Arrows mean "may depend on". Never point the other way (e.g. a `calc-` file must
 | `project-` | `model`, `filter`, `prep`, `resolve`, `notes` (the user's Markdown made safe: `note_html()`, `note_markdown()`), `family` (p-values of a chapter's analyses, adjustment, warning), `io`, `report`, `script` | The project document (`Project` > `Chapter` > `Item`, plus ordered data-preparation `PrepStep`s: new columns, row filters, column filters), structured row filters, `project-prep` (step types, checking, applying, describing, and the script lines of each step), item -> result resolver with cache keys, `.ssproj` save/load, `project-workspace` (autosaved `<id>.ssproj` + `<id>.json` summary per project in `getOption("statstudio.workspace")`; lists/loads/deletes for the landing-page dashboard; the summary holds data size, analyses by type, steps, chapters and notes, and `workspace_totals()`/`workspace_filter()` feed the dashboard), the self-contained HTML report (built as `report_blocks()`, shared with the preview), and `project-folder` (the saved project folder zip: `.R`, `.RData`, report `.html`, `.qmd`/`.Rmd`), the R script export assembler (with the `script_str()`/`script_num()`/... escaping helpers). No Shiny. |
 | `mod-` | `landing` (home: totals over all projects, searchable/sortable project table, guide, every export), `newproject` (name + upload/sample, creates the project), `datasets` (the Data library page: searchable list of every built-in example data set, starts a project), `data-overview`, `data-prep` (`-ui`, `-server`; a card inside the overview page), `project`, `report` (preview with edit controls on the user's text), `hub`, `wizard` (`-ui`, `-server`, `-results`) | One Shiny module per screen. UI and server in separate files, coupled only by `id` and arguments. |
 | `analysis-` | `descriptives`, `tests`, `anova`, `regression`, `clustering`, `visualisation` (+ `analysis-info.R`: info popup texts, one `info_X()` each; `analysis-method-info.R`: "About this method" box, one `method_help_X()` each) | The `Analysis` spec: roles, options UI, plot-options UI, and a `run_*()` that glues calc + plot into an `AnalysisResult`. |
-| `calc-` | same five | Pure statistics. No Shiny. Raise readable `stop(call. = FALSE)` errors. |
-| `plot-` | same five | Base-graphics functions `function(result, popts)`. |
-| `script-` | same five | `script_X(df, name, id, roles, opts)`: returns plain base-R code lines that reproduce the analysis for the R script export. Mirrors `calc-X`; every literal goes through the escaping helpers in `project-script.R`. |
+| `calc-` | same six | Pure statistics. No Shiny. Raise readable `stop(call. = FALSE)` errors. |
+| `plot-` | same six | Base-graphics functions `function(result, popts)`. |
+| `script-` | same six | `script_X(df, name, id, roles, opts)`: returns plain base-R code lines that reproduce the analysis for the R script export. Mirrors `calc-X`; every literal goes through the escaping helpers in `project-script.R`. |
 | `core-` | `rdocs` (`r_doc_text()`: help of installed packages as text), `data-import`, `data-profile`, `datasets` (`dataset_library()`, `load_library_dataset()`, `filter_library()`; the catalogue text is `.dataset_specs`, rows/columns are measured), `validate`, `results`, `adjust`, `plot-theme`, `methods` | Upload parsing + sample data, type detection/overrides/profile, role validation, formatting/option/tidy helpers, multiple-comparison helpers (`core-adjust.R`: `adjust_choices`, `adjust_method()`, `pairwise_table()`), plot theme, wording helpers for the methods text (`methods_and()`, `methods_alpha()`, ...). |
 | `ui-` | `components`, `icons`, `analysis-info` | Reusable HTML builders (`studio_card`, `var_chip`, `role_slot`, `stepper_ui`, `results_table`, `studio_toast`, `studio_icon`, ...). |
 
@@ -323,7 +323,7 @@ flowchart LR
 | `.claude/rules/` | Path-scoped rules: `r-style.md`, `shiny-apps.md`, `packaging.md`. |
 | `.claude/skills/` | `add-analysis`, `add-module`, `add-frontend-asset`, `check-package`, `commit-by-topic`, `release-package`, `update-screenshots`. |
 | `dev/build.R` | Manual build/check script, not part of the package. |
-| `.github/workflows/` | R-CMD-check CI. |
+| `.github/workflows/` | R-CMD-check CI and the `pkgdown` site build. |
 
 ---
 
