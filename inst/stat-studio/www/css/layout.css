@@ -33,10 +33,10 @@ main { min-height: calc(100vh - var(--topbar-h)); }
 .btn-lg { padding: 12px 22px; font-size: 1.02rem; }
 .landing-guide h2 { margin-bottom: 14px; }
 .steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; padding: 0; margin: 0; }
-.step { counter-increment: step; position: relative; padding: 14px 16px 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
-.step::before { content: counter(step); display: grid; place-items: center; width: 26px; height: 26px; margin-bottom: 8px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 750; font-size: .85rem; }
-.step h3 { font-size: .98rem; margin-bottom: 2px; }
-.step p { color: var(--muted); font-size: .88rem; }
+.steps > .step { counter-increment: step; position: relative; padding: 14px 16px 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.steps > .step::before { content: counter(step); display: grid; place-items: center; width: 26px; height: 26px; margin-bottom: 8px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 750; font-size: .85rem; }
+.steps > .step h3 { font-size: .98rem; margin-bottom: 2px; }
+.steps > .step p { color: var(--muted); font-size: .88rem; }
 .new-note { margin-top: 14px; font-size: .88rem; }
 .landing-upload { display: flex; flex-direction: column; gap: 16px; }
 .landing-caps h2 { margin-bottom: 14px; }
