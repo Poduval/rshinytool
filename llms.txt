@@ -47,12 +47,12 @@ missing values and the methods it suits. Search, filter by field and
 press **Start project**.
 
 ![Data library: searchable example data
-sets](reference/figures/09-data-library.png)
+sets](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/09-data-library.png)
 
 Data library: searchable example data sets
 
 ![New project: name it and add
-data](reference/figures/08-new-project.png)
+data](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/08-new-project.png)
 
 New project: name it and add data
 
@@ -61,14 +61,14 @@ missing values and a preview. Change a column’s type if the guess was
 wrong.
 
 ![Data overview with column types and
-summaries](reference/figures/02-data-overview.png)
+summaries](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/02-data-overview.png)
 
 Data overview with column types and summaries
 
 **3. Pick an analysis.**
 
 ![Analysis hub with one card per
-analysis](reference/figures/03-analysis-hub.png)
+analysis](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/03-analysis-hub.png)
 
 Analysis hub with one card per analysis
 
@@ -76,7 +76,7 @@ Analysis hub with one card per analysis
 accept and whether they are required. Click-to-assign works too.
 
 ![Wizard step 1: assigning variables to
-roles](reference/figures/04-wizard-variables.png)
+roles](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/04-wizard-variables.png)
 
 Wizard step 1: assigning variables to roles
 
@@ -85,8 +85,9 @@ summary, and plots (downloadable as PNG), here a regression with
 coefficients, model fit and diagnostics.
 
 ![Regression results with coefficient table and
-summary](reference/figures/05-regression-results.png)![Observed vs
-fitted plot](reference/figures/06-regression-plot.png)
+summary](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/05-regression-results.png)![Observed
+vs fitted
+plot](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/06-regression-plot.png)
 
 **6. Organise it as a project.** Every result lands in a chapter of your
 project. Each chapter has its own row filter, and items can be
@@ -94,7 +95,7 @@ reordered, edited or moved between chapters. Save the project to a
 `.ssproj` file, or export everything as one HTML report.
 
 ![Project view with a chapter, its row filter and a regression
-result](reference/figures/07-project.png)
+result](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/07-project.png)
 
 Project view with a chapter, its row filter and a regression result
 
@@ -103,7 +104,8 @@ Project view with a chapter, its row filter and a regression result
 code, the prepared data (`.RData`) and the report (`.html` and `.qmd`);
 the **Export** menu has the single formats.
 
-![Home page: guide and project cards](reference/figures/01-landing.png)
+![Home page: guide and project
+cards](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/01-landing.png)
 
 Home page: guide and project cards
 
@@ -203,8 +205,7 @@ the console (e.g. `http://127.0.0.1:1234`) into your browser.
 
 Analyses are plug-ins registered in `analysis_registry()`
 (`R/studio-registry.R`). A new analysis is an engine (`R/calc-*.R`),
-plots (`R/plot-*.R`) and a spec (`R/analysis-*.R`); see
-`.claude/skills/add-analysis/SKILL.md`.
+plots (`R/plot-*.R`) and a spec (`R/analysis-*.R`).
 
 ## Contributors
 

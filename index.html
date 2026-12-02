@@ -76,32 +76,32 @@
 <p><strong>1. Start a project.</strong> The home page lists your projects and explains the workflow; every export (report, R code, data, a project folder) is made from a project’s card. Click <strong>New project</strong>, name it, then drop in a CSV/TSV/TXT file or try a built-in sample. Import settings cover delimiter and decimal mark.</p>
 <p>No data at hand? Open the <strong>Data library</strong> (from the home page or the New project page): 41 classic example data sets from R’s <code>datasets</code>, <code>MASS</code> and <code>survival</code> packages, each with a description, size, share of missing values and the methods it suits. Search, filter by field and press <strong>Start project</strong>.</p>
 <div class="float">
-<img src="reference/figures/09-data-library.png" alt="Data library: searchable example data sets"><div class="figcaption">Data library: searchable example data sets</div>
+<img src="https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/09-data-library.png" alt="Data library: searchable example data sets"><div class="figcaption">Data library: searchable example data sets</div>
 </div>
 <div class="float">
-<img src="reference/figures/08-new-project.png" alt="New project: name it and add data"><div class="figcaption">New project: name it and add data</div>
+<img src="https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/08-new-project.png" alt="New project: name it and add data"><div class="figcaption">New project: name it and add data</div>
 </div>
 <p><strong>2. Check how it was read.</strong> See row/column counts, detected types, missing values and a preview. Change a column’s type if the guess was wrong.</p>
 <div class="float">
-<img src="reference/figures/02-data-overview.png" alt="Data overview with column types and summaries"><div class="figcaption">Data overview with column types and summaries</div>
+<img src="https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/02-data-overview.png" alt="Data overview with column types and summaries"><div class="figcaption">Data overview with column types and summaries</div>
 </div>
 <p><strong>3. Pick an analysis.</strong></p>
 <div class="float">
-<img src="reference/figures/03-analysis-hub.png" alt="Analysis hub with one card per analysis"><div class="figcaption">Analysis hub with one card per analysis</div>
+<img src="https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/03-analysis-hub.png" alt="Analysis hub with one card per analysis"><div class="figcaption">Analysis hub with one card per analysis</div>
 </div>
 <p><strong>4. Drag variables into slots.</strong> Slots show which variable types they accept and whether they are required. Click-to-assign works too.</p>
 <div class="float">
-<img src="reference/figures/04-wizard-variables.png" alt="Wizard step 1: assigning variables to roles"><div class="figcaption">Wizard step 1: assigning variables to roles</div>
+<img src="https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/04-wizard-variables.png" alt="Wizard step 1: assigning variables to roles"><div class="figcaption">Wizard step 1: assigning variables to roles</div>
 </div>
 <p><strong>5. Read the results.</strong> Tables (downloadable as CSV), a plain-language summary, and plots (downloadable as PNG), here a regression with coefficients, model fit and diagnostics.</p>
-<p><img src="reference/figures/05-regression-results.png" alt="Regression results with coefficient table and summary"><img src="reference/figures/06-regression-plot.png" alt="Observed vs fitted plot"></p>
+<p><img src="https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/05-regression-results.png" alt="Regression results with coefficient table and summary"><img src="https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/06-regression-plot.png" alt="Observed vs fitted plot"></p>
 <p><strong>6. Organise it as a project.</strong> Every result lands in a chapter of your project. Each chapter has its own row filter, and items can be reordered, edited or moved between chapters. Save the project to a <code>.ssproj</code> file, or export everything as one HTML report.</p>
 <div class="float">
-<img src="reference/figures/07-project.png" alt="Project view with a chapter, its row filter and a regression result"><div class="figcaption">Project view with a chapter, its row filter and a regression result</div>
+<img src="https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/07-project.png" alt="Project view with a chapter, its row filter and a regression result"><div class="figcaption">Project view with a chapter, its row filter and a regression result</div>
 </div>
 <p><strong>7. Save and export from the home page.</strong> Back on the project list, <strong>Save</strong> downloads a folder named after the project with the full R code, the prepared data (<code>.RData</code>) and the report (<code>.html</code> and <code>.qmd</code>); the <strong>Export</strong> menu has the single formats.</p>
 <div class="float">
-<img src="reference/figures/01-landing.png" alt="Home page: guide and project cards"><div class="figcaption">Home page: guide and project cards</div>
+<img src="https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/01-landing.png" alt="Home page: guide and project cards"><div class="figcaption">Home page: guide and project cards</div>
 </div>
 </div>
 <div class="section level2">
@@ -242,7 +242,7 @@
 <div class="section level2">
 <h2 id="extending">Extending<a class="anchor" aria-label="anchor" href="#extending"></a>
 </h2>
-<p>Analyses are plug-ins registered in <code>analysis_registry()</code> (<code>R/studio-registry.R</code>). A new analysis is an engine (<code>R/calc-*.R</code>), plots (<code>R/plot-*.R</code>) and a spec (<code>R/analysis-*.R</code>); see <code>.claude/skills/add-analysis/SKILL.md</code>.</p>
+<p>Analyses are plug-ins registered in <code>analysis_registry()</code> (<code>R/studio-registry.R</code>). A new analysis is an engine (<code>R/calc-*.R</code>), plots (<code>R/plot-*.R</code>) and a spec (<code>R/analysis-*.R</code>).</p>
 </div>
 <div class="section level2">
 <h2 id="contributors">Contributors<a class="anchor" aria-label="anchor" href="#contributors"></a>
