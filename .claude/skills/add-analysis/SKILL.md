@@ -17,3 +17,5 @@ Settle first (ask only if unclear): purpose, kebab-case id (e.g. `logistic-regre
 6. **Tests**: `tests/testthat/test-calc.R` (engine vs the direct R call, error cases), add a case to `test-plots.R`, and a smoke case in `test-registry.R` (`cases` list). Run `Rscript --vanilla -e 'devtools::test()'`.
 7. **Docs**: `NEWS.md` bullet under the top section; mention in `README.md` if it is user-visible. `man/` and `NAMESPACE` only change via `devtools::document()`.
 8. **Verify** in the browser: `Rscript --vanilla -e 'devtools::load_all(); statStudio()'`; walk landing -> sample data -> the new card -> results. If you cannot drive a browser say so.
+
+Also write `method_help_NAME(opts, roles)` in `R/analysis-method-info.R` (one entry per selectable method, naming the R functions the engine calls) and pass it as `method_help =`.
