@@ -102,24 +102,7 @@ mod_landing_server <- function(id, state) {
       landing_project_table(shown, session$ns, current = state$rv$project_id)
     })
 
-    observeEvent(input$open_project, {
-      id <- input$open_project
-      p <- withCallingHandlers(
-        tryCatch(workspace_load(id), error = function(e) {
-          studio_toast(session, conditionMessage(e), "error")
-          NULL
-        }),
-        warning = function(w) {
-          studio_toast(session, conditionMessage(w), "warn")
-          invokeRestart("muffleWarning")
-        })
-      req(p)
-      if (identical(id, isolate(state$rv$project_id)) && state$has_data()) {
-        state$go("project")   # already open: keep the unsaved view state
-      } else {
-        state$set_project(p, view = "project", id = id)
-      }
-    })
+    observeEvent(input$open_project, open_workspace_project(session, state, input$open_project))
 
     observeEvent(input$delete_project, {
       id <- input$delete_project
@@ -129,4 +112,23 @@ mod_landing_server <- function(id, state) {
       studio_toast(session, "Project deleted.", "success")
     })
   })
+}
+
+# Open a project of the workspace and go to its analyses.
+open_workspace_project <- function(session, state, id) {
+  p <- withCallingHandlers(
+    tryCatch(workspace_load(id), error = function(e) {
+      studio_toast(session, conditionMessage(e), "error")
+      NULL
+    }),
+    warning = function(w) {
+      studio_toast(session, conditionMessage(w), "warn")
+      invokeRestart("muffleWarning")
+    })
+  req(p)
+  if (identical(id, isolate(state$rv$project_id)) && state$has_data()) {
+    state$go("project")   # already open: keep the unsaved view state
+  } else {
+    state$set_project(p, view = "project", id = id)
+  }
 }

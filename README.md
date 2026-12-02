@@ -15,15 +15,15 @@ STATS Studio is meant for **basic, routine analyses**. It is not a replacement f
 
 ## Tour
 
-**1. Start a project.** The home page shows totals over your projects, lists them in a table you can search and sort, and explains the workflow; every export (report, R code, data, a project folder) is made from a project's row. Click **New project**, name it, then drop in a CSV/TSV/TXT file or try a built-in sample. Import settings cover delimiter and decimal mark.
+**1. Start a project.** The **Home** page shows totals over your projects, lists them in a table you can search and sort, and explains the workflow; every export (report, R code, data, a project folder) is made from a project's row. Click **New project**, name it, then drop in a CSV/TSV/TXT file or try a built-in sample. Import settings cover delimiter and decimal mark.
 
-No data at hand? Open the **Data library** (from the home page or the New project page): 41 classic example data sets from R's `datasets`, `MASS` and `survival` packages, each with a description, size, share of missing values and the methods it suits. Search, filter by field and press **Start project**.
+No data at hand? Open the **Data library** from the top bar. It lists the data of your saved projects and 41 classic example data sets from R's `datasets`, `MASS` and `survival` packages, each with a description, size, share of missing values and the methods it suits. Search, filter by field, open a data set to see its columns and first rows, and press **Start project**.
 
 ![Data library: searchable example data sets](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/09-data-library.png)
 
 ![New project: name it and add data](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/08-new-project.png)
 
-**2. Check how it was read.** See row/column counts, detected types, missing values and a preview. Change a column's type if the guess was wrong.
+**2. Check, prepare and explore.** The project's own tabs are **Data**, **Analyses** and **Report**. **Data** has three parts: **Overview** (counts, detected types, missing values, preview; change a type if the guess was wrong), **Prepare** (new columns, transforms, bins, merged categories, filters) and **Explore** (quick charts of one or two variables).
 
 ![Data overview with column types and summaries](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/02-data-overview.png)
 

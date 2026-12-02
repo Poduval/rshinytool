@@ -1,5 +1,5 @@
 /* Wizard workspace: data pane | canvas, stepper, role slots */
-.wizard { display: flex; flex-direction: column; min-height: calc(100vh - var(--topbar-h)); }
+.wizard { display: flex; flex-direction: column; min-height: calc(100vh - var(--topbar-h) - var(--projectbar-h)); }
 .wiz-head { padding: 20px 24px 0; display: flex; flex-direction: column; gap: 14px; background: var(--surface); border-bottom: 1px solid var(--border); }
 .back-link { align-self: flex-start; padding-left: 0; }
 .wiz-title { display: flex; gap: 14px; align-items: center; }

@@ -136,7 +136,7 @@ html[data-theme="dark"] .chip-glyph { background: rgba(255,255,255,.1); }
 .lib-fact-v { font-weight: 700; color: inherit; margin-right: 4px; }
 .lib-small { font-size: .8rem; }
 .lib-good { font-size: .86rem; }
-.library-card .btn { margin-top: auto; align-self: flex-start; }
+.library-actions { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; }
 .library-link { margin-top: 12px; }
 @media (max-width: 700px) { .library-filters { grid-template-columns: 1fr; } }
 
@@ -151,3 +151,11 @@ html[data-theme="dark"] .chip-glyph { background: rgba(255,255,255,.1); }
 .method-doc summary { cursor: pointer; font-weight: 650; color: var(--text-2); }
 .method-doc pre { margin: 8px 0; max-height: 320px; overflow: auto; white-space: pre-wrap; font-size: .8rem; background: var(--surface-2); padding: 10px 12px; border-radius: var(--radius-sm); }
 .method-doc a { color: var(--accent); font-size: .85rem; }
+
+/* Data set detail page and the Explore tab */
+.dataset-back { align-self: flex-start; }
+.dataset-body { display: flex; flex-direction: column; gap: 24px; }
+.used-in { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.used-in li { display: flex; align-items: center; gap: 12px; }
+.explore-plot .shiny-plot-output { width: 100% !important; background: #fff; border-radius: 8px; }
+.library-mine { display: flex; flex-direction: column; gap: 12px; }

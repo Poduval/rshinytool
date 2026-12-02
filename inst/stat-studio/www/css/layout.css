@@ -15,6 +15,14 @@
 .dataset-name { max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dataset-dim { color: var(--muted); font-weight: 500; }
 
+/* Second row: the pages of the open project */
+.projectbar { display: none; align-items: center; gap: 24px; flex-wrap: wrap; min-height: var(--projectbar-h); padding: 4px 24px; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+.studio-root[data-section="project"] .projectbar { display: flex; }
+.studio-root[data-section="project"] .dataset-chip { display: none; }
+.projectbar-title { display: flex; align-items: center; gap: 8px; font-weight: 700; min-width: 0; }
+.projectbar-title .shiny-text-output { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.projectbar-tabs { display: flex; gap: 4px; }
+
 main { min-height: calc(100vh - var(--topbar-h)); }
 .view { display: none; }
 .view.is-active { display: block; animation: view-in .28s var(--ease); }

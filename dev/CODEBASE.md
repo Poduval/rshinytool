@@ -39,7 +39,7 @@ flowchart TB
   end
   subgraph mods["Modules: mod-NAME-ui / mod-NAME-server"]
     direction LR
-    m1[landing] --- m7[newproject] --- m8[datasets] --- m2[data-overview] --- m6[data-prep] --- m3[project] --- m9[report] --- m5[hub] --- m4["wizard (+ -results)"]
+    m1[landing] --- m7[newproject] --- m8[datasets] --- m10[dataset] --- m2[data-overview] --- m11[data-explore] --- m6[data-prep] --- m3[project] --- m9[report] --- m5[hub] --- m4["wizard (+ -results)"]
   end
   subgraph proj["Project document: project-* (pure R)"]
     direction LR
@@ -66,7 +66,7 @@ Arrows mean "may depend on". Never point the other way (e.g. a `calc-` file must
 | (none) | `app.R`, `statstudio-package.R` | Exported surface: the launcher `app()` (the only export), package imports and `.onLoad`. |
 | `studio-` | `ui`, `server`, `app`, `state`, `contract`, `registry` | Page skeleton, router, app object, shared state, extension contract (S7 classes), analysis list. |
 | `project-` | `model`, `filter`, `prep`, `resolve`, `notes` (the user's Markdown made safe: `note_html()`, `note_markdown()`), `family` (p-values of a chapter's analyses, adjustment, warning), `io`, `report`, `script` | The project document (`Project` > `Chapter` > `Item`, plus ordered data-preparation `PrepStep`s: new columns, row filters, column filters), structured row filters, `project-prep` (step types, checking, applying, describing, and the script lines of each step), item -> result resolver with cache keys, `.ssproj` save/load, `project-workspace` (autosaved `<id>.ssproj` + `<id>.json` summary per project in `getOption("statstudio.workspace")`; lists/loads/deletes for the landing-page dashboard; the summary holds data size, analyses by type, steps, chapters and notes, and `workspace_totals()`/`workspace_filter()` feed the dashboard), the self-contained HTML report (built as `report_blocks()`, shared with the preview), and `project-folder` (the saved project folder zip: `.R`, `.RData`, report `.html`, `.qmd`/`.Rmd`), the R script export assembler (with the `script_str()`/`script_num()`/... escaping helpers). No Shiny. |
-| `mod-` | `landing` (home: totals over all projects, searchable/sortable project table, guide, every export), `newproject` (name + upload/sample, creates the project), `datasets` (the Data library page: searchable list of every built-in example data set, starts a project), `data-overview`, `data-prep` (`-ui`, `-server`; a card inside the overview page), `project`, `report` (preview with edit controls on the user's text), `hub`, `wizard` (`-ui`, `-server`, `-results`) | One Shiny module per screen. UI and server in separate files, coupled only by `id` and arguments. |
+| `mod-` | `landing` (home: totals over all projects, searchable/sortable project table, guide, every export), `newproject` (name + upload/sample, creates the project), `datasets` (the Data library page: data of saved projects and every built-in example data set, searchable; starts a project), `dataset` (detail page of one of them), `data-overview` (the project's Data page, tabs Overview / Prepare / Explore), `data-prep` (the Prepare tab), `data-explore` (the Explore tab: `explore_chart()` picks a chart and reuses `run_descriptives()`/`run_visualisation()`), `project`, `report` (preview with edit controls on the user's text), `hub`, `wizard` (`-ui`, `-server`, `-results`) | One Shiny module per screen. UI and server in separate files, coupled only by `id` and arguments. |
 | `analysis-` | `descriptives`, `tests`, `anova`, `regression`, `clustering`, `visualisation` (+ `analysis-info.R`: info popup texts, one `info_X()` each; `analysis-method-info.R`: "About this method" box, one `method_help_X()` each) | The `Analysis` spec: roles, options UI, plot-options UI, and a `run_*()` that glues calc + plot into an `AnalysisResult`. |
 | `calc-` | same six | Pure statistics. No Shiny. Raise readable `stop(call. = FALSE)` errors. |
 | `plot-` | same six | Base-graphics functions `function(result, popts)`. |
@@ -82,11 +82,15 @@ Arrows mean "may depend on". Never point the other way (e.g. a `calc-` file must
 
 ```mermaid
 flowchart TB
-  SS["studio_server()"] --> ST[("studio_state()<br/>rv: project, data, active, view, reset, edit, project_id, workspace<br/>data(), chapter_data(): reactives; result cache")]
+  SS["studio_server()"] --> ST[("studio_state()<br/>rv: project, data, active, view, reset, edit, project_id, workspace, dataset<br/>data(), chapter_data(): reactives; result cache")]
   SS --> ROUTER{{"router<br/>observeEvent(input$studio_nav)"}}
   SS --> LAND["mod_landing_server('landing')"]
   SS --> NEWP["mod_newproject_server('new')"]
   SS --> OV["mod_data_overview_server('overview')"]
+  SS --> LIB["mod_datasets_server('datasets')"]
+  SS --> DS["mod_dataset_server('dataset')"]
+  LIB -->|"state$show_dataset()"| ST
+  ST -->|"rv$dataset"| DS
   SS --> HUB["mod_hub_server('hub')"]
   SS --> PRJ["mod_project_server('project')"]
   SS --> REP["mod_report_server('report')"]
@@ -105,8 +109,9 @@ flowchart TB
 
 Routing rules (`studio-server.R`, `studio-state.R`):
 
-- Views are `landing`, `new`, `datasets`, `overview`, `project`, `report`, `hub` and `wiz-<analysis id>`; `studio_views()` builds the list from the registry.
-- The client *asks* for a view (`studio_nav`); the server *decides*. Without data, `overview`, `project`, `report`, `hub` and `wiz-*` bounce to `landing` with a toast; `landing`, `new` and `datasets` always work. Exports are offered on the landing project rows (download handlers per project id, `mod-landing-server.R`); the report preview also exports the open project's report and Markdown files.
+- Views are `landing`, `new`, `datasets`, `dataset`, `overview`, `project`, `report`, `hub` and `wiz-<analysis id>`; `studio_views()` builds the list from the registry.
+- The client *asks* for a view (`studio_nav`); the server *decides*. Without data, `overview`, `project`, `report`, `hub` and `wiz-*` bounce to `landing` with a toast; `landing`, `new` and `datasets` always work, as does `dataset` once a data set is chosen (otherwise it shows the library).
+- Two navigation rows (`studio-ui.R`): the top bar has Home (`landing`) and Data library (`datasets`); the project bar has Data (`overview`), Analyses (`project`, also `hub`, `wiz-*`) and Report. `showView()` in `studio.js` sets `data-section` on `.studio-root`, which shows the project bar (`layout.css`). A new project page must be listed there. Exports are offered on the landing project rows (download handlers per project id, `mod-landing-server.R`); the report preview also exports the open project's report and Markdown files.
 - Changing the dataset or a type override sends `studio:reset`, which clears wizard slots on the client and resets each wizard on the server.
 
 ---
@@ -262,6 +267,7 @@ flowchart LR
 | `Analysis`/`RoleSpec`/`AnalysisResult` in `studio-contract.R` | every `analysis-*.R`, `mod-wizard-ui/-server/-results.R`, `mod-hub-ui.R`, `core-validate.R`, `test-registry.R` |
 | `analysis_registry()` order or entries | hub card order, `studio_views()`, `studio_ui()` views, `studio_server()` modules (all automatic), `test-studio-app.R` |
 | `project_data()` / `project_prepared()` (resolve) or a `PrepStep` type (`project-prep.R`) | the step's four mirrors: `step_problems()`, `apply_step()`, `describe_step()`, `script_step_lines()`; `mod-data-prep-ui/-server.R` (form), `item_key()` (steps are in the cache key), `project-io.R` (`steps`), the report appendix, `test-project-prep.R` (runs the script and compares it with the app's data) |
+| The profile table or headline tiles of a data set | `profile_table()`, `data_kpis()` in `ui-components.R`, used by `mod-data-overview-server.R` and `mod-dataset-server.R` |
 | `studio_state()` fields or helpers | every `mod-*-server.R`, `studio-server.R`, `test-studio-app.R` |
 | `detect_type()`, `apply_types()` or `profile_data()` | `validate_roles()` (`accepts`), wizard variable chips, `mod-data-overview-server.R`, `test-core.R` |
 | `validate_roles()` messages | wizard issue callout and toast, `test-core.R`, `test-studio-app.R` |
@@ -301,6 +307,7 @@ flowchart LR
 | `test-project-folder.R` | Project folder zip, landing-card exports, new-project module, router for `new` | `project-folder.R`, `mod-landing-*.R`, `mod-newproject-*.R` |
 | `test-datasets.R` | Data library catalogue, every data set loads and profiles, search filter, the page starts a project | `core-datasets.R`, `mod-datasets-*.R` |
 | `test-project-workspace.R` | Workspace save/list/load/delete, id safety, dashboard open/delete/report via the landing module | `project-workspace.R`, `mod-landing-server.R` |
+| `test-data-pages.R` | Navigation rows, data set grouping, library and detail pages, Explore chart rules, Data page tabs | `studio-ui.R`, `mod-datasets-*.R`, `mod-dataset-*.R`, `mod-data-explore-*.R`, `mod-data-overview-ui.R` |
 | `test-landing-dashboard.R` | Totals and project table wording, escaping, empty and workspace-off states, delete rules, the guide styles staying off the wizard step bar | `mod-landing-*.R`, `project-workspace.R`, `layout.css` |
 | `test-project-script.R` | Escaping helpers, assembled script; the generated script is run and its numbers compared with each engine | `project-script.R`, `script-*.R` |
 | `test-studio-project.R` | State/project behaviour: dataset -> project, overrides reset views | `studio-state.R`, `mod-project-*.R` |

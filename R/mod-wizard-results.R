@@ -53,7 +53,7 @@ wizard_results_ui <- function(st, ns) {
             tags$button(type = "button", class = "btn btn-secondary", `data-set-input` = ns("step_go"),
                         `data-value` = "3", "Plot options"),
             tags$button(type = "button", class = "btn btn-primary", `data-set-input` = "studio_nav",
-                        `data-value` = "project", "Back to project", studio_icon("right", 16)))),
+                        `data-value` = "project", "Back to analyses", studio_icon("right", 16)))),
     div(class = "callout callout-info", studio_icon("check", 18),
         p("Added to your project. Going back and running again updates the same item.")),
     result_body_ui(st$result, ns))

@@ -10,7 +10,7 @@ mod_project_ui <- function(id) {
           p(class = "muted", textOutput(ns("subtitle"), inline = TRUE))),
       div(class = "page-head-actions",
         tags$button(type = "button", class = "btn btn-secondary", `data-set-input` = "studio_nav",
-                    `data-value` = "overview", studio_icon("table", 16), "View data"),
+                    `data-value` = "overview", studio_icon("table", 16), "Go to data"),
         tags$button(type = "button", class = "btn btn-secondary", `data-set-input` = "studio_nav",
                     `data-value` = "report", studio_icon("summary", 16), "Preview report"))),
     div(class = "project-body",

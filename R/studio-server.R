@@ -6,12 +6,15 @@ studio_server <- function(input, output, session) {
   mod_landing_server("landing", state)
   mod_newproject_server("new", state)
   mod_datasets_server("datasets", state)
+  mod_dataset_server("dataset", state)
   mod_data_overview_server("overview", state)
   mod_hub_server("hub", state)
   mod_project_server("project", state)
   mod_report_server("report", state)
   # lapply (not a for loop) so each module captures its own analysis
   lapply(analysis_registry(), function(a) mod_wizard_server(paste0("wiz_", a@id), a, state))
+
+  output$project_bar_name <- renderText(if (state$has_data()) state$project()@name else "")
 
   output$dataset_chip <- renderUI({
     if (!state$has_data()) return(NULL)
@@ -40,7 +43,9 @@ studio_server <- function(input, output, session) {
   observeEvent(input$studio_nav, {
     view <- input$studio_nav
     if (!view %in% studio_views()) return()
-    if (!view %in% c("landing", "new", "datasets") && !state$has_data()) {
+    # a detail page needs a chosen data set; without one show the library
+    if (view == "dataset" && is.null(state$rv$dataset)) view <- "datasets"
+    if (!view %in% c("landing", "new", "datasets", "dataset") && !state$has_data()) {
       studio_toast(session, "Start a project first: create a new one or open one from the list.", "warn")
       view <- "landing"
     }

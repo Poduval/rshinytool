@@ -92,9 +92,13 @@
     document.querySelectorAll(".view").forEach(function (v) {
       v.classList.toggle("is-active", v.getAttribute("data-view") === view);
     });
+    var analyses = view === "project" || view === "hub" || view.indexOf("wiz-") === 0;
+    var inProject = analyses || view === "overview" || view === "report";
+    var root = document.querySelector(".studio-root");
+    if (root) root.setAttribute("data-section", inProject ? "project" : "app");
     document.querySelectorAll(".crumb").forEach(function (c) {
       var target = c.getAttribute("data-view-btn");
-      var on = target === view || (target === "project" && (view === "hub" || view.indexOf("wiz-") === 0));
+      var on = target === view || (target === "project" && analyses) || (target === "datasets" && view === "dataset");
       c.classList.toggle("is-active", on);
       if (on) c.setAttribute("aria-current", "page"); else c.removeAttribute("aria-current");
     });

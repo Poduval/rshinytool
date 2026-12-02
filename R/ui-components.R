@@ -115,3 +115,43 @@ studio_toast <- function(session, message, type = c("info", "success", "warn", "
 #' Turn a label into a file-name friendly slug.
 #' @noRd
 slugify <- function(x) gsub("(^-|-$)", "", gsub("[^a-z0-9]+", "-", tolower(x)))
+
+#' The column profile of a data set: one row per variable.
+#' @param p Result of `profile_data()`.
+#' @param toggle_input Input id that receives a variable whose type should be
+#'   switched; `NULL` shows no switch.
+#' @noRd
+profile_table <- function(p, toggle_input = NULL) {
+  rows <- lapply(seq_len(nrow(p)), function(i) {
+    other <- if (p$type[i] == "numeric") "categorical" else "numeric"
+    tags$tr(
+      tags$td(var_chip(p$name[i], p$type[i])),
+      tags$td(span(class = paste("type-pill", p$type[i]), p$type[i])),
+      tags$td(class = "num", p$missing[i]),
+      tags$td(class = "num", p$unique[i]),
+      tags$td(class = "summary-cell", p$summary[i]),
+      if (!is.null(toggle_input)) {
+        tags$td(tags$button(type = "button", class = "btn-link", `data-set-input` = toggle_input,
+                            `data-value` = p$name[i], paste("Treat as", other)))
+      })
+  })
+  div(class = "table-wrap",
+      tags$table(class = "data-table profile-table",
+        tags$thead(tags$tr(tags$th("Variable"), tags$th("Type"), tags$th(class = "num", "Missing"),
+                           tags$th(class = "num", "Unique"), tags$th("Summary"),
+                           if (!is.null(toggle_input)) tags$th(""))),
+        tags$tbody(rows)))
+}
+
+#' Rows, columns, types and missing cells of a data frame as headline tiles.
+#' @noRd
+data_kpis <- function(d) {
+  i <- dataset_info(d)
+  tagList(
+    kpi_tile("Rows", format(i$rows, big.mark = ","), sprintf("%d complete", i$complete_rows), "table"),
+    kpi_tile("Columns", i$cols, NULL, "grid"),
+    kpi_tile("Numeric", i$numeric, "measures", "bars"),
+    kpi_tile("Categorical", i$categorical, "groups & labels", "summary"),
+    kpi_tile("Missing cells", format(i$missing, big.mark = ","),
+             sprintf("%.1f%% of all cells", 100 * i$missing / max(1, i$rows * i$cols)), "alert"))
+}

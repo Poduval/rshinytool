@@ -12,7 +12,7 @@ mod_report_ui <- function(id) {
           p(class = "muted", "This is what you will export. Your titles and notes can be edited; results come from R and are locked.")),
       div(class = "page-head-actions",
         tags$button(type = "button", class = "btn btn-secondary", `data-set-input` = "studio_nav",
-                    `data-value` = "project", studio_icon("left", 16), "Back to project"),
+                    `data-value` = "project", studio_icon("left", 16), "Back to analyses"),
         tags$details(class = "move-menu export-menu",
           tags$summary(class = "btn btn-primary", studio_icon("download", 16), "Export"),
           div(class = "menu",

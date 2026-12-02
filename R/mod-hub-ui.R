@@ -7,7 +7,7 @@ mod_hub_ui <- function(id) {
       div(h1("Add an analysis"),
           p(class = "muted", textOutput(ns("subtitle"), inline = TRUE))),
       tags$button(type = "button", class = "btn btn-secondary", `data-set-input` = "studio_nav",
-                  `data-value` = "project", studio_icon("left", 16), "Back to project")),
+                  `data-value` = "project", studio_icon("left", 16), "Back to analyses")),
     div(class = "hub-grid",
       lapply(analysis_registry(), function(a) {
         tags$button(type = "button", class = "analysis-card", `data-set-input` = "studio_nav",

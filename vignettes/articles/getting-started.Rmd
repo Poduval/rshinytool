@@ -27,7 +27,7 @@ The app opens in your browser (or the RStudio / Positron viewer). Stop it by pre
 
 ## 1. Load data
 
-Start from the home page with **New project**: name it, then drop in your own file, or try one of four built-in samples (`iris`, `mtcars`, `ToothGrowth`, `PlantGrowth`) to explore the app first. The **Browse example data** button on the home page (and the link on the New project page) opens the **Data library**: 41 classic data sets that ship with R (`datasets`, `MASS`, `survival`) with a description, size, missing values and the methods each suits. Search, filter by field and press **Start project**.
+Start from the home page with **New project**: name it, then drop in your own file, or try one of four built-in samples (`iris`, `mtcars`, `ToothGrowth`, `PlantGrowth`) to explore the app first. **Data library** in the top bar (also behind **Browse example data** on the home page) lists the data of your saved projects and 41 classic data sets that ship with R (`datasets`, `MASS`, `survival`) with a description, size, missing values and the methods each suits. Search, filter by field, choose **View details** to see a data set's columns and first rows, and press **Start project**.
 
 ![The Data library lists example data sets and what each is good for.](images/data-library.png)
 
@@ -44,7 +44,7 @@ Everything has a dark theme as well. Use the moon button in the top bar; the app
 
 ## 2. Check how the data was read
 
-Right after loading, the **Data** page shows what the app understood: row and column counts, how many columns are numeric or categorical, the number of missing cells, and a preview of the first rows.
+A project has its own tabs below the top bar: **Data**, **Analyses** and **Report**. Right after loading, **Data > Overview** shows what the app understood: row and column counts, how many columns are numeric or categorical, the number of missing cells, and a preview of the first rows.
 
 ![The data overview for iris.](images/overview-full.png)
 
@@ -53,6 +53,8 @@ Each column gets a detected **type**, which decides where you can use it later: 
 The `mtcars` sample shows a mix of types, with the car names as a text column:
 
 ![The data overview for mtcars, with several numeric columns and a categorical one.](images/overview-mtcars.png)
+
+**Data > Prepare** adds calculated columns, transforms, bins, merged categories and filters, and shows the result underneath. **Data > Explore** draws a quick chart of one or two variables: a histogram or bar chart for one, and a scatter plot, box plot or grouped bar chart for two. Explore saves nothing; use the Visualisation analysis for a chart you want to keep.
 
 ## 3. Pick an analysis
 

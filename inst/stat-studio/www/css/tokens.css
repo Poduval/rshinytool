@@ -38,5 +38,6 @@
   --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --topbar-h: 60px;
+  --projectbar-h: 48px;
   --ease: cubic-bezier(.2, .7, .2, 1);
 }

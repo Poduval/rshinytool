@@ -10,7 +10,7 @@ mod_newproject_ui <- function(id) {
           p(class = "muted", "Name your project and add the data you want to analyse.")),
       div(class = "page-head-actions",
         tags$button(type = "button", class = "btn btn-secondary", `data-set-input` = "studio_nav",
-                    `data-value` = "landing", "Back to projects"))),
+                    `data-value` = "landing", "Back to home"))),
     div(class = "landing-main",
       div(class = "landing-upload",
         textInput(ns("name"), "Project name", width = "100%",

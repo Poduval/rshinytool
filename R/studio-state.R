@@ -9,13 +9,14 @@
 
 #' @return List with `rv` (reactiveValues: project, data, active, view,
 #'   reset, edit, project_id (workspace file id), workspace (bumped when the
-#'   workspace folder changes)), reactives (`project`, `data`, `active`, `chapter_data`), a
+#'   workspace folder changes), dataset (the data set whose detail page is
+#'   open)), reactives (`project`, `data`, `active`, `chapter_data`), a
 #'   result `cache`, and helpers to change them.
 #' @noRd
 studio_state <- function() {
   rv <- reactiveValues(project = NULL, data = NULL, active = NULL,
                        view = "landing", reset = 0L, edit = NULL,
-                       project_id = NULL, workspace = 0L)
+                       project_id = NULL, workspace = 0L, dataset = NULL)
   cache <- new_result_cache()
 
   project <- reactive(rv$project)
@@ -123,6 +124,12 @@ studio_state <- function() {
     workspace_changed = function() rv$workspace <- isolate(rv$workspace) + 1L,
     ensure_chapter = ensure_chapter,
     bump_reset = bump_reset,
+    # Open the detail page of one data set: `source` is "library" (id is the
+    # data set) or "project" (id is a saved project that uses the data).
+    show_dataset = function(source, id) {
+      rv$dataset <- list(source = source, id = id)
+      rv$view <- "dataset"
+    },
     go = function(view) rv$view <- view
   )
 }
@@ -130,6 +137,6 @@ studio_state <- function() {
 #' Views the router accepts.
 #' @noRd
 studio_views <- function() {
-  c("landing", "new", "datasets", "overview", "project", "report", "hub",
+  c("landing", "new", "datasets", "dataset", "overview", "project", "report", "hub",
     paste0("wiz-", vapply(analysis_registry(), function(a) a@id, character(1))))
 }

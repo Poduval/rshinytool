@@ -1,5 +1,11 @@
 # statstudio (development version)
 
+* **Clearer navigation**: the top bar has **Home** and **Data library**; the
+  open project has its own row of tabs: **Data**, **Analyses** and **Report**.
+* **Data library**: also lists the data used in your saved projects, and every
+  data set has a detail page with its columns, summaries and first rows.
+* A project's **Data** page has the tabs **Overview**, **Prepare** (with a
+  preview of the result) and **Explore** (quick charts of one or two variables).
 * The home page shows totals over all projects and lists them in a table you can
   search and sort.
 * **Report preview**: see the report in the app before exporting it

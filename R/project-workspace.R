@@ -44,6 +44,7 @@ project_summary <- function(project) {
        analyses = sum(types == "analysis"), notes = sum(types != "analysis"),
        steps = length(project@steps),
        bytes = as.numeric(utils::object.size(project@data)),
+       data_hash = project@data_hash,
        by_type = analysis_counts(items[types == "analysis"]))
 }
 
@@ -64,6 +65,7 @@ summary_row <- function(m) {
                     rows = num(m$rows), cols = num(m$cols), chapters = num(m$chapters),
                     analyses = num(m$analyses), notes = num(m$notes), steps = num(m$steps),
                     bytes = as.numeric(m$bytes %||% NA_real_),
+                    data_hash = as.character(m$data_hash %||% ""),
                     saved_at = as.character(m$saved_at %||% ""), stringsAsFactors = FALSE)
   out$by_type <- list(as.list(m$by_type))
   out
@@ -73,11 +75,11 @@ write_summary <- function(meta, path) {
   writeLines(as.character(jsonlite::toJSON(meta, auto_unbox = TRUE)), path, useBytes = TRUE)
 }
 
-# Summaries written by earlier versions have no data size or analysis types.
+# Summaries written by earlier versions lack data size, analysis types or hash.
 # Load such a project once and complete the summary, keeping `saved_at` so the
 # list order does not change. A project that cannot be read is left as it is.
 complete_summary <- function(m, dir) {
-  if (!is.null(m$bytes)) return(m)
+  if (!is.null(m$bytes) && !is.null(m$data_hash)) return(m)
   tryCatch({
     p <- suppressWarnings(load_project(workspace_path(m$id, dir = dir)))
     meta <- c(list(id = m$id, saved_at = m$saved_at), project_summary(p))
@@ -101,7 +103,8 @@ workspace_save <- function(project, id, dir = workspace_dir()) {
 
 #' List the projects in the workspace, most recently saved first.
 #' @return A data frame (id, name, data_name, rows, cols, chapters, analyses,
-#'   notes, steps, bytes, saved_at, by_type); zero rows when there are none.
+#'   notes, steps, bytes, data_hash, saved_at, by_type); zero rows when there
+#'   are none.
 #' @noRd
 workspace_list <- function(dir = workspace_dir(create = FALSE)) {
   empty <- summary_row(list(id = "x"))[0L, ]
@@ -137,6 +140,27 @@ workspace_filter <- function(d, query = "", sort = "recent") {
               analyses = order(d$analyses, decreasing = TRUE),
               order(d$saved_at, decreasing = TRUE))
   d[o, , drop = FALSE]
+}
+
+#' The distinct data sets behind the saved projects. Projects with the same
+#' data count once; the facts come from the most recently saved one.
+#' @param d Result of `workspace_list()`.
+#' @return A data frame: data_name, rows, cols, bytes, data_hash, id (that
+#'   project), and list columns `project_ids` and `project_names`.
+#' @noRd
+workspace_datasets <- function(d, query = "") {
+  key <- ifelse(nzchar(d$data_hash), d$data_hash, d$id)   # unreadable: its own entry
+  groups <- split(seq_len(nrow(d)), factor(key, levels = unique(key)))
+  first <- vapply(groups, function(i) i[[1L]], integer(1))
+  out <- d[first, c("data_name", "rows", "cols", "bytes", "data_hash", "id"), drop = FALSE]
+  out$project_ids <- unname(lapply(groups, function(i) d$id[i]))
+  out$project_names <- unname(lapply(groups, function(i) d$name[i]))
+  q <- tolower(trimws(query %||% ""))
+  if (nzchar(q)) {
+    hay <- tolower(paste(out$data_name, vapply(out$project_names, paste, character(1), collapse = " ")))
+    out <- out[grepl(q, hay, fixed = TRUE), , drop = FALSE]
+  }
+  out
 }
 
 #' Totals over all listed projects.
