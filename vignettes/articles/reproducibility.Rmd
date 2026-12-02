@@ -24,7 +24,7 @@ The package's own tests compare the script output with the app output for every 
 ## What runs where
 
 * The app runs **locally**. It needs no internet connection after the package is installed, and uploaded data is never sent anywhere.
-* All statistics come from **base R** (`stats`, `graphics`, `grDevices`). The only R packages the app itself relies on are `shiny`, `S7` and `jsonlite`.
+* All statistics come from **base R** (`stats`, `graphics`, `grDevices`). The only R packages the app itself relies on are `shiny`, `S7`, `jsonlite` and `commonmark`.
 * The interface is plain HTML, CSS and JavaScript bundled in the package.
 
 ## Data fingerprint and versions
