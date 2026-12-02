@@ -16,6 +16,13 @@ correlation and regression, or k-means clustering with guided wizards.
 }
 \details{
 Thin wrapper around \code{run_app(StatStudioApp())}.
+
+Projects are autosaved while you work, to the folder
+\code{tools::R_user_dir("statstudio", "data")}. Saved projects can be deleted
+from the project list in the app. Use
+\code{options(statstudio.workspace = "path")} to save them elsewhere, or
+\code{options(statstudio.workspace = FALSE)} to turn autosave off. Set the
+option before calling \code{statStudio()}.
 }
 \examples{
 if (interactive()) {

@@ -2,6 +2,14 @@
 
 This is a new submission (statstudio 0.1.0).
 
+## Files written to the user's system
+
+While the app is in use, projects are autosaved to
+`tools::R_user_dir("statstudio", "data")`. Users can delete saved projects from
+the app's project list. `options(statstudio.workspace = "path")` changes the
+folder and `options(statstudio.workspace = FALSE)` turns autosave off. The tests
+set this option to a folder under `tempdir()`.
+
 ## Test environments
 
 * local macOS, R 4.5.0 (`R CMD check --as-cran`, `_R_CHECK_FORCE_SUGGESTS_=true`)
