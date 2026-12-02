@@ -155,8 +155,10 @@ test_that("every analysis describes what it did, using the real settings", {
   expect_match(m, "60 complete observations")
   expect_match(methods_of("tests", list(x = "len", y = "supp"),
                           list(test = "t2", var_equal = TRUE), tg), "Student's two-sample t-test")
+  # R's own name for this test differs between versions (tied data), so ask R.
+  wilcox_method <- suppressWarnings(stats::wilcox.test(len ~ supp, data = tg))$method
   expect_match(methods_of("tests", list(x = "len", y = "supp"), list(test = "wilcox"), tg),
-               "Wilcoxon rank sum test with continuity correction")
+               wilcox_method, fixed = TRUE)
   expect_match(methods_of("tests", list(x = "len"), list(test = "shapiro"), tg), "Shapiro-Wilk")
   expect_match(methods_of("tests", list(x = "Species", y = "Species"), list(test = "chisq"), ir),
                "chi-square test of independence")
