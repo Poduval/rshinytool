@@ -1,4 +1,4 @@
-# statstudio <img src="man/figures/logo.png" align="right" height="139" alt="statstudio hex sticker" />
+# statstudio <img src="https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/logo.png" align="right" height="139" alt="statstudio hex sticker" />
 
 A simple R package that ships **STATS Studio**, a no-code, drag-and-drop statistical analysis app built with Shiny.
 
@@ -19,34 +19,34 @@ STATS Studio is meant for **basic, routine analyses**. It is not a replacement f
 
 No data at hand? Open the **Data library** (from the home page or the New project page): 41 classic example data sets from R's `datasets`, `MASS` and `survival` packages, each with a description, size, share of missing values and the methods it suits. Search, filter by field and press **Start project**.
 
-![Data library: searchable example data sets](man/figures/09-data-library.png)
+![Data library: searchable example data sets](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/09-data-library.png)
 
-![New project: name it and add data](man/figures/08-new-project.png)
+![New project: name it and add data](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/08-new-project.png)
 
 **2. Check how it was read.** See row/column counts, detected types, missing values and a preview. Change a column's type if the guess was wrong.
 
-![Data overview with column types and summaries](man/figures/02-data-overview.png)
+![Data overview with column types and summaries](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/02-data-overview.png)
 
 **3. Pick an analysis.**
 
-![Analysis hub with one card per analysis](man/figures/03-analysis-hub.png)
+![Analysis hub with one card per analysis](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/03-analysis-hub.png)
 
 **4. Drag variables into slots.** Slots show which variable types they accept and whether they are required. Click-to-assign works too.
 
-![Wizard step 1: assigning variables to roles](man/figures/04-wizard-variables.png)
+![Wizard step 1: assigning variables to roles](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/04-wizard-variables.png)
 
 **5. Read the results.** Tables (downloadable as CSV), a plain-language summary, and plots (downloadable as PNG), here a regression with coefficients, model fit and diagnostics.
 
-![Regression results with coefficient table and summary](man/figures/05-regression-results.png)
-![Observed vs fitted plot](man/figures/06-regression-plot.png)
+![Regression results with coefficient table and summary](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/05-regression-results.png)
+![Observed vs fitted plot](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/06-regression-plot.png)
 
 **6. Organise it as a project.** Every result lands in a chapter of your project. Each chapter has its own row filter, and items can be reordered, edited or moved between chapters. Save the project to a `.ssproj` file, or export everything as one HTML report.
 
-![Project view with a chapter, its row filter and a regression result](man/figures/07-project.png)
+![Project view with a chapter, its row filter and a regression result](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/07-project.png)
 
 **7. Save and export from the home page.** Back on the project list, **Save** downloads a folder named after the project with the full R code, the prepared data (`.RData`) and the report (`.html` and `.qmd`); the **Export** menu has the single formats.
 
-![Home page: guide and project cards](man/figures/01-landing.png)
+![Home page: guide and project cards](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/01-landing.png)
 
 ## Documentation
 
@@ -119,7 +119,7 @@ If the browser does not open automatically, copy the address printed in the cons
 
 ## Extending
 
-Analyses are plug-ins registered in `analysis_registry()` (`R/studio-registry.R`). A new analysis is an engine (`R/calc-*.R`), plots (`R/plot-*.R`) and a spec (`R/analysis-*.R`); see `.claude/skills/add-analysis/SKILL.md`.
+Analyses are plug-ins registered in `analysis_registry()` (`R/studio-registry.R`). A new analysis is an engine (`R/calc-*.R`), plots (`R/plot-*.R`) and a spec (`R/analysis-*.R`).
 
 ## Contributors
 
