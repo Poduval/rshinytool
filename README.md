@@ -4,6 +4,20 @@ A simple R package that ships **STATS Studio**, a no-code, drag-and-drop statist
 
 **How it works:** install the package once, then launch the app from inside R with `statstudio::app()`. It opens a point-and-click interface in your browser, running locally on your own computer. You do the analysis in the UI, with no coding, no server and no account. Your data never leaves your machine.
 
+## Table of contents
+
+* [Why STATS Studio?](#why-stats-studio)
+* [Installation](#installation)
+* [Launching the app](#launching-the-app)
+* [Tour](#tour)
+* [Available analyses](#available-analyses)
+* [Requirements](#requirements)
+* [Documentation](#documentation)
+* [Related tools](#related-tools)
+* [How STATS Studio stands out](#how-stats-studio-stands-out)
+* [Extending](#extending)
+* [Contributors](#contributors)
+
 ## Why STATS Studio?
 
 Most statistical questions are routine: *Do these groups differ? Are these two variables related? How are my observations clustered?* Answering them in R is easy if you know the functions, and a barrier if you don't. STATS Studio puts a guided interface on top of base R so that both audiences are served:
@@ -12,6 +26,41 @@ Most statistical questions are routine: *Do these groups differ? Are these two v
 * **People who know R** get a fast way to run a first look at new data, check assumptions, and produce standard output. Every option mirrors the underlying R function (`t.test`, `aov`, `lm`, `kmeans`, ...), so the results are exactly what you would get from the console, and are easy to reproduce or extend in your own scripts. It is also handy for handing a quick analysis tool to a colleague who does not use R.
 
 STATS Studio is meant for **basic, routine analyses**. It is not a replacement for a full modelling workflow.
+
+## Installation
+
+1. Install [R](https://cran.r-project.org/) (4.1.0 or newer). An IDE such as RStudio or Positron is optional.
+2. Start R and install the package from GitHub (this also installs `shiny`, `S7`, `jsonlite` and `commonmark` from CRAN if missing):
+
+```r
+install.packages("remotes")   # once, if you don't have it
+remotes::install_github("Poduval/statstudio")
+```
+
+Alternatively, install from a release tarball downloaded from GitHub Releases:
+
+```r
+install.packages("statstudio_0.1.0.tar.gz", repos = NULL, type = "source")
+```
+
+Or from a local clone of the repository:
+
+```r
+install.packages("devtools")  # once
+devtools::install("path/to/statstudio")
+```
+
+## Launching the app
+
+Start R (or RStudio / Positron), then run:
+
+```r
+statstudio::app()
+```
+
+The app opens in your browser (or the RStudio viewer) and runs locally on your computer. From there, everything is done in the UI: upload data, pick an analysis, drag variables into slots and read the results. Stop the app by interrupting the R console (Esc / Ctrl+C) or closing the R session.
+
+If the browser does not open automatically, copy the address printed in the console (e.g. `http://127.0.0.1:1234`) into your browser.
 
 ## Tour
 
@@ -48,15 +97,6 @@ No data at hand? Open the **Data library** from the top bar. It lists the data o
 
 ![Home page: totals and the table of your projects](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/01-landing.png)
 
-## Documentation
-
-The full documentation, with a detailed screenshot of every step, is at <https://poduval.github.io/statstudio/>:
-
-* [Getting started](https://poduval.github.io/statstudio/articles/getting-started.html): install, launch, load and check data.
-* [Analyses in detail](https://poduval.github.io/statstudio/articles/analyses.html): variables, options, tables and plots of every analysis.
-* [Projects, reports and scripts](https://poduval.github.io/statstudio/articles/projects-and-export.html): chapters, row filters, and the HTML report, R script and data exports.
-* [Reproducibility and methods](https://poduval.github.io/statstudio/articles/reproducibility.html): methods text, exported scripts and what runs where.
-
 ## Available analyses
 
 | Analysis | Based on |
@@ -82,40 +122,54 @@ The full documentation, with a detailed screenshot of every step, is at <https:/
 
 All statistical analysis uses base R; there are no other R dependencies. The interface is plain HTML/CSS/JavaScript bundled in the package, so it works offline. `testthat` (>= 3.0.0) is only needed to run the tests.
 
-## Installation
+## Documentation
 
-1. Install [R](https://cran.r-project.org/) (4.1.0 or newer). An IDE such as RStudio or Positron is optional.
-2. Start R and install the package from GitHub (this also installs `shiny`, `S7`, `jsonlite` and `commonmark` from CRAN if missing):
+The full documentation, with a detailed screenshot of every step, is at <https://poduval.github.io/statstudio/>:
 
-```r
-install.packages("remotes")   # once, if you don't have it
-remotes::install_github("Poduval/statstudio")
-```
+* [Getting started](https://poduval.github.io/statstudio/articles/getting-started.html): install, launch, load and check data.
+* [Analyses in detail](https://poduval.github.io/statstudio/articles/analyses.html): variables, options, tables and plots of every analysis.
+* [Projects, reports and scripts](https://poduval.github.io/statstudio/articles/projects-and-export.html): chapters, row filters, and the HTML report, R script and data exports.
+* [Reproducibility and methods](https://poduval.github.io/statstudio/articles/reproducibility.html): methods text, exported scripts and what runs where.
 
-Alternatively, install from a release tarball downloaded from GitHub Releases:
+## Related tools
 
-```r
-install.packages("statstudio_0.1.0.tar.gz", repos = NULL, type = "source")
-```
+STATS Studio is not the only way to do statistics without code. Several mature tools exist, and some cover far more methods. The summaries below are based on each project's own pages and an independent review, as read in December 2026. Features change, so follow the links for the current state.
 
-Or from a local clone of the repository:
+### R packages
 
-```r
-install.packages("devtools")  # once
-devtools::install("path/to/statstudio")
-```
+| Tool | What it can do | How it runs |
+|---|---|---|
+| [Radiant](https://radiant-rstats.github.io/docs/) ([CRAN](https://cran.r-project.org/package=radiant)) | Business analytics: data transformation and combining, visualisation, design of experiments and sampling, means and proportions, cross-tabs, correlation, linear and logistic regression, trees, random forest, neural networks, factor analysis, clustering, conjoint. Exports R code and R Markdown reports, and saves its state to a file | Shiny app in the browser, locally or on a server |
+| [R Commander](https://cran.r-project.org/package=Rcmdr) | Long-standing menu-driven GUI for basic statistics, with a wide range of methods and many add-ons; saves R code and R Markdown ([review](https://r4stats.com/articles/software-reviews/r-gui-comparison/)) | Tcl/Tk desktop windows from R |
+| [iNZight](https://inzight.nz/) and [iNZight Lite](https://github.com/iNZightVIT/Lite) | Picks suitable graphs, summaries and tests for the chosen variables, with regression and time series modules; the desktop version produces R scripts | Windows download, or the Shiny app Lite in the browser |
+| [ezr](https://cran.r-project.org/package=ezr) | Basic statistical and graphical analyses of experimental data (last CRAN release: 2020) | Local Shiny app |
+| [vvdoctor](https://cran.r-project.org/package=vvdoctor) | Statistical tests, with options that adapt to the selected columns | Local Shiny app |
+| [GWalkR](https://github.com/Kanaries/GWalkR) | Tableau-style drag-and-drop charts for exploring a data frame; focused on visualisation, not statistical tests | Widget or Shiny app started from R |
 
-## Launching the app
+### Desktop and other applications
 
-Start R (or RStudio / Positron), then run:
+| Tool | What it can do | How it runs |
+|---|---|---|
+| [jamovi](https://www.jamovi.org/features.html) | Imports CSV, Excel, SPSS, SAS, Stata and R data; descriptives, t-tests, ANOVA, regression, frequencies and factor analysis, plus a module library (e.g. mixed models, Bayesian methods); shows R code; keeps data and results in one file | Desktop app or jamovi Cloud |
+| [JASP](https://jasp-stats.org/features/) | Frequentist and Bayesian analyses, including mixed models, factor analysis, SEM, meta-analysis, survival, time series and machine learning | Desktop app |
+| [BlueSky Statistics](https://www.blueskystatistics.com/) | A very large menu of statistics, graphics, modelling, machine learning and quality control methods; exports to MS Office, R Markdown, HTML and LaTeX; free and paid editions | Desktop app (Windows, Mac) |
+| [RKWard](https://rkward.kde.org/) | Dialogs for statistics and plots combined with a full R editor, data editor and package management | Desktop app (Windows, macOS, Linux) |
 
-```r
-statstudio::app()
-```
+## How STATS Studio stands out
 
-The app opens in your browser (or the RStudio viewer) and runs locally on your computer. From there, everything is done in the UI: upload data, pick an analysis, drag variables into slots and read the results. Stop the app by interrupting the R console (Esc / Ctrl+C) or closing the R session.
+STATS Studio does not try to offer the most methods. It aims to make a routine analysis, from raw file to shareable result, as short and clear as possible. These are its design choices; some of the tools above share some of them.
 
-If the browser does not open automatically, copy the address printed in the console (e.g. `http://127.0.0.1:1234`) into your browser.
+* **Guided, not menu-driven.** One card per analysis, then a wizard with drag-and-drop slots that show which variable types they accept.
+* **Results in plain language.** Tables and plots come with a written summary, information pop-ups and an "About this method" text.
+* **Organised as projects.** Results are kept in chapters, each with its own row filter, and can be edited, reordered or moved.
+* **Preparation is recorded.** New columns, transforms, bins, merged categories and filters are saved as project steps.
+* **Report-ready.** Preview and edit a self-contained HTML report with your own notes, or export Markdown, R Markdown or Quarto with figures.
+* **Reproducible without lock-in.** Export a base R script of your analyses and the prepared data.
+* **Small and local.** Four R package dependencies (`shiny`, `S7`, `jsonlite`, `commonmark`), analyses in base R, no account, and your data stays on your computer.
+
+### When another tool may suit you better
+
+STATS Studio currently reads delimited text files (CSV/TSV/TXT) and covers [basic, routine analyses](#available-analyses). It has no logistic regression, mixed models, Bayesian methods, factor analysis or hierarchical clustering, and it is not yet on CRAN. If you need those, look at jamovi, JASP, BlueSky Statistics or Radiant.
 
 ## Extending
 
