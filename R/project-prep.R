@@ -284,10 +284,6 @@ steps_to_list <- function(steps) {
   lapply(steps, function(s) list(type = s@type, output = s@output, params = s@params))
 }
 
-steps_from_list <- function(x) {
-  lapply(x, function(s) PrepStep(s$type, s$output, s$params))
-}
-
 # ---- edits (each returns the modified project) -----------------------------
 
 project_add_step <- function(project, step) {
