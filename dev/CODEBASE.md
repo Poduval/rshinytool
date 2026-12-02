@@ -297,6 +297,7 @@ flowchart LR
 | `test-project-folder.R` | Project folder zip, landing-card exports, new-project module, router for `new` | `project-folder.R`, `mod-landing-*.R`, `mod-newproject-*.R` |
 | `test-datasets.R` | Data library catalogue, every data set loads and profiles, search filter, the page starts a project | `core-datasets.R`, `mod-datasets-*.R` |
 | `test-project-workspace.R` | Workspace save/list/load/delete, id safety, dashboard open/delete/report via the landing module | `project-workspace.R`, `mod-landing-server.R` |
+| `test-landing-dashboard.R` | Totals and project table wording, escaping, empty and workspace-off states, delete rules, the guide styles staying off the wizard step bar | `mod-landing-*.R`, `project-workspace.R`, `layout.css` |
 | `test-project-script.R` | Escaping helpers, assembled script; the generated script is run and its numbers compared with each engine | `project-script.R`, `script-*.R` |
 | `test-studio-project.R` | State/project behaviour: dataset -> project, overrides reset views | `studio-state.R`, `mod-project-*.R` |
 | `test-methods.R` | Wording helpers; every analysis returns methods text that names the options actually used; the wizard block appears only when there is text | `core-methods.R`, `analysis-*.R`, `mod-wizard-results.R` |
