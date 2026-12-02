@@ -15,7 +15,7 @@ remotes::install_github("Poduval/statstudio")
 install.packages("statstudio_0.1.0.tar.gz", repos = NULL, type = "source")
 ```
 
-The package needs R 4.1 or newer. Its only dependencies are `shiny`, `S7` and `jsonlite`; every analysis uses base R.
+The package needs R 4.1 or newer. Its only dependencies are `shiny`, `S7`, `jsonlite` and `commonmark`; every analysis uses base R.
 
 ## Launch
 
@@ -25,24 +25,32 @@ statstudio::app()
 
 The app opens in your browser (or the RStudio / Positron viewer). Stop it by pressing Esc or Ctrl+C in the R console, or by closing the R session.
 
-## 1. Load data
+## 1. Manage your projects
+
+The app opens on the **Home** page. Keep a separate project for each study or data set: all of them are listed in one table, with their data, analyses and when they were last saved. Projects are saved automatically on your computer.
+
+![The home page with several projects: totals, the project table and the buttons on each row.](images/landing-light.png)
+
+* **Switch between projects**: press **Open** on a row, or **Continue** on the project you are working on.
+* **Find one**: search by project or data name, or sort by date, name, data size or number of analyses.
+* **See the whole picture**: the totals above the table show the number of projects, the size of their data, the saved analyses by type, preparation steps and chapters.
+* **Take it with you**: save or export a project from its row, or open a `.ssproj` file from another computer.
+* **Tidy up**: the bin button removes a project you no longer need.
+
+## 2. Load data
 
 Start from the home page with **New project**: name it, then drop in your own file, or try one of four built-in samples (`iris`, `mtcars`, `ToothGrowth`, `PlantGrowth`) to explore the app first. **Data library** in the top bar (also behind **Browse example data** on the home page) lists the data of your saved projects and 41 classic data sets that ship with R (`datasets`, `MASS`, `survival`) with a description, size, missing values and the methods each suits. Search, filter by field, choose **View details** to see a data set's columns and first rows, and press **Start project**.
 
+![New project: name it, then add a file or pick a sample.](images/new-project.png)
+
 ![The Data library lists example data sets and what each is good for.](images/data-library.png)
 
-![The home page: totals over all projects, the project table and the New project button.](images/landing-light.png)
-
 * **Files**: CSV, TSV, TXT, TAB and DAT, up to 50 MB. The delimiter is detected automatically (comma, semicolon, tab or pipe) and semicolon files are read with a decimal comma. Under **Import settings** you can override the delimiter and decimal mark, and say whether the first row holds column names.
-* **Projects**: a saved `.ssproj` file reopens the whole workspace, data included. See [Projects, reports and scripts](projects-and-export.html).
-
-The home page keeps all your projects: open one, or save and export it from its row. The totals above the table show the number of projects, the size of their data, the saved analyses by type, preparation steps and chapters. Search by project or data name, or sort by date, name, data size or number of analyses.
+* **Saved projects**: a `.ssproj` file reopens a whole project, data included. See [Projects, reports and scripts](projects-and-export.html).
 
 Everything has a dark theme as well. Use the moon button in the top bar; the app remembers your choice.
 
-![The same page in dark mode.](images/landing-dark.png)
-
-## 2. Check how the data was read
+## 3. Check how the data was read
 
 A project has its own tabs below the top bar: **Data**, **Analyses** and **Report**. Right after loading, **Data > Overview** shows what the app understood: row and column counts, how many columns are numeric or categorical, the number of missing cells, and a preview of the first rows.
 
@@ -50,17 +58,17 @@ A project has its own tabs below the top bar: **Data**, **Analyses** and **Repor
 
 Each column gets a detected **type**, which decides where you can use it later: numeric columns can be measured and modelled, categorical columns define groups. If a guess is wrong, for example a numeric code such as `cyl` that really is a group label, click **Treat as categorical** (or **Treat as numeric**) on that row. The change applies everywhere in the project.
 
-The `mtcars` sample shows a mix of types, with the car names as a text column:
+**Data > Prepare** adds calculated columns, transforms, bins, merged categories and filters, and shows the result underneath. The steps run before every analysis, are saved with the project and appear in the R code.
 
-![The data overview for mtcars, with several numeric columns and a categorical one.](images/overview-mtcars.png)
+![Prepare: a calculated column, with the result underneath.](images/data-prepare.png)
 
-**Data > Prepare** adds calculated columns, transforms, bins, merged categories and filters, and shows the result underneath. **Data > Explore** draws a quick chart of one or two variables: a histogram or bar chart for one, and a scatter plot, box plot or grouped bar chart for two. Explore saves nothing; use the Visualisation analysis for a chart you want to keep.
+**Data > Explore** draws a quick chart of one or two variables: a histogram or bar chart for one, and a scatter plot, box plot or grouped bar chart for two. Explore saves nothing; use the Visualisation analysis for a chart you want to keep.
 
-## 3. Pick an analysis
+![Explore: a quick scatter plot of two numeric variables.](images/data-explore.png)
+
+## 4. Pick an analysis
 
 From the project you choose **Add analysis**. The hub shows one card per analysis; click a card to open its wizard.
-
-![The analysis hub.](images/hub.png)
 
 Every analysis follows the same four steps (Variables, Options, Plots, Results), described in [Analyses in detail](analyses.html).
 

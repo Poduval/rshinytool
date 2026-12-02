@@ -22,9 +22,16 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const b = await puppeteer.launch({ executablePath: CHROME, headless: 'new',
     defaultViewport: { width: 1400, height: 900, deviceScaleFactor: 2 } });
   const p = await b.newPage();
+  // the images are light unless a scene says otherwise, whatever the OS theme is
+  await p.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'light' }]);
 
+  // Wait until Shiny is idle, no output is redrawing and no toast is on screen.
+  const settle = () => p.waitForFunction(() => !document.documentElement.classList.contains('shiny-busy') &&
+    ![...document.querySelectorAll('.recalculating')].some(e => e.offsetParent) &&
+    !document.querySelector('.toasts > *'), { timeout: 20000 });
   const shot = async (name, opts = {}) => {
     await sleep(opts.wait || 1500);
+    await settle(); await sleep(300);
     const file = path.join(OUT, name + '.png');
     if (opts.full) {
       // tall page: hide the sticky wizard footer, cap the height
@@ -47,126 +54,106 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   };
   const next = async () => { await vclick('.wiz-next'); await sleep(1200); };
   const tab = async i => { await p.evaluate(n => { const t = [...document.querySelectorAll('.tab-btn')].filter(e => e.offsetParent); t[n] && t[n].click(); }, i); await sleep(700); };
-  // Set a wizard option: wiz = 'tests', name = 'test', val = 't2' (select), a number, or true/false (checkbox).
-  const setOpt = async (wiz, name, val) => {
+  // Set a select or text input by its input id.
+  const setOpt = async (id, val) => {
     await p.evaluate((id, v) => {
       const el = document.getElementById(id); if (!el) throw new Error('no input ' + id);
       if (el.selectize) el.selectize.setValue(v);
-      else if (el.type === 'checkbox') { if (el.checked !== v) el.click(); }
-      else if (el.type === 'radio') { document.querySelector(`input[name="${el.name}"][value="${v}"]`).click(); }
-      else { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); }
-    }, `wiz_${wiz}-opt_${name}`, val);
-    await sleep(300);
+      else { el.value = v; ['input', 'change'].forEach(n => el.dispatchEvent(new Event(n, { bubbles: true }))); }
+    }, id, val);
+    await sleep(900);
   };
   const fresh = async sample => {
     await p.goto(`http://127.0.0.1:${PORT}`, { waitUntil: 'networkidle0' });
     if (sample) { await nav('new'); await p.click(`button[id$="sample_${sample}"]`); await sleep(2800); }
   };
-  const theme = t => p.evaluate(t => document.documentElement.setAttribute('data-theme', t), t);
 
   // ==== SCENES (file names are referenced from vignettes/articles/*.Rmd) ====
+  // One picture per feature. Add a scene only for a feature that has none.
 
-  // --- Session A: iris -------------------------------------------------
+  // --- Before any project exists ----------------------------------------
   await fresh();
   await nav('new');
   await shot('new-project');
   await nav('datasets');
   await shot('data-library');
-  await nav('new');
-  await p.click('button[id$="sample_iris"]'); await sleep(2800);
+
+  // --- A few other projects, so the home page shows several -------------
+  const others = [
+    ['mtcars', 'descriptives', [['mpg', 'vars'], ['hp', 'vars']]],
+    ['PlantGrowth', 'anova', [['weight', 'response'], ['group', 'factors']]],
+    ['ToothGrowth', 'tests', [['len', 'x'], ['supp', 'y']]]];
+  for (const [sample, wizard, roles] of others) {
+    await fresh(sample);
+    await nav('wiz-' + wizard); await sleep(800);
+    for (const [variable, role] of roles) await assign(variable, role);
+    // the pictured test compares two groups; the default is a one-sample test
+    if (wizard === 'tests') {
+      await p.evaluate(() => { const e = document.getElementById('wiz_tests-opt_test');
+        if (e.selectize) e.selectize.setValue('t2'); else { e.value = 't2'; e.dispatchEvent(new Event('change', { bubbles: true })); } });
+      await sleep(300);
+    }
+    await next(); await next(); await next(); await sleep(1500);
+    // two of these runs are also the article's results pictures
+    if (wizard === 'anova') await shot('anova-3-results', { full: 2400 });
+    if (wizard === 'tests') await shot('tests-3-results', { full: 2400 });
+    await sleep(2500);                                   // autosave
+  }
+
+  // --- iris: analyses, project and home page ----------------------------
+  await fresh('iris');
   await shot('overview-full', { full: 2400, wait: 300 });
 
-  await nav('hub');
-  await shot('hub');
-
-  // Descriptives
   await nav('wiz-descriptives');
   await assign('Sepal.Length', 'vars'); await assign('Petal.Length', 'vars'); await assign('Petal.Width', 'vars');
   await assign('Species', 'group');
-  await shot('descriptives-1-variables');
-  await next(); await shot('descriptives-2-options');
-  await next(); await shot('descriptives-3-plot-options');
-  await next(); await sleep(1200);
+  await next(); await next(); await next(); await sleep(1200);
   await shot('descriptives-4-results', { full: 2400 });
-  await tab(1); await shot('descriptives-5-plot', { full: 1500 });
 
-  // Regression (all four steps)
   await nav('wiz-regression');
   await assign('Petal.Length', 'response');
   await assign('Sepal.Length', 'predictors'); await assign('Sepal.Width', 'predictors'); await assign('Species', 'predictors');
   await shot('regression-1-variables');
-  await next(); await shot('regression-2-options');
-  await next(); await shot('regression-3-plot-options');
-  await next(); await sleep(1500);
+  await next(); await next(); await next(); await sleep(1500);
   await shot('regression-4-results', { full: 2400 });
-  await tab(1); await shot('regression-5-plot-fit', { full: 1500 });
-  await tab(2); await shot('regression-6-plot-diagnostics', { full: 1500 });
 
-  // Correlation (regression wizard without a response)
-  await nav('hub'); await nav('wiz-regression');
-  await p.evaluate(() => { const r = [...document.querySelectorAll('.role-slot[data-role="response"]')].find(e => e.offsetParent); const x = r && r.querySelector('.slot-clear, .chip-remove, button'); x && x.click(); });
-  await sleep(300);
-
-  // Clustering
   await nav('wiz-clustering');
   for (const v of ['Sepal.Length', 'Sepal.Width', 'Petal.Length', 'Petal.Width']) await assign(v, 'vars');
-  await shot('clustering-1-variables');
-  await next(); await shot('clustering-2-options');
-  await next(); await next(); await sleep(1500);
-  await shot('clustering-3-results', { full: 1700 });
+  await next(); await next(); await next(); await sleep(1500);
   await tab(1); await shot('clustering-4-scatter', { full: 1500 });
-  await tab(2); await shot('clustering-5-elbow', { full: 1500 });
 
-  // Project: add a note, a filter, open the Export menu
   await nav('project'); await sleep(800);
   await shot('project-full', { full: 1900 });
-  await p.evaluate(() => { const d = [...document.querySelectorAll('details.filter-form')].find(e => e.offsetParent); d && d.setAttribute('open', ''); });
-  await sleep(600);
-  await shot('project-filter-form');
-  await sleep(600);
-  await p.evaluate(() => document.querySelectorAll('details[open]').forEach(d => d.removeAttribute('open')));
-  await theme('dark'); await shot('project-dark', { wait: 600 }); await theme('light');
 
-  // Home page with the project card (autosave runs ~1.5 s after the last edit)
-  await nav('landing'); await sleep(2500);
-  await shot('landing-light', { full: 1800 });
+  await nav('landing'); await sleep(2500);               // autosave
+  await shot('landing-light', { full: 1500 });
   await p.evaluate(() => { const d = [...document.querySelectorAll('details.export-menu')].find(e => e.offsetParent); d && d.setAttribute('open', ''); });
   await sleep(600);
-  await shot('export-menu', { full: 900 });
-  await p.evaluate(() => document.querySelectorAll('details[open]').forEach(d => d.removeAttribute('open')));
-  await theme('dark'); await shot('landing-dark', { wait: 600, full: 1800 }); await theme('light');
+  await shot('export-menu', { full: 1100 });
 
-  // --- Session B: ToothGrowth (two-group tests) --------------------------
-  await fresh('ToothGrowth');
-  await nav('wiz-tests');
-  await assign('len', 'x'); await assign('supp', 'y');
-  await shot('tests-1-variables');
-  await setOpt('tests', 'test', 't2');
-  await next(); await shot('tests-2-options');
-  await next(); await next(); await sleep(1500);
-  await shot('tests-3-results', { full: 2400 });
-  await tab(1); await shot('tests-4-plot', { full: 1500 });
-  // The Q-Q plot exists for one-sample and paired tests only, so use a one-sample t-test.
-  await fresh('ToothGrowth');
-  await nav('wiz-tests');
-  await assign('len', 'x');
+  // --- A fresh iris project: data pages, visualisation, report ----------
+  await fresh('iris');
+  await nav('overview');
+  await tab(1);
+  await p.evaluate(() => { const d = [...document.querySelectorAll('.prep-card details')].find(e => e.offsetParent); d.setAttribute('open', ''); });
+  await sleep(600);
+  await setOpt('overview-prep-c_left', 'Petal.Length');
+  await setOpt('overview-prep-c_op', '/');
+  await setOpt('overview-prep-c_right', 'Petal.Width');
+  await setOpt('overview-prep-out', 'Petal.Ratio');
+  await vclick('#overview-prep-add'); await sleep(1500);
+  await shot('data-prepare', { full: 1500, wait: 4000 });
+  await tab(2);
+  await setOpt('overview-explore-x', 'Sepal.Length');
+  await setOpt('overview-explore-y', 'Petal.Length');
+  await shot('data-explore', { full: 1100 });
+
+  await nav('wiz-visualisation');
+  await assign('Sepal.Length', 'x'); await assign('Petal.Length', 'y'); await assign('Species', 'group');
   await next(); await next(); await next(); await sleep(1500);
-  await tab(2); await shot('tests-5-qq', { full: 1500 });
-
-  // --- Session C: PlantGrowth (ANOVA) ------------------------------------
-  await fresh('PlantGrowth');
-  await nav('wiz-anova');
-  await assign('weight', 'response'); await assign('group', 'factors');
-  await shot('anova-1-variables');
-  await next(); await shot('anova-2-options');
-  await next(); await next(); await sleep(1500);
-  await shot('anova-3-results', { full: 2400 });
-  await tab(1); await shot('anova-4-plot', { full: 1500 });
-  await tab(2); await shot('anova-5-plot', { full: 1500 });
-
-  // --- Session D: mtcars (a second look at the data overview) ------------
-  await fresh('mtcars');
-  await shot('overview-mtcars', { full: 2400 });
+  await tab(1); await shot('visualisation-3-plot', { full: 1500 });
+  await nav('report'); await sleep(1500);
+  await shot('report-preview', { wait: 3000 });
 
   await b.close();
 })().catch(e => { console.error(e); process.exit(1); });
