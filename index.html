@@ -56,68 +56,102 @@
 <img src="logo.png" class="logo" alt=""><h1 id="statstudio-">statstudio <a class="anchor" aria-label="anchor" href="#statstudio-"></a>
 </h1>
 </div>
-<p>A simple R package that ships <strong>STATS Studio</strong>, a no-code, drag-and-drop statistical analysis app built with Shiny.</p>
+<p>An R package that ships <strong>STATS Studio</strong>, a Shiny app for doing statistics in R through a simple, drag-and-drop interface, with projects to keep the work organised and an export of that work as R code.</p>
 <p><strong>How it works:</strong> install the package once, then launch the app from inside R with <code><a href="reference/app.html">statstudio::app()</a></code>. It opens a point-and-click interface in your browser, running locally on your own computer. You do the analysis in the UI, with no coding, no server and no account. Your data never leaves your machine.</p>
+<div class="section level2">
+<h2 id="table-of-contents">Table of contents<a class="anchor" aria-label="anchor" href="#table-of-contents"></a>
+</h2>
+<ul>
+<li><a href="#why-stats-studio">Why STATS Studio?</a></li>
+<li><a href="#installation">Installation</a></li>
+<li><a href="#launching-the-app">Launching the app</a></li>
+<li><a href="#tour">Tour</a></li>
+<li><a href="#available-analyses">Available analyses</a></li>
+<li><a href="#requirements">Requirements</a></li>
+<li><a href="#documentation">Documentation</a></li>
+<li><a href="#related-tools">Related tools</a></li>
+<li><a href="#how-stats-studio-stands-out">How STATS Studio stands out</a></li>
+<li><a href="#extending">Extending</a></li>
+<li><a href="#contributors">Contributors</a></li>
+</ul>
+</div>
 <div class="section level2">
 <h2 id="why-stats-studio">Why STATS Studio?<a class="anchor" aria-label="anchor" href="#why-stats-studio"></a>
 </h2>
-<p>Most statistical questions are routine: <em>Do these groups differ? Are these two variables related? How are my observations clustered?</em> Answering them in R is easy if you know the functions, and a barrier if you don’t. STATS Studio puts a guided interface on top of base R so that both audiences are served:</p>
+<p>STATS Studio is R with a simple interface on top. You pick an analysis and drag variables into slots, R does the computing, and your work is kept as a project that you can take with you and continue in R.</p>
+<div class="float">
+<img src="https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/workflow.svg" alt="Workflow: bring data, prepare, analyse and organise it in STATS Studio, then download the project folder and continue in R"><div class="figcaption">Workflow: bring data, prepare, analyse and organise it in STATS Studio, then download the project folder and continue in R</div>
+</div>
 <ul>
-<li>
-<strong>People who don’t code</strong> (students, analysts, lab and clinical teams, domain experts) can upload a file, drag variables into slots, and get tables, plots and a plain-language conclusion, with no code and no data leaving their machine.</li>
-<li>
-<strong>People who know R</strong> get a fast way to run a first look at new data, check assumptions, and produce standard output. Every option mirrors the underlying R function (<code>t.test</code>, <code>aov</code>, <code>lm</code>, <code>kmeans</code>, …), so the results are exactly what you would get from the console, and are easy to reproduce or extend in your own scripts. It is also handy for handing a quick analysis tool to a colleague who does not use R.</li>
+<li>🖱️ <strong>Work through a UI.</strong> Upload a file, prepare the data and run analyses to get tables, plots and a plain-language conclusion, without writing code and without your data leaving your machine.</li>
+<li>🗂️ <strong>Manage the work as projects.</strong> Chapters, row filters, notes, recorded preparation steps and a report keep a whole analysis together, saved automatically.</li>
+<li>📦 <strong>Continue in R.</strong> Download the complete project folder: the R code, the prepared data and the report. Open the code, run it, change it and build on it.</li>
+<li>🎓 <strong>Start learning R coding.</strong> The code comes from your own data and your own choices, so you can see how what you did on screen is written in R, for a simple project or a larger one with many chapters and preparation steps.</li>
+<li>⚡ <strong>Save time if you already know R.</strong> Take a first look at new data, check assumptions and produce standard output, then carry on in your own scripts. The options map to the underlying R functions (<code>t.test</code>, <code>aov</code>, <code>lm</code>, <code>kmeans</code>, …).</li>
 </ul>
-<p>STATS Studio is meant for <strong>basic, routine analyses</strong>. It is not a replacement for a full modelling workflow.</p>
+</div>
+<div class="section level2">
+<h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
+</h2>
+<ol style="list-style-type: decimal">
+<li>Install <a href="https://cran.r-project.org/" class="external-link">R</a> (4.1.0 or newer). An IDE such as RStudio or Positron is optional.</li>
+<li>Start R and install the package from GitHub (this also installs <code>shiny</code>, <code>S7</code>, <code>jsonlite</code> and <code>commonmark</code> from CRAN if missing):</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span>   <span class="co"># once, if you don't have it</span></span>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"Poduval/statstudio"</span><span class="op">)</span></span></code></pre></div>
+<p>Alternatively, install from a release tarball downloaded from GitHub Releases:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"statstudio_0.1.0.tar.gz"</span>, repos <span class="op">=</span> <span class="cn">NULL</span>, type <span class="op">=</span> <span class="st">"source"</span><span class="op">)</span></span></code></pre></div>
+<p>Or from a local clone of the repository:</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"devtools"</span><span class="op">)</span>  <span class="co"># once</span></span>
+<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">install</span><span class="op">(</span><span class="st">"path/to/statstudio"</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="launching-the-app">Launching the app<a class="anchor" aria-label="anchor" href="#launching-the-app"></a>
+</h2>
+<p>Start R (or RStudio / Positron), then run:</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">statstudio</span><span class="fu">::</span><span class="fu"><a href="reference/app.html">app</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p>The app opens in your browser (or the RStudio viewer) and runs locally on your computer. From there, everything is done in the UI: upload data, pick an analysis, drag variables into slots and read the results. Stop the app by interrupting the R console (Esc / Ctrl+C) or closing the R session.</p>
+<p>If the browser does not open automatically, copy the address printed in the console (e.g. <code>http://127.0.0.1:1234</code>) into your browser.</p>
 </div>
 <div class="section level2">
 <h2 id="tour">Tour<a class="anchor" aria-label="anchor" href="#tour"></a>
 </h2>
-<p><strong>1. Start a project.</strong> The home page shows totals over your projects, lists them in a table you can search and sort, and explains the workflow; every export (report, R code, data, a project folder) is made from a project’s row. Click <strong>New project</strong>, name it, then drop in a CSV/TSV/TXT file or try a built-in sample. Import settings cover delimiter and decimal mark.</p>
-<p>No data at hand? Open the <strong>Data library</strong> (from the home page or the New project page): 41 classic example data sets from R’s <code>datasets</code>, <code>MASS</code> and <code>survival</code> packages, each with a description, size, share of missing values and the methods it suits. Search, filter by field and press <strong>Start project</strong>.</p>
+<p><strong>1. Manage your projects.</strong> The app opens on the <strong>Home</strong> page. Keep a separate project for each study or data set: all of them are listed in one table that you can search and sort, with their data, analyses and when they were last saved, under totals across projects. Projects are saved automatically on your computer. Press <strong>Continue</strong> to pick one up where you left it. <strong>Save</strong> downloads a folder named after the project with the full R code, the prepared data (<code>.RData</code>) and the report (<code>.html</code> and <code>.qmd</code>); the <strong>Export</strong> menu has the single formats. A <code>.ssproj</code> project file from another computer can be opened here too.</p>
 <div class="float">
-<img src="https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/09-data-library.png" alt="Data library: searchable example data sets"><div class="figcaption">Data library: searchable example data sets</div>
+<img src="https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/01-landing.png" alt="Home page listing several projects, each with its data, analyses and Continue, Save and Export buttons"><div class="figcaption">Home page listing several projects, each with its data, analyses and Continue, Save and Export buttons</div>
 </div>
+<p><strong>2. Start a project.</strong> Click <strong>New project</strong>, name it, then drop in a CSV/TSV/TXT file or try a built-in sample. Import settings cover delimiter and decimal mark.</p>
 <div class="float">
 <img src="https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/08-new-project.png" alt="New project: name it and add data"><div class="figcaption">New project: name it and add data</div>
 </div>
-<p><strong>2. Check how it was read.</strong> See row/column counts, detected types, missing values and a preview. Change a column’s type if the guess was wrong.</p>
+<p><strong>3. Browse the Data library.</strong> No data at hand? Open it from the top bar. It lists the data of your saved projects and 41 classic example data sets from R’s <code>datasets</code>, <code>MASS</code> and <code>survival</code> packages, each with a description, size, share of missing values and the methods it suits. Search, filter by field, open a data set to see its columns and first rows, and press <strong>Start project</strong>.</p>
+<div class="float">
+<img src="https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/09-data-library.png" alt="Data library: searchable example data sets"><div class="figcaption">Data library: searchable example data sets</div>
+</div>
+<p><strong>4. Check, prepare and explore.</strong> The project’s own tabs are <strong>Data</strong>, <strong>Analyses</strong> and <strong>Report</strong>. <strong>Data</strong> has three parts: <strong>Overview</strong> (counts, detected types, missing values, preview; change a type if the guess was wrong), <strong>Prepare</strong> (new columns, transforms, bins, merged categories, filters) and <strong>Explore</strong> (quick charts of one or two variables).</p>
 <div class="float">
 <img src="https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/02-data-overview.png" alt="Data overview with column types and summaries"><div class="figcaption">Data overview with column types and summaries</div>
 </div>
-<p><strong>3. Pick an analysis.</strong></p>
-<div class="float">
-<img src="https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/03-analysis-hub.png" alt="Analysis hub with one card per analysis"><div class="figcaption">Analysis hub with one card per analysis</div>
-</div>
-<p><strong>4. Drag variables into slots.</strong> Slots show which variable types they accept and whether they are required. Click-to-assign works too.</p>
+<p><strong>5. Set up an analysis.</strong> Pick one from the <strong>Analyses</strong> tab and drag variables into slots. Slots show which variable types they accept and whether they are required. Click-to-assign works too.</p>
 <div class="float">
 <img src="https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/04-wizard-variables.png" alt="Wizard step 1: assigning variables to roles"><div class="figcaption">Wizard step 1: assigning variables to roles</div>
 </div>
-<p><strong>5. Read the results.</strong> Tables (downloadable as CSV), a plain-language summary, and plots (downloadable as PNG), here a regression with coefficients, model fit and diagnostics.</p>
-<p><img src="https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/05-regression-results.png" alt="Regression results with coefficient table and summary"><img src="https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/06-regression-plot.png" alt="Observed vs fitted plot"></p>
-<p><strong>6. Organise it as a project.</strong> Every result lands in a chapter of your project. Each chapter has its own row filter, and items can be reordered, edited or moved between chapters. Save the project to a <code>.ssproj</code> file, or export everything as one HTML report.</p>
+<p><strong>6. Read the results.</strong> Tables (downloadable as CSV), a plain-language summary, and plots (downloadable as PNG), here the fit of a regression.</p>
+<div class="float">
+<img src="https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/06-regression-plot.png" alt="Observed vs fitted plot of a regression"><div class="figcaption">Observed vs fitted plot of a regression</div>
+</div>
+<p><strong>7. Organise results in chapters.</strong> Every result lands in a chapter of your project. Each chapter has its own row filter, and items can be reordered, edited or moved between chapters.</p>
 <div class="float">
 <img src="https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/07-project.png" alt="Project view with a chapter, its row filter and a regression result"><div class="figcaption">Project view with a chapter, its row filter and a regression result</div>
 </div>
-<p><strong>7. Save and export from the home page.</strong> Back on the project list, <strong>Save</strong> downloads a folder named after the project with the full R code, the prepared data (<code>.RData</code>) and the report (<code>.html</code> and <code>.qmd</code>); the <strong>Export</strong> menu has the single formats.</p>
+<p><strong>8. Preview the report.</strong> The <strong>Report</strong> tab shows the report before you export it. Edit your title, introduction, headings and Markdown notes there; everything R computed is locked. Export it as HTML, Quarto, R Markdown or Markdown.</p>
 <div class="float">
-<img src="https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/01-landing.png" alt="Home page: totals and the table of your projects"><div class="figcaption">Home page: totals and the table of your projects</div>
+<img src="https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/10-report-preview.png" alt="Report preview with edit buttons on your own text"><div class="figcaption">Report preview with edit buttons on your own text</div>
 </div>
-</div>
-<div class="section level2">
-<h2 id="documentation">Documentation<a class="anchor" aria-label="anchor" href="#documentation"></a>
-</h2>
-<p>The full documentation, with a detailed screenshot of every step, is at <a href="https://poduval.github.io/statstudio/" class="uri">https://poduval.github.io/statstudio/</a>:</p>
-<ul>
-<li>
-<a href="https://poduval.github.io/statstudio/articles/getting-started.html">Getting started</a>: install, launch, load and check data.</li>
-<li>
-<a href="https://poduval.github.io/statstudio/articles/analyses.html">Analyses in detail</a>: variables, options, tables and plots of every analysis.</li>
-<li>
-<a href="https://poduval.github.io/statstudio/articles/projects-and-export.html">Projects, reports and scripts</a>: chapters, row filters, and the HTML report, R script and data exports.</li>
-<li>
-<a href="https://poduval.github.io/statstudio/articles/reproducibility.html">Reproducibility and methods</a>: methods text, exported scripts and what runs where.</li>
-</ul>
 </div>
 <div class="section level2">
 <h2 id="available-analyses">Available analyses<a class="anchor" aria-label="anchor" href="#available-analyses"></a>
@@ -199,6 +233,10 @@
 <td>project files (<code>.ssproj</code>)</td>
 </tr>
 <tr>
+<td><strong><a href="https://CRAN.R-project.org/package=commonmark" class="external-link">commonmark</a></strong></td>
+<td>1.7 or newer, Markdown notes</td>
+</tr>
+<tr>
 <td>Base R packages</td>
 <td>
 <code>stats</code>, <code>graphics</code>, <code>grDevices</code>, <code>tools</code>, <code>utils</code> (ship with R)</td>
@@ -212,36 +250,146 @@
 <p>All statistical analysis uses base R; there are no other R dependencies. The interface is plain HTML/CSS/JavaScript bundled in the package, so it works offline. <code>testthat</code> (&gt;= 3.0.0) is only needed to run the tests.</p>
 </div>
 <div class="section level2">
-<h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
+<h2 id="documentation">Documentation<a class="anchor" aria-label="anchor" href="#documentation"></a>
 </h2>
-<ol style="list-style-type: decimal">
-<li>Install <a href="https://cran.r-project.org/" class="external-link">R</a> (4.1.0 or newer). An IDE such as RStudio or Positron is optional.</li>
-<li>Start R and install the package from GitHub (this also installs <code>shiny</code>, <code>S7</code> and <code>jsonlite</code> from CRAN if missing):</li>
-</ol>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"remotes"</span><span class="op">)</span>   <span class="co"># once, if you don't have it</span></span>
-<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"Poduval/statstudio"</span><span class="op">)</span></span></code></pre></div>
-<p>Alternatively, install from a release tarball downloaded from GitHub Releases:</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"statstudio_0.1.0.tar.gz"</span>, repos <span class="op">=</span> <span class="cn">NULL</span>, type <span class="op">=</span> <span class="st">"source"</span><span class="op">)</span></span></code></pre></div>
-<p>Or from a local clone of the repository:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"devtools"</span><span class="op">)</span>  <span class="co"># once</span></span>
-<span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">install</span><span class="op">(</span><span class="st">"path/to/statstudio"</span><span class="op">)</span></span></code></pre></div>
+<p>The full documentation, with a detailed screenshot of every step, is at <a href="https://poduval.github.io/statstudio/" class="uri">https://poduval.github.io/statstudio/</a>:</p>
+<ul>
+<li>
+<a href="https://poduval.github.io/statstudio/articles/getting-started.html">Getting started</a>: install, launch, load and check data.</li>
+<li>
+<a href="https://poduval.github.io/statstudio/articles/analyses.html">Analyses in detail</a>: variables, options, tables and plots of every analysis.</li>
+<li>
+<a href="https://poduval.github.io/statstudio/articles/projects-and-export.html">Projects, reports and scripts</a>: chapters, row filters, and the HTML report, R script and data exports.</li>
+<li>
+<a href="https://poduval.github.io/statstudio/articles/reproducibility.html">Reproducibility and methods</a>: methods text, exported scripts and what runs where.</li>
+</ul>
 </div>
 <div class="section level2">
-<h2 id="launching-the-app">Launching the app<a class="anchor" aria-label="anchor" href="#launching-the-app"></a>
+<h2 id="related-tools">Related tools<a class="anchor" aria-label="anchor" href="#related-tools"></a>
 </h2>
-<p>Start R (or RStudio / Positron), then run:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">statstudio</span><span class="fu">::</span><span class="fu"><a href="reference/app.html">app</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p>The app opens in your browser (or the RStudio viewer) and runs locally on your computer. From there, everything is done in the UI: upload data, pick an analysis, drag variables into slots and read the results. Stop the app by interrupting the R console (Esc / Ctrl+C) or closing the R session.</p>
-<p>If the browser does not open automatically, copy the address printed in the console (e.g. <code>http://127.0.0.1:1234</code>) into your browser.</p>
+<p>STATS Studio is not the only way to do statistics without code. Several mature tools exist, and some cover far more methods. The summaries below are based on each project’s own pages and an independent review, as read in December 2026. Features change, so follow the links for the current state.</p>
+<div class="section level3">
+<h3 id="r-packages">R packages<a class="anchor" aria-label="anchor" href="#r-packages"></a>
+</h3>
+<table class="table">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr>
+<th>Tool</th>
+<th>What it can do</th>
+<th>How it runs</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>
+<a href="https://radiant-rstats.github.io/docs/" class="external-link">Radiant</a> (<a href="https://cran.r-project.org/package=radiant" class="external-link">CRAN</a>)</td>
+<td>Business analytics: data transformation and combining, visualisation, design of experiments and sampling, means and proportions, cross-tabs, correlation, linear and logistic regression, trees, random forest, neural networks, factor analysis, clustering, conjoint. Exports R code and R Markdown reports, and saves its state to a file</td>
+<td>Shiny app in the browser, locally or on a server</td>
+</tr>
+<tr>
+<td><a href="https://cran.r-project.org/package=Rcmdr" class="external-link">R Commander</a></td>
+<td>Long-standing menu-driven GUI for basic statistics, with a wide range of methods and many add-ons; saves R code and R Markdown (<a href="https://r4stats.com/articles/software-reviews/r-gui-comparison/" class="external-link">review</a>)</td>
+<td>Tcl/Tk desktop windows from R</td>
+</tr>
+<tr>
+<td>
+<a href="https://inzight.nz/" class="external-link">iNZight</a> and <a href="https://github.com/iNZightVIT/Lite" class="external-link">iNZight Lite</a>
+</td>
+<td>Picks suitable graphs, summaries and tests for the chosen variables, with regression and time series modules; the desktop version produces R scripts</td>
+<td>Windows download, or the Shiny app Lite in the browser</td>
+</tr>
+<tr>
+<td><a href="https://cran.r-project.org/package=ezr" class="external-link">ezr</a></td>
+<td>Basic statistical and graphical analyses of experimental data (last CRAN release: 2020)</td>
+<td>Local Shiny app</td>
+</tr>
+<tr>
+<td><a href="https://cran.r-project.org/package=vvdoctor" class="external-link">vvdoctor</a></td>
+<td>Statistical tests, with options that adapt to the selected columns</td>
+<td>Local Shiny app</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Kanaries/GWalkR" class="external-link">GWalkR</a></td>
+<td>Tableau-style drag-and-drop charts for exploring a data frame; focused on visualisation, not statistical tests</td>
+<td>Widget or Shiny app started from R</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="section level3">
+<h3 id="desktop-and-other-applications">Desktop and other applications<a class="anchor" aria-label="anchor" href="#desktop-and-other-applications"></a>
+</h3>
+<table class="table">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr>
+<th>Tool</th>
+<th>What it can do</th>
+<th>How it runs</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><a href="https://www.jamovi.org/features.html" class="external-link">jamovi</a></td>
+<td>Imports CSV, Excel, SPSS, SAS, Stata and R data; descriptives, t-tests, ANOVA, regression, frequencies and factor analysis, plus a module library (e.g. mixed models, Bayesian methods); shows R code; keeps data and results in one file</td>
+<td>Desktop app or jamovi Cloud</td>
+</tr>
+<tr>
+<td><a href="https://jasp-stats.org/features/" class="external-link">JASP</a></td>
+<td>Frequentist and Bayesian analyses, including mixed models, factor analysis, SEM, meta-analysis, survival, time series and machine learning</td>
+<td>Desktop app</td>
+</tr>
+<tr>
+<td><a href="https://www.blueskystatistics.com/" class="external-link">BlueSky Statistics</a></td>
+<td>A very large menu of statistics, graphics, modelling, machine learning and quality control methods; exports to MS Office, R Markdown, HTML and LaTeX; free and paid editions</td>
+<td>Desktop app (Windows, Mac)</td>
+</tr>
+<tr>
+<td><a href="https://rkward.kde.org/" class="external-link">RKWard</a></td>
+<td>Dialogs for statistics and plots combined with a full R editor, data editor and package management</td>
+<td>Desktop app (Windows, macOS, Linux)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="section level2">
+<h2 id="how-stats-studio-stands-out">How STATS Studio stands out<a class="anchor" aria-label="anchor" href="#how-stats-studio-stands-out"></a>
+</h2>
+<p>STATS Studio is about doing your analysis in R through a simple interface, managing it as a project and taking it all with you as R code. These are its design choices; some of the tools above share some of them.</p>
+<ul>
+<li>
+<strong>Simple interface.</strong> One card per analysis, then a wizard with drag-and-drop slots that show which variable types they accept.</li>
+<li>
+<strong>Project management.</strong> A home page lists your projects. Inside each, results are kept in chapters with their own row filters, and can be edited, reordered or moved.</li>
+<li>
+<strong>The complete project, in R.</strong> <strong>Save</strong> downloads one folder (as a zip) with the R script, the prepared data (<code>.RData</code>) and the report (<code>.html</code> and <code>.qmd</code>). The script uses base R only and does not need statstudio, so you can continue working in R. Its plots are simplified versions of those in the app.</li>
+<li>
+<strong>A way into R coding.</strong> The script is laid out by chapter and analysis, with comments, and can be run one section at a time. It is a working starting point to learn from and to extend with more advanced methods.</li>
+<li>
+<strong>Preparation is recorded.</strong> New columns, transforms, bins, merged categories and filters are saved as project steps and written into the script.</li>
+<li>
+<strong>Results in plain language.</strong> Tables and plots come with a written summary, information pop-ups and an “About this method” text.</li>
+<li>
+<strong>Report-ready.</strong> Preview and edit a self-contained HTML report with your own notes, or export Markdown, R Markdown or Quarto with figures.</li>
+<li>
+<strong>Small and local.</strong> Four R package dependencies (<code>shiny</code>, <code>S7</code>, <code>jsonlite</code>, <code>commonmark</code>), analyses in base R, no account, and your data stays on your computer.</li>
+</ul>
+<div class="section level3">
+<h3 id="when-another-tool-may-suit-you-better">When another tool may suit you better<a class="anchor" aria-label="anchor" href="#when-another-tool-may-suit-you-better"></a>
+</h3>
+<p>STATS Studio currently reads delimited text files (CSV/TSV/TXT) and offers the <a href="#available-analyses">analyses listed above</a> in its interface. It has no logistic regression, mixed models, Bayesian methods, factor analysis or hierarchical clustering, and it is not yet on CRAN. You can add such methods in R to the exported script; if you want them in a point-and-click interface, look at jamovi, JASP, BlueSky Statistics or Radiant.</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="extending">Extending<a class="anchor" aria-label="anchor" href="#extending"></a>
 </h2>
-<p>Analyses are plug-ins registered in <code>analysis_registry()</code> (<code>R/studio-registry.R</code>). A new analysis is an engine (<code>R/calc-*.R</code>), plots (<code>R/plot-*.R</code>) and a spec (<code>R/analysis-*.R</code>).</p>
+<p>Analyses are plug-ins registered in <code>analysis_registry()</code> (<code>R/studio-registry.R</code>). A new analysis is an engine (<code>R/calc-*.R</code>), plots (<code>R/plot-*.R</code>) and an R script generator (<code>R/script-*.R</code>) and a spec (<code>R/analysis-*.R</code>).</p>
 </div>
 <div class="section level2">
 <h2 id="contributors">Contributors<a class="anchor" aria-label="anchor" href="#contributors"></a>

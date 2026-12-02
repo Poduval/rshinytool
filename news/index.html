@@ -34,6 +34,23 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="statstudio-development-version">statstudio (development version)<a class="anchor" aria-label="anchor" href="#statstudio-development-version"></a></h2>
+<ul><li>
+<strong>Clearer navigation</strong>: the top bar has <strong>Home</strong> and <strong>Data library</strong>; the open project has its own row of tabs: <strong>Data</strong>, <strong>Analyses</strong> and <strong>Report</strong>.</li>
+<li>
+<strong>Data library</strong>: also lists the data used in your saved projects, and every data set has a detail page with its columns, summaries and first rows.</li>
+<li>A project’s <strong>Data</strong> page has the tabs <strong>Overview</strong>, <strong>Prepare</strong> (with a preview of the result) and <strong>Explore</strong> (quick charts of one or two variables).</li>
+<li>The home page shows totals over all projects and lists them in a table you can search and sort.</li>
+<li>
+<strong>Report preview</strong>: see the report in the app before exporting it (Project &gt; Preview report). Your own text can be edited there: project title, introduction, closing remarks, chapter titles, headings and notes. Everything R computes (conclusions, tables, figures, methods text) is locked.</li>
+<li>Notes are Markdown, can be given a heading, and can be inserted anywhere in a chapter. The report can have an introduction and closing remarks. Raw HTML in a note is shown as text.</li>
+<li>The project file format is now version 3. Older files still open; version 3 files need this version of the package or later.</li>
+<li>New dependency: ‘commonmark’ (already required by ‘shiny’).</li>
+<li>Fixed: column names, data set names and other values could carry R code or raw HTML into the Markdown, R Markdown and Quarto exports.</li>
+<li>Fixed: a backslash in the project name broke the R Markdown and Quarto header.</li>
+<li>Fixed: a linked image in a note gave a link nested inside a link.</li>
+</ul></div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0" id="statstudio-010">statstudio 0.1.0<a class="anchor" aria-label="anchor" href="#statstudio-010"></a></h2>
 <p>First release.</p>
 <p><code><a href="../reference/app.html">statstudio::app()</a></code> launches <strong>STATS Studio</strong>, a no-code, drag-and-drop statistical workbench built with ‘shiny’. Everything runs locally in R.</p>

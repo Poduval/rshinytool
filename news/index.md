@@ -1,5 +1,35 @@
 # Changelog
 
+## statstudio (development version)
+
+- **Clearer navigation**: the top bar has **Home** and **Data library**;
+  the open project has its own row of tabs: **Data**, **Analyses** and
+  **Report**.
+- **Data library**: also lists the data used in your saved projects, and
+  every data set has a detail page with its columns, summaries and first
+  rows.
+- A project’s **Data** page has the tabs **Overview**, **Prepare** (with
+  a preview of the result) and **Explore** (quick charts of one or two
+  variables).
+- The home page shows totals over all projects and lists them in a table
+  you can search and sort.
+- **Report preview**: see the report in the app before exporting it
+  (Project \> Preview report). Your own text can be edited there:
+  project title, introduction, closing remarks, chapter titles, headings
+  and notes. Everything R computes (conclusions, tables, figures,
+  methods text) is locked.
+- Notes are Markdown, can be given a heading, and can be inserted
+  anywhere in a chapter. The report can have an introduction and closing
+  remarks. Raw HTML in a note is shown as text.
+- The project file format is now version 3. Older files still open;
+  version 3 files need this version of the package or later.
+- New dependency: ‘commonmark’ (already required by ‘shiny’).
+- Fixed: column names, data set names and other values could carry R
+  code or raw HTML into the Markdown, R Markdown and Quarto exports.
+- Fixed: a backslash in the project name broke the R Markdown and Quarto
+  header.
+- Fixed: a linked image in a note gave a link nested inside a link.
+
 ## statstudio 0.1.0
 
 First release.

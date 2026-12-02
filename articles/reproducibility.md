@@ -35,7 +35,7 @@ for every analysis, so the two cannot drift apart silently.
   package is installed, and uploaded data is never sent anywhere.
 - All statistics come from **base R** (`stats`, `graphics`,
   `grDevices`). The only R packages the app itself relies on are
-  `shiny`, `S7` and `jsonlite`.
+  `shiny`, `S7`, `jsonlite` and `commonmark`.
 - The interface is plain HTML, CSS and JavaScript bundled in the
   package.
 

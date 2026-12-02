@@ -17,6 +17,12 @@ All analyses share one wizard with four steps:
 The result is added to your project automatically. Going back and
 running again updates the same item.
 
+![The wizard, step 1: variables assigned to their slots, here for a
+regression.](images/regression-1-variables.png)
+
+The wizard, step 1: variables assigned to their slots, here for a
+regression.
+
 | Analysis | Based on |
 |----|----|
 | [Descriptive statistics](#descriptive-statistics) | `summary`, `sd`, `quantile`, `table` |
@@ -24,6 +30,7 @@ running again updates the same item.
 | [ANOVA](#anova) | `aov`, `TukeyHSD`, `pairwise.t.test`, `pairwise.wilcox.test`, `bartlett.test`, `kruskal.test` |
 | [Correlation and regression](#correlation-and-regression) | `cor`, `cor.test`, `lm` |
 | [Clustering](#clustering-k-means) | `kmeans` |
+| [Visualisation](#visualisation) | `plot`, `lines`, `barplot`, `pie`, `boxplot` |
 
 ## Descriptive statistics
 
@@ -37,21 +44,6 @@ Summarise variables with means, spread, quartiles and frequency tables.
 - **Plot options**: number of histogram bins and an optional density
   curve.
 
-![Step 1: three numeric variables, grouped by
-Species.](images/descriptives-1-variables.png)
-
-Step 1: three numeric variables, grouped by Species.
-
-![Step 2: choose the statistics and the number of
-decimals.](images/descriptives-2-options.png)
-
-Step 2: choose the statistics and the number of decimals.
-
-![Step 3: histogram bins and density
-overlay.](images/descriptives-3-plot-options.png)
-
-Step 3: histogram bins and density overlay.
-
 The results hold a numeric summary table (one row per variable and
 group), plus a histogram, a boxplot and a normal Q-Q plot.
 
@@ -59,10 +51,6 @@ group), plus a histogram, a boxplot and a normal Q-Q plot.
 it.](images/descriptives-4-results.png)
 
 Results: numeric summary per group, with the methods text above it.
-
-![The boxplot / histogram tabs.](images/descriptives-5-plot.png)
-
-The boxplot / histogram tabs.
 
 ## Hypothesis tests
 
@@ -88,30 +76,12 @@ against your significance level, for example *“p = 0.0606 is not below
 0.05: no statistically significant evidence of a difference between the
 group means.”*
 
-![Tooth length (len) by supplement (supp) in
-ToothGrowth.](images/tests-1-variables.png)
-
-Tooth length (len) by supplement (supp) in ToothGrowth.
-
-![Choose the test and its options.](images/tests-2-options.png)
-
-Choose the test and its options.
-
 ![Results: the test table with statistic, degrees of freedom, p-value,
 group means and confidence interval, then a group
 summary.](images/tests-3-results.png)
 
 Results: the test table with statistic, degrees of freedom, p-value,
 group means and confidence interval, then a group summary.
-
-![The main plot compares the two groups.](images/tests-4-plot.png)
-
-The main plot compares the two groups.
-
-![A normal Q-Q plot to check the normality
-assumption.](images/tests-5-qq.png)
-
-A normal Q-Q plot to check the normality assumption.
 
 **Several variables at once.** Drop more than one variable into
 *Variable* and the chosen test is run for each of them (against the same
@@ -142,26 +112,10 @@ Compare means across one or two factors, with assumption checks.
   Kruskal-Wallis as the non-parametric alternative), and boxplot, means,
   Tukey and residual plots.
 
-![Weight by group in PlantGrowth.](images/anova-1-variables.png)
-
-Weight by group in PlantGrowth.
-
-![Interaction, Tukey and alpha.](images/anova-2-options.png)
-
-Interaction, Tukey and alpha.
-
 ![Results: ANOVA table, post-hoc comparisons and
 checks.](images/anova-3-results.png)
 
 Results: ANOVA table, post-hoc comparisons and checks.
-
-![Boxplot of the response by group.](images/anova-4-plot.png)
-
-Boxplot of the response by group.
-
-![Further diagnostic plots.](images/anova-5-plot.png)
-
-Further diagnostic plots.
 
 ## Correlation and regression
 
@@ -175,20 +129,6 @@ slot:
   numeric and categorical predictors. Categorical predictors are turned
   into dummy variables automatically, as `lm` does.
 
-![A regression of Petal.Length on Sepal.Length, Sepal.Width and
-Species.](images/regression-1-variables.png)
-
-A regression of Petal.Length on Sepal.Length, Sepal.Width and Species.
-
-![Options: correlation method and confidence
-level.](images/regression-2-options.png)
-
-Options: correlation method and confidence level.
-
-![Plot options.](images/regression-3-plot-options.png)
-
-Plot options.
-
 The results contain three tables (coefficients with confidence
 intervals, model fit with R-squared, F and AIC, and an ANOVA table) and
 a conclusion such as *“The model explains 97.5% of the variance in
@@ -198,16 +138,6 @@ Petal.Length.”*
 ANOVA.](images/regression-4-results.png)
 
 Results: coefficients, model fit and ANOVA.
-
-![Observed against fitted values.](images/regression-5-plot-fit.png)
-
-Observed against fitted values.
-
-![Diagnostic plots: residuals vs fitted, normal Q-Q, scale-location and
-residuals vs leverage.](images/regression-6-plot-diagnostics.png)
-
-Diagnostic plots: residuals vs fitted, normal Q-Q, scale-location and
-residuals vs leverage.
 
 ## Clustering (k-means)
 
@@ -225,25 +155,29 @@ Group observations into clusters and check how many clusters make sense.
   there are more than two variables), an elbow plot and a bar chart of
   cluster sizes.
 
-![Four numeric variables from iris.](images/clustering-1-variables.png)
-
-Four numeric variables from iris.
-
-![k, standardisation, random starts and
-seed.](images/clustering-2-options.png)
-
-k, standardisation, random starts and seed.
-
-![Results: profiles, model fit and
-assignments.](images/clustering-3-results.png)
-
-Results: profiles, model fit and assignments.
-
 ![Cluster scatter on the first two principal
 components.](images/clustering-4-scatter.png)
 
 Cluster scatter on the first two principal components.
 
-![The elbow plot helps to choose k.](images/clustering-5-elbow.png)
+## Visualisation
 
-The elbow plot helps to choose k.
+Draw a chart of your data and keep it in the project, with no test or
+model involved.
+
+- **X variable** (required) and **Y variable** (optional): scatter and
+  line plots need two numeric variables; bar and pie charts need a
+  categorical X; box plots need one numeric variable and, optionally, a
+  categorical one.
+- **Colour by** (optional, categorical): one colour per group, for
+  scatter, line and bar plots.
+- **Options**: the chart type (scatter, line, bar, pie or box) and, for
+  bar charts with a Y variable, what the bar height shows.
+- **Plot options**: a title, a trend line (scatter), point markers
+  (line), horizontal bars or boxes, and percentages (pie).
+- **Outputs**: the chart and a table summarising the plotted values.
+
+![The scatter plot, one colour per
+species.](images/visualisation-3-plot.png)
+
+The scatter plot, one colour per species.

@@ -78,8 +78,8 @@ computer and your data never leaves it.</p>
 <span><span class="co"># or from a release tarball</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"statstudio_0.1.0.tar.gz"</span>, repos <span class="op">=</span> <span class="cn">NULL</span>, type <span class="op">=</span> <span class="st">"source"</span><span class="op">)</span></span></code></pre></div>
 <p>The package needs R 4.1 or newer. Its only dependencies are
-<code>shiny</code>, <code>S7</code> and <code>jsonlite</code>; every
-analysis uses base R.</p>
+<code>shiny</code>, <code>S7</code>, <code>jsonlite</code> and
+<code>commonmark</code>; every analysis uses base R.</p>
 </div>
 <div class="section level2">
 <h2 id="launch">Launch<a class="anchor" aria-label="anchor" href="#launch"></a>
@@ -91,25 +91,57 @@ Stop it by pressing Esc or Ctrl+C in the R console, or by closing the R
 session.</p>
 </div>
 <div class="section level2">
-<h2 id="load-data">1. Load data<a class="anchor" aria-label="anchor" href="#load-data"></a>
+<h2 id="manage-your-projects">1. Manage your projects<a class="anchor" aria-label="anchor" href="#manage-your-projects"></a>
+</h2>
+<p>The app opens on the <strong>Home</strong> page. Keep a separate
+project for each study or data set: all of them are listed in one table,
+with their data, analyses and when they were last saved. Projects are
+saved automatically on your computer.</p>
+<div class="float">
+<img src="images/landing-light.png" alt="The home page with several projects: totals, the project table and the buttons on each row."><div class="figcaption">The home page with several projects: totals, the
+project table and the buttons on each row.</div>
+</div>
+<ul>
+<li>
+<strong>Switch between projects</strong>: press
+<strong>Open</strong> on a row, or <strong>Continue</strong> on the
+project you are working on.</li>
+<li>
+<strong>Find one</strong>: search by project or data name, or sort
+by date, name, data size or number of analyses.</li>
+<li>
+<strong>See the whole picture</strong>: the totals above the table
+show the number of projects, the size of their data, the saved analyses
+by type, preparation steps and chapters.</li>
+<li>
+<strong>Take it with you</strong>: save or export a project from its
+row, or open a <code>.ssproj</code> file from another computer.</li>
+<li>
+<strong>Tidy up</strong>: the bin button removes a project you no
+longer need.</li>
+</ul>
+</div>
+<div class="section level2">
+<h2 id="load-data">2. Load data<a class="anchor" aria-label="anchor" href="#load-data"></a>
 </h2>
 <p>Start from the home page with <strong>New project</strong>: name it,
 then drop in your own file, or try one of four built-in samples
 (<code>iris</code>, <code>mtcars</code>, <code>ToothGrowth</code>,
-<code>PlantGrowth</code>) to explore the app first. The <strong>Browse
-example data</strong> button on the home page (and the link on the New
-project page) opens the <strong>Data library</strong>: 41 classic data
-sets that ship with R (<code>datasets</code>, <code>MASS</code>,
-<code>survival</code>) with a description, size, missing values and the
-methods each suits. Search, filter by field and press <strong>Start
-project</strong>.</p>
+<code>PlantGrowth</code>) to explore the app first. <strong>Data
+library</strong> in the top bar (also behind <strong>Browse example
+data</strong> on the home page) lists the data of your saved projects
+and 41 classic data sets that ship with R (<code>datasets</code>,
+<code>MASS</code>, <code>survival</code>) with a description, size,
+missing values and the methods each suits. Search, filter by field,
+choose <strong>View details</strong> to see a data set’s columns and
+first rows, and press <strong>Start project</strong>.</p>
+<div class="float">
+<img src="images/new-project.png" alt="New project: name it, then add a file or pick a sample."><div class="figcaption">New project: name it, then add a file or pick a
+sample.</div>
+</div>
 <div class="float">
 <img src="images/data-library.png" alt="The Data library lists example data sets and what each is good for."><div class="figcaption">The Data library lists example data sets and
 what each is good for.</div>
-</div>
-<div class="float">
-<img src="images/landing-light.png" alt="The home page: totals over all projects, the project table and the New project button."><div class="figcaption">The home page: totals over all projects, the
-project table and the New project button.</div>
 </div>
 <ul>
 <li>
@@ -119,25 +151,19 @@ semicolon files are read with a decimal comma. Under <strong>Import
 settings</strong> you can override the delimiter and decimal mark, and
 say whether the first row holds column names.</li>
 <li>
-<strong>Projects</strong>: a saved <code>.ssproj</code> file reopens
-the whole workspace, data included. See <a href="projects-and-export.html">Projects, reports and scripts</a>.</li>
+<strong>Saved projects</strong>: a <code>.ssproj</code> file reopens
+a whole project, data included. See <a href="projects-and-export.html">Projects, reports and scripts</a>.</li>
 </ul>
-<p>The home page keeps all your projects: open one, or save and export
-it from its row. The totals above the table show the number of projects,
-the size of their data, the saved analyses by type, preparation steps
-and chapters. Search by project or data name, or sort by date, name,
-data size or number of analyses.</p>
 <p>Everything has a dark theme as well. Use the moon button in the top
 bar; the app remembers your choice.</p>
-<div class="float">
-<img src="images/landing-dark.png" alt="The same page in dark mode."><div class="figcaption">The same page in dark mode.</div>
-</div>
 </div>
 <div class="section level2">
-<h2 id="check-how-the-data-was-read">2. Check how the data was read<a class="anchor" aria-label="anchor" href="#check-how-the-data-was-read"></a>
+<h2 id="check-how-the-data-was-read">3. Check how the data was read<a class="anchor" aria-label="anchor" href="#check-how-the-data-was-read"></a>
 </h2>
-<p>Right after loading, the <strong>Data</strong> page shows what the
-app understood: row and column counts, how many columns are numeric or
+<p>A project has its own tabs below the top bar: <strong>Data</strong>,
+<strong>Analyses</strong> and <strong>Report</strong>. Right after
+loading, <strong>Data &gt; Overview</strong> shows what the app
+understood: row and column counts, how many columns are numeric or
 categorical, the number of missing cells, and a preview of the first
 rows.</p>
 <div class="float">
@@ -150,21 +176,28 @@ example a numeric code such as <code>cyl</code> that really is a group
 label, click <strong>Treat as categorical</strong> (or <strong>Treat as
 numeric</strong>) on that row. The change applies everywhere in the
 project.</p>
-<p>The <code>mtcars</code> sample shows a mix of types, with the car
-names as a text column:</p>
+<p><strong>Data &gt; Prepare</strong> adds calculated columns,
+transforms, bins, merged categories and filters, and shows the result
+underneath. The steps run before every analysis, are saved with the
+project and appear in the R code.</p>
 <div class="float">
-<img src="images/overview-mtcars.png" alt="The data overview for mtcars, with several numeric columns and a categorical one."><div class="figcaption">The data overview for mtcars, with several
-numeric columns and a categorical one.</div>
+<img src="images/data-prepare.png" alt="Prepare: a calculated column, with the result underneath."><div class="figcaption">Prepare: a calculated column, with the result
+underneath.</div>
+</div>
+<p><strong>Data &gt; Explore</strong> draws a quick chart of one or two
+variables: a histogram or bar chart for one, and a scatter plot, box
+plot or grouped bar chart for two. Explore saves nothing; use the
+Visualisation analysis for a chart you want to keep.</p>
+<div class="float">
+<img src="images/data-explore.png" alt="Explore: a quick scatter plot of two numeric variables."><div class="figcaption">Explore: a quick scatter plot of two numeric
+variables.</div>
 </div>
 </div>
 <div class="section level2">
-<h2 id="pick-an-analysis">3. Pick an analysis<a class="anchor" aria-label="anchor" href="#pick-an-analysis"></a>
+<h2 id="pick-an-analysis">4. Pick an analysis<a class="anchor" aria-label="anchor" href="#pick-an-analysis"></a>
 </h2>
 <p>From the project you choose <strong>Add analysis</strong>. The hub
 shows one card per analysis; click a card to open its wizard.</p>
-<div class="float">
-<img src="images/hub.png" alt="The analysis hub."><div class="figcaption">The analysis hub.</div>
-</div>
 <p>Every analysis follows the same four steps (Variables, Options,
 Plots, Results), described in <a href="analyses.html">Analyses in
 detail</a>.</p>

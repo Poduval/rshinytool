@@ -84,6 +84,10 @@ as PNG.</li>
 </ol>
 <p>The result is added to your project automatically. Going back and
 running again updates the same item.</p>
+<div class="float">
+<img src="images/regression-1-variables.png" alt="The wizard, step 1: variables assigned to their slots, here for a regression."><div class="figcaption">The wizard, step 1: variables assigned to their
+slots, here for a regression.</div>
+</div>
 <table class="table">
 <colgroup>
 <col width="50%">
@@ -130,6 +134,13 @@ regression</a></td>
 <td><a href="#clustering-k-means">Clustering</a></td>
 <td><code>kmeans</code></td>
 </tr>
+<tr class="even">
+<td><a href="#visualisation">Visualisation</a></td>
+<td>
+<code>plot</code>, <code>lines</code>, <code>barplot</code>,
+<code>pie</code>, <code>boxplot</code>
+</td>
+</tr>
 </tbody>
 </table>
 <div class="section level2">
@@ -151,26 +162,11 @@ many decimal places to use.</li>
 <strong>Plot options</strong>: number of histogram bins and an
 optional density curve.</li>
 </ul>
-<div class="float">
-<img src="images/descriptives-1-variables.png" alt="Step 1: three numeric variables, grouped by Species."><div class="figcaption">Step 1: three numeric variables, grouped by
-Species.</div>
-</div>
-<div class="float">
-<img src="images/descriptives-2-options.png" alt="Step 2: choose the statistics and the number of decimals."><div class="figcaption">Step 2: choose the statistics and the number of
-decimals.</div>
-</div>
-<div class="float">
-<img src="images/descriptives-3-plot-options.png" alt="Step 3: histogram bins and density overlay."><div class="figcaption">Step 3: histogram bins and density
-overlay.</div>
-</div>
 <p>The results hold a numeric summary table (one row per variable and
 group), plus a histogram, a boxplot and a normal Q-Q plot.</p>
 <div class="float">
 <img src="images/descriptives-4-results.png" alt="Results: numeric summary per group, with the methods text above it."><div class="figcaption">Results: numeric summary per group, with the
 methods text above it.</div>
-</div>
-<div class="float">
-<img src="images/descriptives-5-plot.png" alt="The boxplot / histogram tabs."><div class="figcaption">The boxplot / histogram tabs.</div>
 </div>
 </div>
 <div class="section level2">
@@ -239,23 +235,9 @@ against your significance level, for example <em>“p = 0.0606 is not
 below 0.05: no statistically significant evidence of a difference
 between the group means.”</em></p>
 <div class="float">
-<img src="images/tests-1-variables.png" alt="Tooth length (len) by supplement (supp) in ToothGrowth."><div class="figcaption">Tooth length (len) by supplement (supp) in
-ToothGrowth.</div>
-</div>
-<div class="float">
-<img src="images/tests-2-options.png" alt="Choose the test and its options."><div class="figcaption">Choose the test and its options.</div>
-</div>
-<div class="float">
 <img src="images/tests-3-results.png" alt="Results: the test table with statistic, degrees of freedom, p-value, group means and confidence interval, then a group summary."><div class="figcaption">Results: the test table with statistic, degrees
 of freedom, p-value, group means and confidence interval, then a group
 summary.</div>
-</div>
-<div class="float">
-<img src="images/tests-4-plot.png" alt="The main plot compares the two groups."><div class="figcaption">The main plot compares the two groups.</div>
-</div>
-<div class="float">
-<img src="images/tests-5-qq.png" alt="A normal Q-Q plot to check the normality assumption."><div class="figcaption">A normal Q-Q plot to check the normality
-assumption.</div>
 </div>
 <p><strong>Several variables at once.</strong> Drop more than one
 variable into <em>Variable</em> and the chosen test is run for each of
@@ -292,20 +274,8 @@ Kruskal-Wallis as the non-parametric alternative), and boxplot, means,
 Tukey and residual plots.</li>
 </ul>
 <div class="float">
-<img src="images/anova-1-variables.png" alt="Weight by group in PlantGrowth."><div class="figcaption">Weight by group in PlantGrowth.</div>
-</div>
-<div class="float">
-<img src="images/anova-2-options.png" alt="Interaction, Tukey and alpha."><div class="figcaption">Interaction, Tukey and alpha.</div>
-</div>
-<div class="float">
 <img src="images/anova-3-results.png" alt="Results: ANOVA table, post-hoc comparisons and checks."><div class="figcaption">Results: ANOVA table, post-hoc comparisons and
 checks.</div>
-</div>
-<div class="float">
-<img src="images/anova-4-plot.png" alt="Boxplot of the response by group."><div class="figcaption">Boxplot of the response by group.</div>
-</div>
-<div class="float">
-<img src="images/anova-5-plot.png" alt="Further diagnostic plots."><div class="figcaption">Further diagnostic plots.</div>
 </div>
 </div>
 <div class="section level2">
@@ -324,17 +294,6 @@ any mix of numeric and categorical predictors. Categorical predictors
 are turned into dummy variables automatically, as <code>lm</code>
 does.</li>
 </ul>
-<div class="float">
-<img src="images/regression-1-variables.png" alt="A regression of Petal.Length on Sepal.Length, Sepal.Width and Species."><div class="figcaption">A regression of Petal.Length on Sepal.Length,
-Sepal.Width and Species.</div>
-</div>
-<div class="float">
-<img src="images/regression-2-options.png" alt="Options: correlation method and confidence level."><div class="figcaption">Options: correlation method and confidence
-level.</div>
-</div>
-<div class="float">
-<img src="images/regression-3-plot-options.png" alt="Plot options."><div class="figcaption">Plot options.</div>
-</div>
 <p>The results contain three tables (coefficients with confidence
 intervals, model fit with R-squared, F and AIC, and an ANOVA table) and
 a conclusion such as <em>“The model explains 97.5% of the variance in
@@ -342,13 +301,6 @@ Petal.Length.”</em></p>
 <div class="float">
 <img src="images/regression-4-results.png" alt="Results: coefficients, model fit and ANOVA."><div class="figcaption">Results: coefficients, model fit and
 ANOVA.</div>
-</div>
-<div class="float">
-<img src="images/regression-5-plot-fit.png" alt="Observed against fitted values."><div class="figcaption">Observed against fitted values.</div>
-</div>
-<div class="float">
-<img src="images/regression-6-plot-diagnostics.png" alt="Diagnostic plots: residuals vs fitted, normal Q-Q, scale-location and residuals vs leverage."><div class="figcaption">Diagnostic plots: residuals vs fitted, normal
-Q-Q, scale-location and residuals vs leverage.</div>
 </div>
 </div>
 <div class="section level2">
@@ -374,22 +326,38 @@ components when there are more than two variables), an elbow plot and a
 bar chart of cluster sizes.</li>
 </ul>
 <div class="float">
-<img src="images/clustering-1-variables.png" alt="Four numeric variables from iris."><div class="figcaption">Four numeric variables from iris.</div>
-</div>
-<div class="float">
-<img src="images/clustering-2-options.png" alt="k, standardisation, random starts and seed."><div class="figcaption">k, standardisation, random starts and
-seed.</div>
-</div>
-<div class="float">
-<img src="images/clustering-3-results.png" alt="Results: profiles, model fit and assignments."><div class="figcaption">Results: profiles, model fit and
-assignments.</div>
-</div>
-<div class="float">
 <img src="images/clustering-4-scatter.png" alt="Cluster scatter on the first two principal components."><div class="figcaption">Cluster scatter on the first two principal
 components.</div>
 </div>
+</div>
+<div class="section level2">
+<h2 id="visualisation">Visualisation<a class="anchor" aria-label="anchor" href="#visualisation"></a>
+</h2>
+<p>Draw a chart of your data and keep it in the project, with no test or
+model involved.</p>
+<ul>
+<li>
+<strong>X variable</strong> (required) and <strong>Y
+variable</strong> (optional): scatter and line plots need two numeric
+variables; bar and pie charts need a categorical X; box plots need one
+numeric variable and, optionally, a categorical one.</li>
+<li>
+<strong>Colour by</strong> (optional, categorical): one colour per
+group, for scatter, line and bar plots.</li>
+<li>
+<strong>Options</strong>: the chart type (scatter, line, bar, pie or
+box) and, for bar charts with a Y variable, what the bar height
+shows.</li>
+<li>
+<strong>Plot options</strong>: a title, a trend line (scatter),
+point markers (line), horizontal bars or boxes, and percentages
+(pie).</li>
+<li>
+<strong>Outputs</strong>: the chart and a table summarising the
+plotted values.</li>
+</ul>
 <div class="float">
-<img src="images/clustering-5-elbow.png" alt="The elbow plot helps to choose k."><div class="figcaption">The elbow plot helps to choose k.</div>
+<img src="images/visualisation-3-plot.png" alt="The scatter plot, one colour per species."><div class="figcaption">The scatter plot, one colour per species.</div>
 </div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

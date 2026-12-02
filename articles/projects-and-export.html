@@ -106,10 +106,6 @@ is not missing.</li>
 <p>With several conditions you choose whether rows must match
 <strong>all</strong> of them or <strong>any</strong>. The card always
 shows how many rows are in use (“150 of 150 rows”).</p>
-<div class="float">
-<img src="images/project-filter-form.png" alt="Open “Add a filter” to pick a column, a condition and a value."><div class="figcaption">Open “Add a filter” to pick a column, a
-condition and a value.</div>
-</div>
 <p>Analyses are stored as specifications (variables and options), not as
 frozen output. Change a chapter’s filter and every analysis in it is
 recomputed on the new rows.</p>
@@ -124,20 +120,39 @@ instead of adding a new one.</p>
 <div class="section level2">
 <h2 id="notes">Notes<a class="anchor" aria-label="anchor" href="#notes"></a>
 </h2>
-<p>Add a free-text note to a chapter to record a decision or an
-interpretation. Notes can be edited in place and appear in the
+<p>Add a note to a chapter to record a decision or an interpretation,
+and add your own notes under any analysis. Notes are written in Markdown
+(raw HTML is shown as text), can be edited in place and appear in the
 report.</p>
+</div>
+<div class="section level2">
+<h2 id="report-preview">Report preview<a class="anchor" aria-label="anchor" href="#report-preview"></a>
+</h2>
+<p>The project’s <strong>Report</strong> tab (or <strong>Preview
+report</strong> on the Analyses page) shows the report as it will be
+exported. Your own text can be edited there: the title, an introduction,
+closing remarks, chapter titles, headings and notes. You can also insert
+a note anywhere in a chapter and move chapters and items up or down.
+Everything R computes (conclusions, tables, figures and methods text) is
+locked. The <strong>Export</strong> menu on this page downloads the
+report as HTML, Quarto, R Markdown or Markdown.</p>
+<div class="float">
+<img src="images/report-preview.png" alt="The report preview, with edit buttons on your own text."><div class="figcaption">The report preview, with edit buttons on your
+own text.</div>
+</div>
 </div>
 <div class="section level2">
 <h2 id="save-and-reopen">Save and reopen<a class="anchor" aria-label="anchor" href="#save-and-reopen"></a>
 </h2>
 <p>Projects are saved automatically on your computer and listed on the
-home page (<strong>Projects</strong>). Start a new one with <strong>New
+<strong>Home</strong> page. Start a new one with <strong>New
 project</strong>: give it a name, then upload data, pick a sample, or
 choose one of the 41 example data sets from the <strong>Data
-library</strong>.</p>
-<p>All saving and exporting is done from a project’s row on the home
-page.</p>
+library</strong>. The project’s pages (<strong>Data</strong>,
+<strong>Analyses</strong>, <strong>Report</strong>) sit in their own row
+of tabs below the top bar.</p>
+<p>Apart from the report formats on the Report tab, saving and exporting
+is done from a project’s row on the home page.</p>
 </div>
 <div class="section level2">
 <h2 id="save-a-project-folder">Save a project folder<a class="anchor" aria-label="anchor" href="#save-a-project-folder"></a>
@@ -166,8 +181,9 @@ code reads from a file instead of embedding.</li>
 <div class="section level2">
 <h2 id="export">Export<a class="anchor" aria-label="anchor" href="#export"></a>
 </h2>
-<p>The row’s <strong>Export</strong> menu offers single downloads,
-including the <strong>Project file (.ssproj)</strong>: one file (JSON,
+<p>The row’s <strong>Export</strong> menu offers single downloads: the
+report as HTML, Quarto, R Markdown or Markdown, the R code, the data,
+and the <strong>Project file (.ssproj)</strong>: one file (JSON,
 gzip-compressed) with the data, column types, chapters, filters,
 analyses and notes. Open it again with <strong>Open a project
 file</strong> on the home page, for example on another computer.</p>
@@ -206,9 +222,6 @@ paste it anywhere.</p>
 </h2>
 <p>Everything, including the project view, follows the light or dark
 theme.</p>
-<div class="float">
-<img src="images/project-dark.png" alt="The project view in dark mode."><div class="figcaption">The project view in dark mode.</div>
-</div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
