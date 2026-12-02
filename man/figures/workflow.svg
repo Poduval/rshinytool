@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" width="960" height="250" role="img" aria-labelledby="t" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<title id="t">Workflow: bring your data, work in STATS Studio, download the project folder and continue in R</title>
+<rect width="960" height="250" rx="12" fill="#ffffff"/>
+<text x="108" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#2a5c85">1. Bring data</text>
+<text x="478" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#2a5c85">2. Work in STATS Studio (in your browser)</text>
+<text x="851" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#2a5c85">3. Take it into R</text>
+<rect x="20" y="46" width="176" height="180" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="108" y="112" text-anchor="middle" font-size="15" font-weight="600" fill="#334155">CSV, TSV or TXT</text>
+<text x="108" y="136" text-anchor="middle" font-size="13" font-weight="400" fill="#64748b">or</text>
+<text x="108" y="160" text-anchor="middle" font-size="14" font-weight="400" fill="#334155">a data set from the</text>
+<text x="108" y="180" text-anchor="middle" font-size="14" font-weight="400" fill="#334155">Data library</text>
+<path d="M202 136h30" stroke="#2a5c85" stroke-width="2.5" fill="none"/><path d="M230 129l12 7-12 7z" fill="#2a5c85"/>
+<rect x="248" y="46" width="460" height="180" rx="10" fill="#eef5fb" stroke="#2a5c85" stroke-width="1.5"/>
+<rect x="264" y="86" width="130" height="100" rx="8" fill="#ffffff" stroke="#b6cde0"/>
+<text x="329" y="116" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b">Prepare</text>
+<text x="329" y="144" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">new columns,</text>
+<text x="329" y="163" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">filters</text>
+<rect x="413" y="86" width="130" height="100" rx="8" fill="#ffffff" stroke="#b6cde0"/>
+<text x="478" y="116" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b">Analyse</text>
+<text x="478" y="144" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">drag variables</text>
+<text x="478" y="163" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">into slots</text>
+<rect x="562" y="86" width="130" height="100" rx="8" fill="#ffffff" stroke="#b6cde0"/>
+<text x="627" y="116" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b">Organise</text>
+<text x="627" y="144" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">chapters, notes,</text>
+<text x="627" y="163" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">report</text>
+<text x="478" y="212" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">saved automatically as a project</text>
+<path d="M716 136h30" stroke="#2a5c85" stroke-width="2.5" fill="none"/><path d="M744 129l12 7-12 7z" fill="#2a5c85"/>
+<rect x="762" y="46" width="178" height="180" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="851" y="80" text-anchor="middle" font-size="15" font-weight="600" fill="#334155">Project folder (zip)</text>
+<text x="851" y="108" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">R code (.R)</text>
+<text x="851" y="130" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">data (.RData)</text>
+<text x="851" y="152" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">report (.html, .qmd)</text>
+<path d="M851 168v18" stroke="#2a5c85" stroke-width="2.5"/><path d="M844 183l7 11 7-11z" fill="#2a5c85"/>
+<text x="851" y="214" text-anchor="middle" font-size="15" font-weight="700" fill="#2a5c85">Continue in R</text>
+</svg>

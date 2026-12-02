@@ -1,6 +1,6 @@
 # statstudio <img src="https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/logo.png" align="right" height="139" alt="statstudio hex sticker" />
 
-A simple R package that ships **STATS Studio**, a no-code, drag-and-drop statistical analysis app built with Shiny.
+An R package that ships **STATS Studio**, a Shiny app for doing statistics in R through a simple, drag-and-drop interface, with projects to keep the work organised and an export of that work as R code.
 
 **How it works:** install the package once, then launch the app from inside R with `statstudio::app()`. It opens a point-and-click interface in your browser, running locally on your own computer. You do the analysis in the UI, with no coding, no server and no account. Your data never leaves your machine.
 
@@ -20,12 +20,15 @@ A simple R package that ships **STATS Studio**, a no-code, drag-and-drop statist
 
 ## Why STATS Studio?
 
-Most statistical questions are routine: *Do these groups differ? Are these two variables related? How are my observations clustered?* Answering them in R is easy if you know the functions, and a barrier if you don't. STATS Studio puts a guided interface on top of base R so that both audiences are served:
+STATS Studio is R with a simple interface on top. You pick an analysis and drag variables into slots, R does the computing, and your work is kept as a project that you can take with you and continue in R.
 
-* **People who don't code** (students, analysts, lab and clinical teams, domain experts) can upload a file, drag variables into slots, and get tables, plots and a plain-language conclusion, with no code and no data leaving their machine.
-* **People who know R** get a fast way to run a first look at new data, check assumptions, and produce standard output. Every option mirrors the underlying R function (`t.test`, `aov`, `lm`, `kmeans`, ...), so the results are exactly what you would get from the console, and are easy to reproduce or extend in your own scripts. It is also handy for handing a quick analysis tool to a colleague who does not use R.
+![Workflow: bring data, prepare, analyse and organise it in STATS Studio, then download the project folder and continue in R](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/workflow.svg)
 
-STATS Studio is meant for **basic, routine analyses**. It is not a replacement for a full modelling workflow.
+* 🖱️ **Work through a UI.** Upload a file, prepare the data and run analyses to get tables, plots and a plain-language conclusion, without writing code and without your data leaving your machine.
+* 🗂️ **Manage the work as projects.** Chapters, row filters, notes, recorded preparation steps and a report keep a whole analysis together, saved automatically.
+* 📦 **Continue in R.** Download the complete project folder: the R code, the prepared data and the report. Open the code, run it, change it and build on it.
+* 🎓 **Start learning R coding.** The code comes from your own data and your own choices, so you can see how what you did on screen is written in R, for a simple project or a larger one with many chapters and preparation steps.
+* ⚡ **Save time if you already know R.** Take a first look at new data, check assumptions and produce standard output, then carry on in your own scripts. The options map to the underlying R functions (`t.test`, `aov`, `lm`, `kmeans`, ...).
 
 ## Installation
 
@@ -157,19 +160,20 @@ STATS Studio is not the only way to do statistics without code. Several mature t
 
 ## How STATS Studio stands out
 
-STATS Studio does not try to offer the most methods. It aims to make a routine analysis, from raw file to shareable result, as short and clear as possible. These are its design choices; some of the tools above share some of them.
+STATS Studio is about doing your analysis in R through a simple interface, managing it as a project and taking it all with you as R code. These are its design choices; some of the tools above share some of them.
 
-* **Guided, not menu-driven.** One card per analysis, then a wizard with drag-and-drop slots that show which variable types they accept.
+* **Simple interface.** One card per analysis, then a wizard with drag-and-drop slots that show which variable types they accept.
+* **Project management.** A home page lists your projects. Inside each, results are kept in chapters with their own row filters, and can be edited, reordered or moved.
+* **The complete project, in R.** **Save** downloads one folder (as a zip) with the R script, the prepared data (`.RData`) and the report (`.html` and `.qmd`). The script uses base R only and does not need statstudio, so you can continue working in R. Its plots are simplified versions of those in the app.
+* **A way into R coding.** The script is laid out by chapter and analysis, with comments, and can be run one section at a time. It is a working starting point to learn from and to extend with more advanced methods.
+* **Preparation is recorded.** New columns, transforms, bins, merged categories and filters are saved as project steps and written into the script.
 * **Results in plain language.** Tables and plots come with a written summary, information pop-ups and an "About this method" text.
-* **Organised as projects.** Results are kept in chapters, each with its own row filter, and can be edited, reordered or moved.
-* **Preparation is recorded.** New columns, transforms, bins, merged categories and filters are saved as project steps.
 * **Report-ready.** Preview and edit a self-contained HTML report with your own notes, or export Markdown, R Markdown or Quarto with figures.
-* **Reproducible without lock-in.** Export a base R script of your analyses and the prepared data.
 * **Small and local.** Four R package dependencies (`shiny`, `S7`, `jsonlite`, `commonmark`), analyses in base R, no account, and your data stays on your computer.
 
 ### When another tool may suit you better
 
-STATS Studio currently reads delimited text files (CSV/TSV/TXT) and covers [basic, routine analyses](#available-analyses). It has no logistic regression, mixed models, Bayesian methods, factor analysis or hierarchical clustering, and it is not yet on CRAN. If you need those, look at jamovi, JASP, BlueSky Statistics or Radiant.
+STATS Studio currently reads delimited text files (CSV/TSV/TXT) and offers the [analyses listed above](#available-analyses) in its interface. It has no logistic regression, mixed models, Bayesian methods, factor analysis or hierarchical clustering, and it is not yet on CRAN. You can add such methods in R to the exported script; if you want them in a point-and-click interface, look at jamovi, JASP, BlueSky Statistics or Radiant.
 
 ## Extending
 
