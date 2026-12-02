@@ -1,5 +1,5 @@
 # Regenerates the package sticker: man/figures/logo.png
-# Colours come from inst/stat-studio/www/css/tokens.css.
+# Colours match inst/stat-studio/www/css/tokens.css and dark.css.
 # Run from the repo root: Rscript --vanilla dev/sticker.R
 library(ggplot2)
 library(hexSticker)
@@ -8,7 +8,7 @@ navy  <- "#0b1f33"  # --text
 blue  <- "#2a5c85"  # --accent
 sky   <- "#e4eff8"  # --accent-soft
 green <- "#2f855a"  # --categorical
-lime  <- "#c5f07f"  # --lime
+lime  <- "#c5f07f"  # --accent in dark.css
 
 set.seed(7)
 bars <- data.frame(x = 1:5, y = c(2.2, 3.6, 5.2, 3.9, 2.6))

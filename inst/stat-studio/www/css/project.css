@@ -1,4 +1,4 @@
-/* Project workspace: chapter outline, filter, items; save control; open-project drop */
+/* Project workspace: chapter outline, filter, items; save control */
 .project { max-width: 1280px; }
 .project-body { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 24px; align-items: start; }
 .outline { position: sticky; top: calc(var(--topbar-h) + 16px); display: flex; flex-direction: column; gap: 10px; }
@@ -50,7 +50,6 @@
 .results-actions { display: flex; gap: 8px; }
 .btn-sm { padding: 6px 12px; font-size: .88rem; }
 .dropzone-compact { flex-direction: row; justify-content: center; padding: 16px 20px; border-radius: var(--radius); }
-.open-project { display: flex; flex-direction: column; }
 
 @media (max-width: 900px) {
   .project-body { grid-template-columns: 1fr; }

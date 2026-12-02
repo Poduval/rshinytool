@@ -74,7 +74,6 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await shot('data-library');
   await nav('new');
   await p.click('button[id$="sample_iris"]'); await sleep(2800);
-  await shot('overview-top');
   await shot('overview-full', { full: 2400, wait: 300 });
 
   await nav('hub');
