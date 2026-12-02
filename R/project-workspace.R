@@ -42,7 +42,48 @@ project_summary <- function(project) {
        rows = nrow(project@data), cols = ncol(project@data),
        chapters = length(project@chapters),
        analyses = sum(types == "analysis"), notes = sum(types != "analysis"),
-       steps = length(project@steps))
+       steps = length(project@steps),
+       bytes = as.numeric(utils::object.size(project@data)),
+       by_type = analysis_counts(items[types == "analysis"]))
+}
+
+# Named list: analysis id -> number of saved analyses of that kind.
+analysis_counts <- function(items) {
+  ids <- vapply(items, function(it) it@analysis_id, character(1))
+  if (!length(ids)) return(list())
+  lapply(split(ids, ids), length)
+}
+
+#' One dashboard row from a summary (as read from JSON or built in memory).
+#' @return A one-row data frame; `by_type` is a list column.
+#' @noRd
+summary_row <- function(m) {
+  num <- function(x) as.integer(x %||% 0L)
+  out <- data.frame(id = m$id, name = as.character(m$name %||% m$id),
+                    data_name = as.character(m$data_name %||% ""),
+                    rows = num(m$rows), cols = num(m$cols), chapters = num(m$chapters),
+                    analyses = num(m$analyses), notes = num(m$notes), steps = num(m$steps),
+                    bytes = as.numeric(m$bytes %||% NA_real_),
+                    saved_at = as.character(m$saved_at %||% ""), stringsAsFactors = FALSE)
+  out$by_type <- list(as.list(m$by_type))
+  out
+}
+
+write_summary <- function(meta, path) {
+  writeLines(as.character(jsonlite::toJSON(meta, auto_unbox = TRUE)), path, useBytes = TRUE)
+}
+
+# Summaries written by earlier versions have no data size or analysis types.
+# Load such a project once and complete the summary, keeping `saved_at` so the
+# list order does not change. A project that cannot be read is left as it is.
+complete_summary <- function(m, dir) {
+  if (!is.null(m$bytes)) return(m)
+  tryCatch({
+    p <- suppressWarnings(load_project(workspace_path(m$id, dir = dir)))
+    meta <- c(list(id = m$id, saved_at = m$saved_at), project_summary(p))
+    try(write_summary(meta, workspace_path(m$id, "json", dir)), silent = TRUE)
+    meta
+  }, error = function(e) m)
 }
 
 #' Autosave a project into the workspace (project file + summary).
@@ -54,37 +95,71 @@ workspace_save <- function(project, id, dir = workspace_dir()) {
   save_project(project, path)
   meta <- c(list(id = id, saved_at = format(Sys.time(), "%Y-%m-%dT%H:%M:%S%z")),
             project_summary(project))
-  writeLines(as.character(jsonlite::toJSON(meta, auto_unbox = TRUE)),
-             workspace_path(id, "json", dir), useBytes = TRUE)
+  write_summary(meta, workspace_path(id, "json", dir))
   invisible(path)
 }
 
 #' List the projects in the workspace, most recently saved first.
 #' @return A data frame (id, name, data_name, rows, cols, chapters, analyses,
-#'   notes, saved_at); zero rows when there are none.
+#'   notes, steps, bytes, saved_at, by_type); zero rows when there are none.
 #' @noRd
 workspace_list <- function(dir = workspace_dir(create = FALSE)) {
-  empty <- data.frame(id = character(), name = character(), data_name = character(),
-                      rows = integer(), cols = integer(), chapters = integer(),
-                      analyses = integer(), notes = integer(), saved_at = character(),
-                      stringsAsFactors = FALSE)
+  empty <- summary_row(list(id = "x"))[0L, ]
   if (is.null(dir)) return(empty)
   files <- list.files(dir, pattern = "\\.json$", full.names = TRUE)
   rows <- lapply(files, function(f) {
     m <- tryCatch(jsonlite::fromJSON(f, simplifyVector = FALSE), error = function(e) NULL)
     if (!is.list(m) || !valid_project_id(m$id) ||
         !file.exists(workspace_path(m$id, dir = dir))) return(NULL)
-    num <- function(x) as.integer(x %||% 0L)
-    data.frame(id = m$id, name = as.character(m$name %||% m$id),
-               data_name = as.character(m$data_name %||% ""),
-               rows = num(m$rows), cols = num(m$cols), chapters = num(m$chapters),
-               analyses = num(m$analyses), notes = num(m$notes),
-               saved_at = as.character(m$saved_at %||% ""), stringsAsFactors = FALSE)
+    summary_row(complete_summary(m, dir))
   })
   rows <- base::Filter(Negate(is.null), rows)
   if (!length(rows)) return(empty)
   out <- do.call(rbind, rows)
   out[order(out$saved_at, decreasing = TRUE), , drop = FALSE]
+}
+
+# Sort choices of the dashboard (label = value).
+workspace_sorts <- c("Recently saved" = "recent", "Name" = "name",
+                     "Data size" = "size", "Most analyses" = "analyses")
+
+#' Search (project and data name, ignoring case) and sort the project list.
+#' @noRd
+workspace_filter <- function(d, query = "", sort = "recent") {
+  q <- tolower(trimws(query %||% ""))
+  if (nzchar(q)) {
+    hit <- grepl(q, tolower(d$name), fixed = TRUE) | grepl(q, tolower(d$data_name), fixed = TRUE)
+    d <- d[hit, , drop = FALSE]
+  }
+  o <- switch(sort %||% "recent",
+              name = order(tolower(d$name)),
+              size = order(d$bytes, decreasing = TRUE),
+              analyses = order(d$analyses, decreasing = TRUE),
+              order(d$saved_at, decreasing = TRUE))
+  d[o, , drop = FALSE]
+}
+
+#' Totals over all listed projects.
+#' @return List: projects, bytes, rows, analyses, steps, chapters, notes, and
+#'   `by_type` (named integer vector, most used first).
+#' @noRd
+workspace_totals <- function(d) {
+  counts <- unlist(unname(d$by_type))
+  by_type <- if (length(counts)) {
+    sort(vapply(split(as.integer(counts), names(counts)), sum, integer(1)), decreasing = TRUE)
+  } else integer()
+  list(projects = nrow(d), bytes = sum(d$bytes, na.rm = TRUE), rows = sum(d$rows),
+       analyses = sum(d$analyses), steps = sum(d$steps), chapters = sum(d$chapters),
+       notes = sum(d$notes), by_type = by_type)
+}
+
+#' "950 B", "7.2 kB", "1.4 MB"; a dash when unknown.
+#' @noRd
+format_bytes <- function(x) {
+  if (length(x) != 1L || is.na(x)) return("\u2014")
+  units <- c("B", "kB", "MB", "GB")
+  i <- if (x < 1000) 1L else min(length(units), floor(log10(x) / 3) + 1L)
+  if (i == 1L) sprintf("%.0f B", x) else sprintf("%.1f %s", x / 1000^(i - 1L), units[[i]])
 }
 
 workspace_load <- function(id, dir = workspace_dir(create = FALSE)) {

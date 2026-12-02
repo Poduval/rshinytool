@@ -26,11 +26,9 @@ mod_landing_server <- function(id, state) {
       # The open project is listed at once (before its first autosave, or when
       # the workspace is off), so it can always be exported.
       if (!is.null(pid) && !pid %in% d$id && state$has_data()) {
-        m <- project_summary(isolate(state$project()))
-        d <- rbind(data.frame(id = pid, name = m$name, data_name = m$data_name, rows = m$rows,
-                              cols = m$cols, chapters = m$chapters, analyses = m$analyses,
-                              notes = m$notes, saved_at = format(Sys.time(), "%Y-%m-%dT%H:%M:%S%z"),
-                              stringsAsFactors = FALSE), d)
+        meta <- c(list(id = pid, saved_at = format(Sys.time(), "%Y-%m-%dT%H:%M:%S%z")),
+                  project_summary(isolate(state$project())))
+        d <- rbind(summary_row(meta), d)
       }
       d
     })
@@ -43,7 +41,7 @@ mod_landing_server <- function(id, state) {
       else list(project = workspace_load(pid), cache = NULL)
     }
 
-    # Every export is made from a project card, so each listed project gets its
+    # Every export is made from a project's row, so each listed project gets its
     # own download handlers.
     observe({
       d <- projects()
@@ -84,56 +82,24 @@ mod_landing_server <- function(id, state) {
       if (!is.null(code)) session$sendCustomMessage("studio:code", list(title = "R code", code = code))
     })
 
+    # Search and sort are static inputs, shown only when there are projects.
+    output$has_projects <- reactive(nrow(projects()) > 0L)
+    outputOptions(output, "has_projects", suspendWhenHidden = FALSE)
+
+    # Totals cover all projects, whatever the search says.
+    output$stats <- renderUI({
+      d <- projects()
+      if (nrow(d)) landing_stats(workspace_totals(d))
+    })
+
     output$projects <- renderUI({
       d <- projects()
-      if (!nrow(d)) {
-        return(div(class = "projects",
-          div(class = "projects-head", h2("Your projects")),
-          studio_card(class = "empty-projects",
-            studio_icon("folder", 28),
-            h3("No projects yet"),
-            p(class = "muted", "Start with a new project: name it, add your data, and it shows up here."),
-            tags$button(type = "button", class = "btn btn-primary", `data-set-input` = "studio_nav",
-                        `data-value` = "new", studio_icon("plus", 16), "New project"))))
+      if (!nrow(d)) return(landing_empty())
+      shown <- workspace_filter(d, input$query, input$sort %||% "recent")
+      if (!nrow(shown)) {
+        return(p(class = "muted no-match", "No project matches your search."))
       }
-      current <- state$rv$project_id
-      div(class = "projects",
-        div(class = "projects-head",
-          h2("Your projects"),
-          span(class = "muted", title = paste("Saved in", workspace_dir(create = FALSE) %||% ""),
-               sprintf("%d %s, saved automatically", nrow(d), if (nrow(d) == 1L) "project" else "projects")),
-          tags$button(type = "button", class = "btn btn-primary btn-sm", `data-set-input` = "studio_nav",
-                      `data-value` = "new", studio_icon("plus", 16), "New project")),
-        div(class = "project-grid",
-          lapply(seq_len(nrow(d)), function(i) {
-            r <- d[i, ]
-            is_open <- identical(r$id, current)
-            studio_card(class = paste("project-card", if (is_open) "is-open"),
-              div(class = "project-card-top",
-                h3(r$name),
-                if (is_open) span(class = "badge-open", "Open now")),
-              p(class = "muted", sprintf("%s \u00b7 %s rows \u00d7 %d columns",
-                                         r$data_name, format(r$rows, big.mark = ","), r$cols)),
-              p(class = "project-meta",
-                sprintf("%d %s \u00b7 %d %s \u00b7 saved %s",
-                        r$chapters, if (r$chapters == 1L) "chapter" else "chapters",
-                        r$analyses, if (r$analyses == 1L) "analysis" else "analyses",
-                        time_ago(r$saved_at))),
-              div(class = "project-card-actions",
-                tags$button(type = "button", class = "btn btn-primary btn-sm",
-                            `data-set-input` = session$ns("open_project"), `data-value` = r$id,
-                            if (is_open) "Continue" else "Open"),
-                downloadLink(session$ns(paste0("folder_", r$id)), class = "btn btn-secondary btn-sm",
-                             title = "Download a folder with the R code, the prepared data (.RData) and the report",
-                             label = tagList(studio_icon("save", 16), "Save")),
-                landing_export_menu(session$ns, r$id),
-                if (!is_open) {
-                  tags$button(type = "button", class = "icon-btn", `data-set-input` = session$ns("delete_project"),
-                              `data-value` = r$id, `aria-label` = "Delete project", title = "Delete project",
-                              `data-confirm` = sprintf("Delete \"%s\" from your projects? This cannot be undone.", r$name),
-                              studio_icon("trash", 16))
-                }))
-          })))
+      landing_project_table(shown, session$ns, current = state$rv$project_id)
     })
 
     observeEvent(input$open_project, {

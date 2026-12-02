@@ -15,7 +15,7 @@ STATS Studio is meant for **basic, routine analyses**. It is not a replacement f
 
 ## Tour
 
-**1. Start a project.** The home page lists your projects and explains the workflow; every export (report, R code, data, a project folder) is made from a project's card. Click **New project**, name it, then drop in a CSV/TSV/TXT file or try a built-in sample. Import settings cover delimiter and decimal mark.
+**1. Start a project.** The home page shows totals over your projects, lists them in a table you can search and sort, and explains the workflow; every export (report, R code, data, a project folder) is made from a project's row. Click **New project**, name it, then drop in a CSV/TSV/TXT file or try a built-in sample. Import settings cover delimiter and decimal mark.
 
 No data at hand? Open the **Data library** (from the home page or the New project page): 41 classic example data sets from R's `datasets`, `MASS` and `survival` packages, each with a description, size, share of missing values and the methods it suits. Search, filter by field and press **Start project**.
 
@@ -46,7 +46,7 @@ No data at hand? Open the **Data library** (from the home page or the New projec
 
 **7. Save and export from the home page.** Back on the project list, **Save** downloads a folder named after the project with the full R code, the prepared data (`.RData`) and the report (`.html` and `.qmd`); the **Export** menu has the single formats.
 
-![Home page: guide and project cards](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/01-landing.png)
+![Home page: totals and the table of your projects](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/01-landing.png)
 
 ## Documentation
 

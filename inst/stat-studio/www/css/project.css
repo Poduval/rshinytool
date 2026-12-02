@@ -99,19 +99,55 @@
 .code-body { margin: 0; padding: 16px; overflow: auto; background: var(--surface-2); font-family: var(--mono); font-size: .82rem; line-height: 1.5; tab-size: 2; white-space: pre; }
 
 /* Projects dashboard (landing page) and the project chip in the top bar */
-.projects { margin: 8px 0 32px; }
-.projects-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-.project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
-.project-card { display: flex; flex-direction: column; gap: 6px; }
-.project-card.is-open { border-color: var(--accent); }
-.project-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.project-card-top h3 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.projects { margin: 0 0 8px; }
+.projects-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.projects-head .muted { font-size: .85rem; }
+.projects-filters { display: flex; gap: 10px; flex-wrap: wrap; }
+.projects-filters .form-group { margin: 0; }
+.no-match { padding: 16px 0; }
+
+.project-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.stat { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+.stat-value { font-family: var(--head); font-size: 1.7rem; font-weight: 750; color: var(--accent); font-variant-numeric: tabular-nums; }
+.stat-label { font-weight: 650; font-size: .9rem; }
+.stat-detail { color: var(--muted); font-size: .8rem; }
+
+/* No scrolling wrapper: it would clip the Export menu. */
+.project-table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); font-size: .88rem; }
+.project-table th, .project-table td { padding: 12px 10px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--border); }
+.project-table tbody tr:last-child > * { border-bottom: 0; }
+.project-table tbody tr:last-child > :first-child { border-bottom-left-radius: var(--radius); }
+.project-table tbody tr:last-child > :last-child { border-bottom-right-radius: var(--radius); }
+.project-table thead th { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.project-table tbody tr:hover { background: var(--surface-2); }
+.project-table tbody tr.is-open { background: var(--accent-soft); }
+.project-name .name { display: block; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; font-size: .95rem; }
+.project-table .sub { color: var(--muted); font-size: .8rem; white-space: nowrap; }
+.project-table .count { font-weight: 750; margin-right: 8px; font-variant-numeric: tabular-nums; }
+.type-chip { display: inline-block; margin: 2px 4px 2px 0; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text-2); font-size: .74rem; font-weight: 600; white-space: nowrap; }
+.project-table .saved { white-space: nowrap; }
+.project-actions > div { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.project-actions .icon-spacer, .project-actions .icon-btn { width: 34px; flex: none; }
 .badge-open { padding: 1px 8px; border-radius: 999px; font-size: .7rem; font-weight: 700; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
-.project-meta { font-size: .85rem; color: var(--text-2); }
-.project-card-actions { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
 .empty-projects { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; color: var(--accent); }
 .empty-projects h3 { color: var(--text); }
 .landing > .dropzone-compact { align-self: flex-start; }
+/* Returning users: shrink the introduction so the projects come first. */
+.landing:has(.project-stats) .hero { max-width: none; padding: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.landing:has(.project-stats) :is(.eyebrow, .lead) { display: none; }
+.landing:has(.project-stats) .hero h1 { margin: 0; font-size: 1.7rem; }
+.landing:has(.project-stats) .hero-actions { margin: 0; }
+.landing:has(.project-stats) .btn-lg { padding: 8px 16px; font-size: .94rem; }
+@media (max-width: 1000px) {
+  .project-table, .project-table tbody, .project-table tr, .project-table th, .project-table td { display: block; }
+  .project-table thead { display: none; }
+  .project-table tr { padding: 12px 14px; border-bottom: 1px solid var(--border); }
+  .project-table tbody tr:last-child { border-bottom: 0; }
+  .project-table th, .project-table td { padding: 4px 0; border: 0; }
+  .project-table td[data-label]::before { content: attr(data-label); display: block; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  .project-actions > div { justify-content: flex-start; flex-wrap: wrap; }
+  .project-actions .menu { left: 0; right: auto; }
+}
 .page-head-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 button.dataset-chip { cursor: pointer; font-family: inherit; }
 button.dataset-chip:hover { border-color: var(--accent); }

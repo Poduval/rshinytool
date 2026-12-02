@@ -35,7 +35,7 @@ test_that("R Markdown can replace Quarto, and large data brings its CSV along", 
   expect_false("big.qmd" %in% files)
 })
 
-test_that("the landing page makes every export from a project card", {
+test_that("the landing page makes every export from a project row", {
   dir <- withr::local_tempdir()
   withr::local_options(statstudio.workspace = dir)
   state <- studio_state()
@@ -43,7 +43,7 @@ test_that("the landing page makes every export from a project card", {
   testServer(mod_landing_server, args = list(state = state), {
     html <- as.character(output$projects$html)   # listed at once, before the first autosave
     for (label in c("Tooth growth", "Report (HTML)", "Quarto (.qmd)", "R Markdown (.Rmd)",
-                    "Markdown (.md)", "View R code", "Data (CSV)", "Project file (.ssproj)", "New project")) {
+                    "Markdown (.md)", "View R code", "Data (CSV)", "Project file (.ssproj)")) {
       expect_match(html, label, fixed = TRUE)
     }
     pid <- state$rv$project_id

@@ -32,12 +32,12 @@ Start from the home page with **New project**: name it, then drop in your own fi
 
 ![The Data library lists example data sets and what each is good for.](images/data-library.png)
 
-![The home page: a short guide, your projects and the New project button.](images/landing-light.png)
+![The home page: totals over all projects, the project table and the New project button.](images/landing-light.png)
 
 * **Files**: CSV, TSV, TXT, TAB and DAT, up to 50 MB. The delimiter is detected automatically (comma, semicolon, tab or pipe) and semicolon files are read with a decimal comma. Under **Import settings** you can override the delimiter and decimal mark, and say whether the first row holds column names.
 * **Projects**: a saved `.ssproj` file reopens the whole workspace, data included. See [Projects, reports and scripts](projects-and-export.html).
 
-The home page keeps all your projects: open one, or save and export it from its card.
+The home page keeps all your projects: open one, or save and export it from its row. The totals above the table show the number of projects, the size of their data, the saved analyses by type, preparation steps and chapters. Search by project or data name, or sort by date, name, data size or number of analyses.
 
 Everything has a dark theme as well. Use the moon button in the top bar; the app remembers your choice.
 
