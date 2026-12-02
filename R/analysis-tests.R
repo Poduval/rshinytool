@@ -30,7 +30,8 @@ analysis_tests <- function() {
     },
     run = run_tests,
     script = script_tests,
-    info = info_tests()
+    info = info_tests(),
+    method_help = method_help_tests
   )
 }
 

@@ -280,18 +280,19 @@ mod_project_server <- function(id, state) {
       by <- c(up = -1L, down = 1L)[[parts[[2]]]]
       edit_chapter(function(p, cid) project_move_item(p, cid, parts[[1]], by))
     })
-    editing <- reactiveVal(NULL)            # id of the note being edited
+    editing <- reactiveVal(NULL)   # id of the item whose note text is being edited
     observeEvent(state$active(), editing(NULL))
     observeEvent(input$note_edit, editing(input$note_edit))
     observeEvent(input$note_cancel, editing(NULL))
     observeEvent(input$note_save, {
+      iid <- editing()
+      req(iid)
       text <- trimws(input$note_edit_text)
-      if (!nzchar(text)) {
+      # notes on an analysis may be cleared; a note item may not be empty
+      if (!nzchar(text) && project_get_item(state$project(), state$active(), iid)@type == "note") {
         studio_toast(session, "A note cannot be empty. Remove it instead.", "warn")
         return()
       }
-      iid <- editing()
-      req(iid)
       edit_chapter(function(p, cid) project_update_item(p, cid, iid, text = text))
       editing(NULL)
     })
@@ -328,13 +329,7 @@ item_card <- function(item, res, ns, pos = 1L, n = 1L, editing = FALSE, other_ch
     if (is.null(analysis)) item@analysis_id else analysis@title
   body <- switch(res$status,
     ok = result_body_ui(res$result, ns, prefix = paste0(item@id, "_")),
-    note = if (editing) {
-      div(class = "note-editor",
-        textAreaInput(ns("note_edit_text"), NULL, value = item@text, rows = 4, width = "100%"),
-        div(class = "item-actions",
-          actionButton(ns("note_save"), "Save note", class = "btn btn-primary btn-sm"),
-          actionButton(ns("note_cancel"), "Cancel", class = "btn btn-secondary btn-sm")))
-    } else p(class = "note-text", item@text),
+    note = if (editing) note_editor(item, ns) else p(class = "note-text", item@text),
     incomplete = , filter_error = , empty = , error = div(class = "callout callout-warn", studio_icon("alert", 18),
       div(strong(if (res$status == "error") "This analysis could not be run." else "This item needs attention."),
           tags$ul(lapply(res$problems, tags$li)))))
@@ -366,5 +361,25 @@ item_card <- function(item, res, ns, pos = 1L, n = 1L, editing = FALSE, other_ch
         tags$button(type = "button", class = "icon-btn", `data-set-input` = ns("item_remove"),
                     `data-value` = item@id, `aria-label` = "Remove item", title = "Remove from chapter",
                     `data-confirm` = "Remove this item from the chapter?", studio_icon("trash", 16)))),
-    body)
+    body,
+    if (!is_note) item_comment(item, ns, editing))
+}
+
+note_editor <- function(item, ns, label = NULL) {
+  div(class = "note-editor",
+    textAreaInput(ns("note_edit_text"), label, value = item@text, rows = 4, width = "100%"),
+    div(class = "item-actions",
+      actionButton(ns("note_save"), "Save note", class = "btn btn-primary btn-sm"),
+      actionButton(ns("note_cancel"), "Cancel", class = "btn btn-secondary btn-sm")))
+}
+
+# The user's notes under an analysis (printed with it in the report).
+item_comment <- function(item, ns, editing = FALSE) {
+  if (editing) return(note_editor(item, ns, "Your notes on these results"))
+  has <- nzchar(trimws(item@text))
+  button <- tags$button(type = "button", class = "btn btn-secondary btn-sm", `data-set-input` = ns("note_edit"),
+                        `data-value` = item@id, if (has) "Edit notes" else "Add notes")
+  div(class = if (has) "item-comment" else "item-comment is-empty",
+    if (has) tagList(h3("Your notes"), p(class = "note-text", item@text)),
+    button)
 }

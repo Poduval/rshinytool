@@ -68,11 +68,11 @@ Arrows mean "may depend on". Never point the other way (e.g. a `calc-` file must
 | `studio-` | `ui`, `server`, `app`, `state`, `contract`, `registry` | Page skeleton, router, app object, shared state, extension contract (S7 classes), analysis list. |
 | `project-` | `model`, `filter`, `prep`, `resolve`, `family` (p-values of a chapter's analyses, adjustment, warning), `io`, `report`, `script` | The project document (`Project` > `Chapter` > `Item`, plus ordered data-preparation `PrepStep`s: new columns, row filters, column filters), structured row filters, `project-prep` (step types, checking, applying, describing, and the script lines of each step), item -> result resolver with cache keys, `.ssproj` save/load, `project-workspace` (autosaved `<id>.ssproj` + `<id>.json` summary per project in `getOption("statstudio.workspace")`; lists/loads/deletes for the landing-page dashboard), the self-contained HTML report, and `project-folder` (the saved project folder zip: `.R`, `.RData`, report `.html`, `.qmd`/`.Rmd`), the R script export assembler (with the `script_str()`/`script_num()`/... escaping helpers). No Shiny. |
 | `mod-` | `landing` (home: guide, project cards, every export), `newproject` (name + upload/sample, creates the project), `datasets` (the Data library page: searchable list of every built-in example data set, starts a project), `data-overview`, `data-prep` (`-ui`, `-server`; a card inside the overview page), `project`, `hub`, `wizard` (`-ui`, `-server`, `-results`) | One Shiny module per screen. UI and server in separate files, coupled only by `id` and arguments. |
-| `analysis-` | `descriptives`, `tests`, `anova`, `regression`, `clustering`, `visualisation` (+ `analysis-info.R`: info popup texts, one `info_X()` each) | The `Analysis` spec: roles, options UI, plot-options UI, and a `run_*()` that glues calc + plot into an `AnalysisResult`. |
+| `analysis-` | `descriptives`, `tests`, `anova`, `regression`, `clustering`, `visualisation` (+ `analysis-info.R`: info popup texts, one `info_X()` each; `analysis-method-info.R`: "About this method" box, one `method_help_X()` each) | The `Analysis` spec: roles, options UI, plot-options UI, and a `run_*()` that glues calc + plot into an `AnalysisResult`. |
 | `calc-` | same five | Pure statistics. No Shiny. Raise readable `stop(call. = FALSE)` errors. |
 | `plot-` | same five | Base-graphics functions `function(result, popts)`. |
 | `script-` | same five | `script_X(df, name, id, roles, opts)`: returns plain base-R code lines that reproduce the analysis for the R script export. Mirrors `calc-X`; every literal goes through the escaping helpers in `project-script.R`. |
-| `core-` | `data-import`, `data-profile`, `datasets` (`dataset_library()`, `load_library_dataset()`, `filter_library()`; the catalogue text is `.dataset_specs`, rows/columns are measured), `validate`, `results`, `adjust`, `plot-theme`, `methods` | Upload parsing + sample data, type detection/overrides/profile, role validation, formatting/option/tidy helpers, multiple-comparison helpers (`core-adjust.R`: `adjust_choices`, `adjust_method()`, `pairwise_table()`), plot theme, wording helpers for the methods text (`methods_and()`, `methods_alpha()`, ...). |
+| `core-` | `rdocs` (`r_doc_text()`: help of installed packages as text), `data-import`, `data-profile`, `datasets` (`dataset_library()`, `load_library_dataset()`, `filter_library()`; the catalogue text is `.dataset_specs`, rows/columns are measured), `validate`, `results`, `adjust`, `plot-theme`, `methods` | Upload parsing + sample data, type detection/overrides/profile, role validation, formatting/option/tidy helpers, multiple-comparison helpers (`core-adjust.R`: `adjust_choices`, `adjust_method()`, `pairwise_table()`), plot theme, wording helpers for the methods text (`methods_and()`, `methods_alpha()`, ...). |
 | `ui-` | `components`, `icons`, `analysis-info` | Reusable HTML builders (`studio_card`, `var_chip`, `role_slot`, `stepper_ui`, `results_table`, `studio_toast`, `studio_icon`, ...). |
 
 ---
@@ -159,6 +159,7 @@ Where each piece is consumed:
 | `Analysis@run` | `mod_wizard_server::run_analysis()` inside a `tryCatch` |
 | `Analysis@script` | `project-script.R` (Export > View R code, shown in a dialog with a copy icon: `studio:code` message) |
 | `Analysis@info` | `analysis_info_button()` / `analysis_info_dialog()` (`ui-analysis-info.R`): (i) button + `<dialog>` in the wizard header; texts live in `analysis-info.R`; open/close in `studio.js` |
+| `Analysis@method_help` | `mod_wizard_server` (`output$method_help`, options step) -> `method_help_ui()` (`ui-analysis-info.R`) -> `r_doc_text()` |
 | `AnalysisResult` | `mod-wizard-results.R` (tabs, tables, plot renderers, CSV/PNG downloads, the copyable "Methods text" block from `@methods`) |
 
 ### Adding an analysis (`/add-analysis`)
@@ -266,6 +267,8 @@ flowchart LR
 | `AnalysisResult@methods` or `methods_*()` helpers in `core-methods.R` | each `methods_X()` in `analysis-X.R` (built from the fitted result and the options, so it must follow `calc-X`), `result_body_ui()` in `mod-wizard-results.R`, `.methods-text` in `results.css`, `test-methods.R` |
 | `AnalysisResult@pvalues` (filled by `run_tests`, `run_anova`; raw p-values, named by what they test) | `project-family.R` (chapter family), `mod-project-server.R` (`output$family`), `project-report.R` (`report_family`), `test-project-family.R`; a new analysis that tests hypotheses should fill it |
 | `core-adjust.R` (`adjust_choices`, `adjust_method()`, `pairwise_table()`) | `calc-tests.R` (`calc_test_multi`, Kruskal post-hoc), `calc-anova.R` (pairwise post-hoc), their `analysis-`/`script-`/`plot-` files and `test-calc.R` |
+| A method option or the R function an engine calls | the matching entry in `analysis-method-info.R` (`test-method-info.R` checks every choice) |
+| `Item@text` (note items, and the user's notes on an analysis) | `mod-wizard-ui/-server.R` (notes box), `item_comment()` in `mod-project-server.R`, `project-report.R`, `project-markdown.R` (`md_quote()`), `project-script.R`, `test-method-info.R` |
 | `core-results.R` helpers (`fmt_*`, `opt_*`, `tidy_*`, `with_seed`) | all `calc-*` and `analysis-*` (grep before editing) |
 | `core-plot-theme.R` (`studio_palette`, `local_studio_par`) | every `plot-*.R`, `test-plots.R` (checks `par()` is restored) |
 | `ui-components.R` / `ui-icons.R` | all `mod-*-ui.R`; a new icon name must exist in `studio_icon()` before an `Analysis@icon` uses it; matching CSS in `www/css/components.css` |
@@ -299,6 +302,7 @@ flowchart LR
 | `test-project-script.R` | Escaping helpers, assembled script; the generated script is run and its numbers compared with each engine | `project-script.R`, `script-*.R` |
 | `test-studio-project.R` | State/project behaviour: dataset -> project, overrides reset views | `studio-state.R`, `mod-project-*.R` |
 | `test-methods.R` | Wording helpers; every analysis returns methods text that names the options actually used; the wizard block appears only when there is text | `core-methods.R`, `analysis-*.R`, `mod-wizard-results.R` |
+| `test-method-info.R` | Method info entries and R help lookup, the wizard box, notes on results (wizard, project page, every export, save/load) | `analysis-method-info.R`, `core-rdocs.R`, `mod-wizard-*.R`, `project-*.R` |
 | `test-registry.R` | Registry satisfies the contract, bad ids/roles rejected, every analysis runs on sample data | `studio-contract.R`, `studio-registry.R`, `analysis-*.R` |
 | `test-calc.R` | Engines match direct base-R calls | `calc-*.R` |
 | `test-plots.R` | Every plot of every analysis draws and restores `par()` | `plot-*.R`, `core-plot-theme.R` |

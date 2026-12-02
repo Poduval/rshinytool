@@ -178,7 +178,8 @@ build_script <- function(project, cache = NULL, now = Sys.time()) {
       }
       analysis <- get_analysis(it@analysis_id)
       title <- if (nzchar(it@title)) it@title else if (is.null(analysis)) it@analysis_id else analysis@title
-      out <- c(out, "", sprintf("# ---- %d.%d %s", i, j, script_oneline(title)))
+      out <- c(out, "", sprintf("# ---- %d.%d %s", i, j, script_oneline(title)),
+               if (nzchar(trimws(it@text))) script_comment(paste("Note:", it@text)))
       res <- resolve_item(project, ch@id, it@id, cache, base = base)
       if (res$status != "ok") {
         out <- c(out, script_comment(paste("Not included, it could not be computed:",

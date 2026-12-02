@@ -31,7 +31,8 @@ analysis_visualisation <- function() {
     },
     run = run_visualisation,
     script = script_visualisation,
-    info = info_visualisation()
+    info = info_visualisation(),
+    method_help = method_help_visualisation
   )
 }
 

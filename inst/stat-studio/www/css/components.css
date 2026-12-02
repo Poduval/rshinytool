@@ -139,3 +139,15 @@ html[data-theme="dark"] .chip-glyph { background: rgba(255,255,255,.1); }
 .library-card .btn { margin-top: auto; align-self: flex-start; }
 .library-link { margin-top: 12px; }
 @media (max-width: 700px) { .library-filters { grid-template-columns: 1fr; } }
+
+/* "About this method" box on the options step */
+.method-entry + .method-entry { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+.method-entry p, .method-entry ul { margin: 0 0 8px; }
+.method-entry ul { padding-left: 20px; }
+.method-entry h4 { margin: 10px 0 4px; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.method-title { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; color: var(--accent); }
+.method-title h3 { margin: 0; font-size: 1.02rem; color: var(--text); }
+.method-doc { margin-top: 8px; }
+.method-doc summary { cursor: pointer; font-weight: 650; color: var(--text-2); }
+.method-doc pre { margin: 8px 0; max-height: 320px; overflow: auto; white-space: pre-wrap; font-size: .8rem; background: var(--surface-2); padding: 10px 12px; border-radius: var(--radius-sm); }
+.method-doc a { color: var(--accent); font-size: .85rem; }

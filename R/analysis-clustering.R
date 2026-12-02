@@ -23,7 +23,8 @@ analysis_clustering <- function() {
     },
     run = run_clustering,
     script = script_clustering,
-    info = info_clustering()
+    info = info_clustering(),
+    method_help = method_help_clustering
   )
 }
 

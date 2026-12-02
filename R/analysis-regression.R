@@ -24,7 +24,8 @@ analysis_regression <- function() {
     },
     run = run_regression,
     script = script_regression,
-    info = info_regression()
+    info = info_regression(),
+    method_help = method_help_regression
   )
 }
 

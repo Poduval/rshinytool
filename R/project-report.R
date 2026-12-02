@@ -91,10 +91,12 @@ report_item <- function(project, chapter, item, base, cache, counts) {
     Chapter = chapter@title, Analysis = title, Variables = roles_txt,
     Options = describe_opts(item@opts), stringsAsFactors = FALSE)))
   head <- tagList(h3(title), if (nzchar(roles_txt)) p(class = "vars", roles_txt))
+  comment <- if (nzchar(trimws(item@text))) tagList(
+    p(class = "caption", strong("Notes")), div(class = "user-note", trimws(item@text)))
   if (res$status != "ok") {
     return(tagList(head, div(class = "problem",
       strong("This item is not included: it could not be computed."),
-      tags$ul(lapply(res$problems, tags$li)))))
+      tags$ul(lapply(res$problems, tags$li))), comment))
   }
   r <- res$result
   if (length(r@methods)) {
@@ -116,7 +118,8 @@ report_item <- function(project, chapter, item, base, cache, counts) {
       tags$figure(
         tags$img(src = report_plot_uri(r@plots[[i]], r, item@popts), alt = names(r@plots)[i]),
         tags$figcaption(strong(sprintf("Figure %d.", counts$figure)), " ", names(r@plots)[i]))
-    }))
+    }),
+    comment)
 }
 
 report_chapter <- function(project, chapter, number, base, cache, counts) {

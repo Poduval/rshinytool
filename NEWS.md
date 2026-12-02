@@ -5,6 +5,15 @@ First release.
 `statStudio()` launches **STATS Studio**, a no-code, drag-and-drop statistical
 workbench built with 'shiny'. Everything runs locally in R.
 
+## Help and notes
+
+* The options step of every analysis has an "About this method" box for the
+  method selected: what it does, what to check, how to read the result, and
+  the help of the R functions used, read from the installed packages.
+* You can write notes on any analysis result, on the results step or on the
+  project page. They are printed with that analysis in the HTML report and the
+  Markdown, R Markdown and Quarto exports, and as comments in the R script.
+
 ## Projects
 
 * The landing page lists your projects and explains how the app works. Every

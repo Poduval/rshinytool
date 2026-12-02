@@ -48,6 +48,16 @@ mod_wizard_server <- function(id, analysis, state) {
     }
     popts <- reactive(collect("popt_"))
 
+    # "About this method": follows the selected options. Kept in a reactiveVal
+    # so the box (and any opened documentation) only redraws when it changes.
+    help_entries <- reactive(analysis@method_help(collect("opt_"), roles()))
+    help_shown <- reactiveVal(list())
+    observe({
+      entries <- help_entries()
+      if (!identical(entries, isolate(help_shown()))) help_shown(entries)
+    })
+    output$method_help <- renderUI(method_help_ui(help_shown()))
+
     # -- stepper -------------------------------------------------------------
     step <- reactiveVal(1L)
     run_state <- reactiveVal(list(status = "idle"))
@@ -72,6 +82,7 @@ mod_wizard_server <- function(id, analysis, state) {
       } else {
         cid <- state$rv$active
         p <- project_add_item(p, cid, do.call(Item, c(list("analysis", analysis@id), spec)))
+        updateTextAreaInput(session, "comment", value = "") # a new item has no notes
         ch <- project_get_chapter(p, cid)
         b <- list(chapter = cid, item = ch@items[[length(ch@items)]]@id)
         bound(b)
@@ -103,6 +114,7 @@ mod_wizard_server <- function(id, analysis, state) {
       session$sendCustomMessage("studio:set-roles", list(root = ns("root"), roles = item@roles))
       send_values("opt_", item@opts)
       send_values("popt_", item@popts)
+      updateTextAreaInput(session, "comment", value = item@text)
       res <- resolve_item(p, e$chapter, e$item, state$cache, base = state$rv$data)
       run_state(if (res$status == "ok") {
         list(status = "ok", result = res$result)
@@ -119,6 +131,15 @@ mod_wizard_server <- function(id, analysis, state) {
       b <- bound()
       if (item_exists(p, b) && !identical(project_get_item(p, b$chapter, b$item)@popts, popts_settled())) {
         state$update(function(old) project_update_item(old, b$chapter, b$item, popts = popts_settled()))
+      }
+    }, ignoreInit = TRUE)
+
+    # notes on the results are stored on the item as they are typed
+    observeEvent(input$comment, {
+      p <- state$rv$project
+      b <- bound()
+      if (item_exists(p, b) && !identical(project_get_item(p, b$chapter, b$item)@text, input$comment)) {
+        state$update(function(old) project_update_item(old, b$chapter, b$item, text = input$comment))
       }
     }, ignoreInit = TRUE)
 
@@ -143,6 +164,7 @@ mod_wizard_server <- function(id, analysis, state) {
     observeEvent(state$rv$reset, {
       run_state(list(status = "idle"))
       bound(NULL)
+      updateTextAreaInput(session, "comment", value = "")
       set_step(1L)
     }, ignoreInit = TRUE)
 

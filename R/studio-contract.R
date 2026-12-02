@@ -92,6 +92,9 @@ AnalysisResult <- new_class(
 #'   `assumptions`, `tips` (character vectors, one bullet or paragraph each)
 #'   and `references` (list of `list(label =, url =)`). Every field is
 #'   optional; an empty list hides the info button.
+#' @param method_help `function(opts, roles)` returning the entries of the
+#'   "About this method" box on the options step, for the method currently
+#'   selected (see analysis-method-info.R). An empty list shows no box.
 #' @noRd
 Analysis <- new_class(
   "Analysis",
@@ -105,17 +108,19 @@ Analysis <- new_class(
     plot_options_ui = class_function,
     run = class_function,
     script = class_function,
-    info = class_list
+    info = class_list,
+    method_help = class_function
   ),
   constructor = function(id, title, description, icon = "chart", roles,
                          options_ui = function(opt) NULL,
                          plot_options_ui = function(popt) NULL, run,
                          script = function(df, name, id, roles, opts) NULL,
-                         info = list()) {
+                         info = list(),
+                         method_help = function(opts, roles) list()) {
     new_object(S7_object(), id = id, title = title, description = description,
                icon = icon, roles = roles, options_ui = options_ui,
                plot_options_ui = plot_options_ui, run = run, script = script,
-               info = info)
+               info = info, method_help = method_help)
   },
   validator = function(self) {
     if (length(self@id) != 1L || !grepl("^[a-z][a-z0-9-]*$", self@id)) {

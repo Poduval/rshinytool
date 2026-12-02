@@ -45,3 +45,29 @@ analysis_info_dialog <- function(analysis, id) {
             tags$li(tags$a(href = r$url, target = "_blank", rel = "noopener noreferrer", r$label))
           })))))
 }
+
+#' The "About this method" box of the options step.
+#' @param entries What `Analysis@method_help` returned.
+#' @return `NULL` when there is nothing to show.
+#' @noRd
+method_help_ui <- function(entries) {
+  if (!length(entries)) return(NULL)
+  doc <- function(f) {
+    text <- r_doc_text(f[[2]], f[[1]])
+    link <- .r_help(f[[2]], f[[1]])
+    tags$details(class = "method-doc",
+      tags$summary(sprintf("R documentation: %s() from the %s package", f[[2]], f[[1]])),
+      if (is.null(text)) p(class = "muted", "The help for this function is not installed.")
+      else tags$pre(text),
+      tags$a(href = link$url, target = "_blank", rel = "noopener noreferrer", "Full help page online"))
+  }
+  studio_card(class = "method-help",
+    lapply(entries, function(e) {
+      div(class = "method-entry",
+        div(class = "method-title", studio_icon("info", 18), h3(e$title)),
+        p(e$about),
+        h4("Check before relying on it"), tags$ul(lapply(e$check, tags$li)),
+        h4("Reading the result"), p(e$read),
+        lapply(e$functions, doc))
+    }))
+}

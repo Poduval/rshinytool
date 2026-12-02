@@ -31,7 +31,8 @@ analysis_anova <- function() {
     },
     run = run_anova,
     script = script_anova,
-    info = info_anova()
+    info = info_anova(),
+    method_help = method_help_anova
   )
 }
 

@@ -58,3 +58,8 @@ body.has-selection .role-slot.is-compatible .slot-drop { background: var(--accen
   .canvas { padding: 20px 14px 32px; }
   .step-label { display: none; }
 }
+
+/* Notes on the results: only once there are results */
+.step-panel .comment-card { max-width: none; }
+.step-panel:not(:has(.results)) .comment-card { display: none; }
+.comment-card .form-group { margin: 0 0 8px; }

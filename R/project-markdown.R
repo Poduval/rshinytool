@@ -9,6 +9,14 @@ md_formats <- c(md = "md", rmd = "Rmd", qmd = "qmd")
 
 md_esc <- function(x) gsub("\\|", "\\\\|", gsub("[\r\n]+", " ", as.character(x)))
 
+# The user's own text as a block quote; their Markdown is kept. In R Markdown
+# and Quarto, backticks are written as entities so that text (which may come
+# from someone else's project file) is never run as code when knitted.
+md_quote <- function(text, format = "md") {
+  if (format != "md") text <- gsub("`", "&#96;", text, fixed = TRUE)
+  paste0("> ", gsub("\r\n|\r|\n", "\n> ", trimws(text)))
+}
+
 md_table <- function(df, max_rows = 200L) {
   shown <- utils::head(df, max_rows)
   num <- vapply(shown, is.numeric, logical(1))
@@ -68,7 +76,7 @@ build_markdown <- function(project, fig_dir, format = "md", cache = NULL, now = 
     for (j in seq_along(ch@items)) {
       it <- ch@items[[j]]
       if (it@type == "note") {
-        out <- c(out, paste0("> ", gsub("\n", "\n> ", it@text)), "")
+        out <- c(out, md_quote(it@text, format), "")
         next
       }
       analysis <- get_analysis(it@analysis_id)
@@ -77,9 +85,10 @@ build_markdown <- function(project, fig_dir, format = "md", cache = NULL, now = 
       out <- c(out, paste("###", md_esc(title)), "",
                if (nzchar(roles_txt)) c(paste0("*", md_esc(roles_txt), "*"), ""))
       res <- resolve_item(project, ch@id, it@id, cache, base = base)
+      comment <- if (nzchar(trimws(it@text))) c("**Notes**", "", md_quote(it@text, format), "")
       if (res$status != "ok") {
         out <- c(out, "**This item is not included: it could not be computed.**", "",
-                 paste("-", md_esc(res$problems)), "")
+                 paste("-", md_esc(res$problems)), "", comment)
         next
       }
       r <- res$result
@@ -102,6 +111,7 @@ build_markdown <- function(project, fig_dir, format = "md", cache = NULL, now = 
         out <- c(out, sprintf("![Figure %d. %s](figures/%s)", nfig, md_esc(names(r@plots)[k]), fname),
                  "", sprintf("*Figure %d.* %s", nfig, md_esc(names(r@plots)[k])), "")
       }
+      out <- c(out, comment)
     }
     rows <- fam[!vapply(fam, is.null, logical(1))]
     if (length(rows) && nrow(f <- do.call(rbind, rows)) >= 2L) {
