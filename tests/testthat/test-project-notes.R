@@ -193,3 +193,26 @@ test_that("the router needs a project before showing the report preview", {
     expect_equal(state$rv$view, "report")
   })
 })
+
+test_that("a linked image becomes one link, not two nested ones", {
+  html <- note_html("[![badge](https://x.org/a.png)](https://y.org)")
+  expect_match(html, '<a href="https://y.org">badge</a>', fixed = TRUE)
+  expect_no_match(html, "a.png", fixed = TRUE)
+})
+
+test_that("names from the data cannot run code or add HTML in the text exports", {
+  bad <- "`r 1+1` <b>x</b> {{< env HOME >}}"
+  df <- datasets::iris
+  names(df)[1] <- bad
+  p <- project_add_chapter(Project(df, name = "a \\ \"b\"", data_name = bad), "c")
+  p <- project_add_item(p, p@chapters[[1]]@id,
+                        Item("analysis", "descriptives", roles = list(vars = bad)))
+  for (format in c("md", "rmd", "qmd")) {
+    out <- build_markdown(p, withr::local_tempdir(), format)
+    expect_no_match(out, "<b>", fixed = TRUE)
+    if (format == "md") next
+    expect_no_match(out, "`", fixed = TRUE)
+    expect_no_match(out, "{{<", fixed = TRUE)
+    expect_match(out, 'title: "a \\\\ \\"b\\""', fixed = TRUE)
+  }
+})

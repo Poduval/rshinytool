@@ -10,6 +10,10 @@
 * The project file format is now version 3. Older files still open; version 3
   files need this version of the package or later.
 * New dependency: 'commonmark' (already required by 'shiny').
+* Fixed: column names, data set names and other values could carry R code or raw
+  HTML into the Markdown, R Markdown and Quarto exports.
+* Fixed: a backslash in the project name broke the R Markdown and Quarto header.
+* Fixed: a linked image in a note gave a link nested inside a link.
 
 # statstudio 0.1.0
 

@@ -20,6 +20,8 @@ note_html <- function(text) {
   text <- gsub("<", .note_lt, text, fixed = TRUE)
   html <- commonmark::markdown_html(text, hardbreaks = TRUE, extensions = TRUE)
   Encoding(html) <- "UTF-8"
+  # an image that is already a link keeps that link only (links cannot nest)
+  html <- gsub("(<a href=[^>]*>)<img src=\"[^\"]*\" alt=\"([^\"]*)\"[^>]*/></a>", "\\1\\2</a>", html)
   html <- gsub("<img src=\"([^\"]*)\" alt=\"([^\"]*)\"[^>]*/>", "<a href=\"\\1\">\\2</a>", html)
   # every href the parser did not get from an allowed scheme is dropped
   html <- gsub("href=\"(?!(?i:https?:|mailto:|#))[^\"]*\"", "href=\"#\"", html, perl = TRUE)

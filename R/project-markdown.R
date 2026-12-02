@@ -38,10 +38,22 @@ md_table <- function(df, max_rows = 200L) {
     "")
 }
 
+# Names and values from the data or a project file reach the text through
+# titles, tables and conclusions, not only through the user's notes, so the
+# finished document is made safe as a whole: no raw HTML and, for R Markdown
+# and Quarto, no inline code or shortcodes. It has no code of its own to keep.
+md_neutralise <- function(text, format) {
+  text <- gsub("<(?=[A-Za-z/!?])", "&lt;", text, perl = TRUE)
+  if (format == "md") return(text)
+  text <- gsub("{{<", "{{&lt;", text, fixed = TRUE)
+  gsub("`", "&#96;", text, fixed = TRUE)
+}
+
 md_yaml <- function(project, format, now) {
   title <- gsub("[\r\n]+", " ", project@name)
   # backticks would be run as inline R code when an Rmd/qmd title is knitted
   if (format != "md") title <- gsub("`", "'", title, fixed = TRUE)
+  title <- gsub("\\", "\\\\", title, fixed = TRUE)   # before the quotes add their own
   title <- gsub("\"", "\\\\\"", title)
   date <- format(now, "%Y-%m-%d")
   switch(format,
@@ -154,7 +166,7 @@ build_markdown <- function(project, fig_dir, format = "md", cache = NULL, now = 
            sprintf("R Core Team (%s). R: A language and environment for statistical computing. R Foundation for Statistical Computing, Vienna, Austria. https://www.R-project.org/", R.version$year), "",
            "---", "",
            "*Created with STATS Studio. Tables and figures reflect the project at the time of export. Results are static; use \"View R code\" in the app for a script that recomputes them.*", "")
-  paste0(paste(out, collapse = "\n"), "\n")
+  md_neutralise(paste0(paste(out, collapse = "\n"), "\n"), format)
 }
 
 #' Write `<name>.<ext>` and `figures/` into `dir`; returns the document name.
