@@ -17,6 +17,7 @@ Depends:
     R (>= 4.1.0)
 Imports:
     S7 (>= 0.2.0),
+    commonmark (>= 1.7),
     graphics,
     grDevices,
     jsonlite,

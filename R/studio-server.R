@@ -9,6 +9,7 @@ studio_server <- function(input, output, session) {
   mod_data_overview_server("overview", state)
   mod_hub_server("hub", state)
   mod_project_server("project", state)
+  mod_report_server("report", state)
   # lapply (not a for loop) so each module captures its own analysis
   lapply(analysis_registry(), function(a) mod_wizard_server(paste0("wiz_", a@id), a, state))
 

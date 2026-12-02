@@ -44,7 +44,6 @@
 .item-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .item-title { display: flex; align-items: center; gap: 12px; }
 .item-title h2 { font-size: 1.15rem; }
-.note-text { white-space: pre-wrap; color: var(--text-2); }
 .item-card.is-note { background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 25%, transparent); }
 .note-card textarea { width: 100%; }
 
@@ -64,6 +63,7 @@
   font: inherit; color: var(--text); background: var(--surface); padding: 8px 10px; resize: vertical;
   border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
 }
+.note-editor input { font: inherit; width: 100%; color: var(--text); background: var(--surface); padding: 6px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); }
 .note-editor textarea:focus, .note-card textarea:focus, .comment-card textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .note-card .form-group, .note-editor .form-group { margin: 0 0 8px; }
 .move-menu { position: relative; }
@@ -156,4 +156,4 @@ button.dataset-chip:hover { border-color: var(--accent); }
 /* Notes under an analysis */
 .item-comment { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; border-top: 1px solid var(--border); padding-top: 12px; }
 .item-comment h3 { margin: 0; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
-.item-comment .note-text { margin: 0; }
+.item-comment .note-md { align-self: stretch; }

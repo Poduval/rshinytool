@@ -130,6 +130,6 @@ studio_state <- function() {
 #' Views the router accepts.
 #' @noRd
 studio_views <- function() {
-  c("landing", "new", "datasets", "overview", "project", "hub",
+  c("landing", "new", "datasets", "overview", "project", "report", "hub",
     paste0("wiz-", vapply(analysis_registry(), function(a) a@id, character(1))))
 }

@@ -11,7 +11,8 @@
 # NA is JSON null; NaN and +/-Inf (not valid JSON) go in a `special` field.
 
 .project_format <- "statstudio-project"
-.project_schema_version <- 2L   # 2: data preparation `steps` (version 1 files still load)
+# 2: data preparation `steps`; 3: report `intro` and `closing`. Older files still load.
+.project_schema_version <- 3L
 
 # ---- values -------------------------------------------------------------
 
@@ -114,7 +115,7 @@ project_to_list <- function(project) {
   }
   list(
     format = .project_format,
-    schema_version = project@schema_version,
+    schema_version = .project_schema_version,
     saved_by = tryCatch(as.character(utils::packageVersion(utils::packageName())),
                         error = function(e) NA_character_),
     saved_at = format(Sys.time(), "%Y-%m-%dT%H:%M:%S%z"),
@@ -124,6 +125,7 @@ project_to_list <- function(project) {
     steps = lapply(project@steps, function(s) {
       list(type = I(s@type), output = I(s@output), params = encode_value(s@params))
     }),
+    intro = I(project@intro), closing = I(project@closing),
     data = encode_data(project@data),
     chapters = lapply(project@chapters, chapter_out)
   )
@@ -157,8 +159,10 @@ project_from_list <- function(x) {
     PrepStep(chr_field(s$type), chr_field(s$output), decode_value(s$params) %||% list())
   })
   project@chapters <- chapters
+  project@intro <- chr_field(x$intro %||% "")
+  project@closing <- chr_field(x$closing %||% "")
   project@counter <- as.integer(x$counter)
-  project@schema_version <- as.integer(x$schema_version)
+  project@schema_version <- .project_schema_version
   project
 }
 

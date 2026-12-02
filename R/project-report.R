@@ -4,41 +4,52 @@
 # tables and figures, ending with a methods and reproducibility appendix.
 # Items are resolved like in the app (resolve_item()), so a report always shows
 # what the project currently computes. No raw data rows are included.
+# The report is built as a list of blocks (report_blocks()): the export joins
+# them, the preview (mod-report-*) puts edit controls on the user's own ones.
 
+# Every rule is scoped to `.report`, so the same CSS styles the exported file
+# and the preview inside the app (mod-report-ui.R).
 .report_css <- "
-:root { --text:#0b1f33; --muted:#64748b; --line:#d5e4f1; --soft:#eaf2f9; --accent:#2a5c85; }
-* { box-sizing: border-box; }
-body { margin: 0; background: #fff; color: var(--text); font: 15px/1.55 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-main { max-width: 860px; margin: 0 auto; padding: 40px 24px 80px; }
-h1 { font-size: 2rem; margin: 0 0 4px; letter-spacing: -.02em; }
-h2 { font-size: 1.45rem; margin: 2.2em 0 .3em; padding-bottom: .25em; border-bottom: 2px solid var(--line); }
-h3 { font-size: 1.15rem; margin: 1.8em 0 .2em; }
-.meta { color: var(--muted); margin: 0 0 1.2em; }
-.toc { background: var(--soft); border-radius: 10px; padding: 12px 18px 12px 36px; }
-.toc a { color: var(--accent); text-decoration: none; }
-.subset { color: var(--muted); font-size: .92rem; margin: 0 0 .8em; }
-.vars { color: var(--muted); font-size: .88rem; margin: 0 0 .6em; }
-.conclusion { background: #e4eff8; border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 6px; margin: .6em 0; }
-.note-line { background: #fef6e4; border-left: 4px solid #b45309; padding: 8px 14px; border-radius: 6px; margin: .5em 0; font-size: .92rem; }
-.problem { background: #fdecec; border-left: 4px solid #dc2626; padding: 8px 14px; border-radius: 6px; margin: .8em 0; }
-.problem ul { margin: .3em 0 0; padding-left: 1.2em; }
-.user-note { background: #fff8e6; border: 1px solid #f3dca0; padding: 10px 14px; border-radius: 6px; margin: 1em 0; white-space: pre-wrap; }
-.caption { font-size: .9rem; margin: 1.1em 0 .3em; }
-.table-wrap { overflow-x: auto; }
-.data-table { border-collapse: collapse; width: 100%; font-size: .88rem; font-variant-numeric: tabular-nums; }
-.data-table th { text-align: left; border-top: 2px solid var(--text); border-bottom: 1px solid var(--text); padding: 5px 10px; white-space: nowrap; }
-.data-table td { padding: 4px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
-.data-table tr:last-child td { border-bottom: 2px solid var(--text); }
-.data-table .num { text-align: right; }
-.table-note { color: var(--muted); font-size: .8rem; }
-.spec td { white-space: normal; vertical-align: top; }
-figure { margin: 1.2em 0; page-break-inside: avoid; }
-figure img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
-figcaption { font-size: .9rem; margin-top: .3em; }
-dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 18px; }
-dt { color: var(--muted); } dd { margin: 0; }
-footer { margin-top: 3em; color: var(--muted); font-size: .8rem; border-top: 1px solid var(--line); padding-top: .8em; }
-@media print { main { max-width: none; padding: 0; } h2 { page-break-after: avoid; } .toc a { color: inherit; } }
+.report { --text:#0b1f33; --muted:#64748b; --line:#d5e4f1; --soft:#eaf2f9; --accent:#2a5c85; }
+.report { color: var(--text); background: #fff; font: 15px/1.55 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 860px; margin: 0 auto; padding: 40px 24px 80px; }
+.report * { box-sizing: border-box; }
+.report h1 { font-size: 2rem; margin: 0 0 4px; letter-spacing: -.02em; }
+.report h2 { font-size: 1.45rem; margin: 2.2em 0 .3em; padding-bottom: .25em; border-bottom: 2px solid var(--line); }
+.report h3 { font-size: 1.15rem; margin: 1.8em 0 .2em; }
+.report .meta { color: var(--muted); margin: 0 0 1.2em; }
+.report .toc { background: var(--soft); border-radius: 10px; padding: 12px 18px 12px 36px; }
+.report .toc a { color: var(--accent); text-decoration: none; }
+.report .subset { color: var(--muted); font-size: .92rem; margin: 0 0 .8em; }
+.report .vars { color: var(--muted); font-size: .88rem; margin: 0 0 .6em; }
+.report .conclusion { background: #e4eff8; border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 6px; margin: .6em 0; }
+.report .note-line { background: #fef6e4; border-left: 4px solid #b45309; padding: 8px 14px; border-radius: 6px; margin: .5em 0; font-size: .92rem; }
+.report .problem { background: #fdecec; border-left: 4px solid #dc2626; padding: 8px 14px; border-radius: 6px; margin: .8em 0; }
+.report .problem ul { margin: .3em 0 0; padding-left: 1.2em; }
+.report .user-note { background: #fff8e6; border: 1px solid #f3dca0; padding: 10px 14px; border-radius: 6px; margin: 1em 0; }
+.report .caption { font-size: .9rem; margin: 1.1em 0 .3em; }
+.report .table-wrap { overflow-x: auto; }
+.report .data-table { border-collapse: collapse; width: 100%; font-size: .88rem; font-variant-numeric: tabular-nums; }
+.report .data-table th { text-align: left; border-top: 2px solid var(--text); border-bottom: 1px solid var(--text); padding: 5px 10px; white-space: nowrap; }
+.report .data-table td { padding: 4px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.report .data-table tr:last-child td { border-bottom: 2px solid var(--text); }
+.report .data-table .num { text-align: right; }
+.report .table-note { color: var(--muted); font-size: .8rem; }
+.report .spec td { white-space: normal; vertical-align: top; }
+.report figure { margin: 1.2em 0; page-break-inside: avoid; }
+.report figure img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+.report figcaption { font-size: .9rem; margin-top: .3em; }
+.report dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 18px; }
+.report dt { color: var(--muted); } .report dd { margin: 0; }
+.report footer { margin-top: 3em; color: var(--muted); font-size: .8rem; border-top: 1px solid var(--line); padding-top: .8em; }
+.report .user-note > :first-child { margin-top: 0; } .report .user-note > :last-child { margin-bottom: 0; }
+.report .user-note table { border-collapse: collapse; } .report .user-note th, .report .user-note td { border: 1px solid var(--line); padding: 3px 8px; }
+.report .user-note pre { overflow-x: auto; }
+"
+
+# Rules for the exported page only.
+.report_page_css <- "
+body { margin: 0; background: #fff; }
+@media print { .report { max-width: none; padding: 0; } .report h2 { page-break-after: avoid; } .report .toc a { color: inherit; } }
 "
 
 # data: URI of one plot drawn to a PNG (a message is drawn if the plot fails).
@@ -50,12 +61,17 @@ report_plot_png <- function(fn, res, popts, file) {
   invisible(file)
 }
 
-report_plot_uri <- function(fn, res, popts) {
+report_plot_uri <- function(fn, res, popts, cache = NULL, key = NULL) {
+  if (!is.null(cache) && !is.null(key) && exists(key, envir = cache, inherits = FALSE)) {
+    return(get(key, envir = cache, inherits = FALSE))
+  }
   f <- tempfile(fileext = ".png")
   on.exit(unlink(f), add = TRUE)
   report_plot_png(fn, res, popts, f)
-  paste0("data:image/png;base64,",
-         gsub("[\r\n]", "", jsonlite::base64_enc(readBin(f, "raw", file.size(f)))))
+  uri <- paste0("data:image/png;base64,",
+                gsub("[\r\n]", "", jsonlite::base64_enc(readBin(f, "raw", file.size(f)))))
+  if (!is.null(cache) && !is.null(key)) assign(key, uri, envir = cache)
+  uri
 }
 
 # "Response: len; Factors: supp, dose" from an item's roles.
@@ -77,8 +93,13 @@ describe_opts <- function(opts) {
   paste(txt[!is.na(txt)], collapse = ", ")
 }
 
+# The user's Markdown in its box.
+report_note <- function(text) div(class = "user-note", HTML(note_html(text)))
+
 report_item <- function(project, chapter, item, base, cache, counts) {
-  if (item@type == "note") return(div(class = "user-note", item@text))
+  if (item@type == "note") {
+    return(tagList(if (nzchar(item@title)) h3(item@title), report_note(item@text)))
+  }
   analysis <- get_analysis(item@analysis_id)
   title <- if (nzchar(item@title)) item@title else if (is.null(analysis)) item@analysis_id else analysis@title
   res <- resolve_item(project, chapter@id, item@id, cache, base = base)
@@ -92,7 +113,7 @@ report_item <- function(project, chapter, item, base, cache, counts) {
     Options = describe_opts(item@opts), stringsAsFactors = FALSE)))
   head <- tagList(h3(title), if (nzchar(roles_txt)) p(class = "vars", roles_txt))
   comment <- if (nzchar(trimws(item@text))) tagList(
-    p(class = "caption", strong("Notes")), div(class = "user-note", trimws(item@text)))
+    p(class = "caption", strong("Notes")), report_note(trimws(item@text)))
   if (res$status != "ok") {
     return(tagList(head, div(class = "problem",
       strong("This item is not included: it could not be computed."),
@@ -115,11 +136,24 @@ report_item <- function(project, chapter, item, base, cache, counts) {
     }),
     lapply(seq_along(r@plots), function(i) {
       counts$figure <- counts$figure + 1L
+      png_key <- if (!is.null(cache)) paste("png", res$key, hash_object(item@popts), i, sep = "|")
       tags$figure(
-        tags$img(src = report_plot_uri(r@plots[[i]], r, item@popts), alt = names(r@plots)[i]),
+        tags$img(src = report_plot_uri(r@plots[[i]], r, item@popts, cache, png_key),
+                 alt = names(r@plots)[i]),
         tags$figcaption(strong(sprintf("Figure %d.", counts$figure)), " ", names(r@plots)[i]))
     }),
     comment)
+}
+
+# One piece of the report. `kind` says what it is; the ids say which part of
+# the project it shows.
+report_block <- function(kind, content, chapter_id = NULL, item_id = NULL) {
+  list(kind = kind, content = content, chapter_id = chapter_id, item_id = item_id)
+}
+
+# Introduction or closing remarks; no content when empty.
+report_text_section <- function(kind, heading, text) {
+  report_block(kind, if (nzchar(trimws(text))) tagList(h2(heading), report_note(text)))
 }
 
 report_chapter <- function(project, chapter, number, base, cache, counts) {
@@ -139,13 +173,17 @@ report_chapter <- function(project, chapter, number, base, cache, counts) {
   counts$family <- list()
   items <- lapply(seq_along(chapter@items), function(i) {
     counts$item_pos <- i
-    report_item(project, chapter, chapter@items[[i]], base, cache, counts)
+    item <- chapter@items[[i]]
+    report_block(item@type, report_item(project, chapter, item, base, cache, counts),
+                 chapter@id, item@id)
   })
-  tagList(
+  family <- report_family(counts$family)
+  head <- tagList(
     h2(id = paste0("ch-", chapter@id), sprintf("%d. %s", number, chapter@title)),
     p(class = "subset", subset_txt),
-    if (!length(chapter@items)) p(class = "meta", "This chapter has no items."),
-    items, report_family(counts$family))
+    if (!length(chapter@items)) p(class = "meta", "This chapter has no items."))
+  c(list(report_block("chapter", head, chapter@id)), items,
+    if (!is.null(family)) list(report_block("family", family, chapter@id)))
 }
 
 # Multiple-testing section of a chapter (Holm across all its p-values).
@@ -162,15 +200,17 @@ report_family <- function(rows) {
     results_table(family_display(adj), max_rows = 500L))
 }
 
-#' Build the HTML report of a project.
+#' The report of a project as an ordered list of blocks.
 #'
 #' @param project A `Project`.
 #' @param cache Optional result cache (see `new_result_cache()`) to reuse
-#'   results already computed in the app.
+#'   results and drawn figures.
 #' @param now Time stamp shown in the report.
-#' @return One string: a complete, self-contained HTML document.
+#' @return List of blocks (see `report_block()`), of kind "title", "intro",
+#'   "chapter", "note", "analysis", "family", "closing" and "appendix". The
+#'   intro and closing blocks are present even when empty (`content` is NULL).
 #' @noRd
-build_report <- function(project, cache = NULL, now = Sys.time()) {
+report_blocks <- function(project, cache = NULL, now = Sys.time()) {
   base <- project_data(project)
   counts <- new.env(parent = emptyenv())
   counts$table <- 0L
@@ -181,9 +221,9 @@ build_report <- function(project, cache = NULL, now = Sys.time()) {
   counts$family <- list()
   counts$item_pos <- 0L
 
-  chapters <- lapply(seq_along(project@chapters), function(i) {
+  chapters <- unlist(lapply(seq_along(project@chapters), function(i) {
     report_chapter(project, project@chapters[[i]], i, base, cache, counts)
-  })
+  }), recursive = FALSE)
 
   version <- tryCatch(as.character(utils::packageVersion(utils::packageName())),
                       error = function(e) "unknown")
@@ -221,22 +261,35 @@ build_report <- function(project, cache = NULL, now = Sys.time()) {
               R.version$year)),
     if (!is.null(specs)) tagList(h3("Analysis specifications"), results_table(specs, max_rows = 500L, class = "spec")))
 
-  # <head> is assembled by hand: as.character() on a tag drops tags$head()
-  head_html <- as.character(tagList(
-    tags$meta(charset = "utf-8"),
-    tags$meta(name = "viewport", content = "width=device-width, initial-scale=1"),
-    tags$title(project@name), tags$style(HTML(.report_css))))
-  body <- tags$body(tags$main(
+  title <- tagList(
     h1(project@name),
     p(class = "meta", sprintf("Data: %s \u00b7 %s rows \u00d7 %d columns \u00b7 Generated %s",
                               project@data_name, format(nrow(base), big.mark = ","), ncol(base),
                               format(now, "%Y-%m-%d %H:%M"))),
     if (length(project@chapters)) tags$ol(class = "toc",
       lapply(project@chapters, function(ch) tags$li(tags$a(href = paste0("#ch-", ch@id), ch@title)))),
-    if (!length(project@chapters)) p("This project has no chapters yet."),
+    if (!length(project@chapters)) p("This project has no chapters yet."))
+  footer <- tags$footer("Created with STATS Studio. Tables and figures reflect the project at the time of export.")
+  c(list(report_block("title", title),
+         report_text_section("intro", "Introduction", project@intro)),
     chapters,
-    appendix,
-    tags$footer("Created with STATS Studio. Tables and figures reflect the project at the time of export.")))
+    list(report_text_section("closing", "Closing remarks", project@closing),
+         report_block("appendix", tagList(appendix, footer))))
+}
+
+#' Build the HTML report of a project.
+#'
+#' @inheritParams report_blocks
+#' @return One string: a complete, self-contained HTML document.
+#' @noRd
+build_report <- function(project, cache = NULL, now = Sys.time()) {
+  blocks <- report_blocks(project, cache, now)
+  # <head> is assembled by hand: as.character() on a tag drops tags$head()
+  head_html <- as.character(tagList(
+    tags$meta(charset = "utf-8"),
+    tags$meta(name = "viewport", content = "width=device-width, initial-scale=1"),
+    tags$title(project@name), tags$style(HTML(paste0(.report_page_css, .report_css)))))
+  body <- tags$body(tags$main(class = "report", lapply(blocks, function(b) b$content)))
   paste0("<!doctype html>\n<html lang=\"en\"><head>", head_html, "</head>\n",
          as.character(body), "\n</html>\n")
 }

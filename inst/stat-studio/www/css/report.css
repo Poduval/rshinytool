@@ -1,0 +1,48 @@
+/* Report preview: a white sheet styled by the report's own CSS (R/project-report.R),
+   plus the edit controls. The sheet stays light in dark mode, like the export. */
+.report-paper {
+  --surface: #ffffff; --surface-2: #eaf2f9; --border: #d5e4f1; --border-strong: #b9d0e4;
+  --text: #0b1f33; --text-2: #3c5166; --muted: #5a6f84; --accent: #2a5c85; --accent-soft: #e4eff8;
+  --accent-contrast: #ffffff;
+}
+.report-paper .report { width: 100%; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.report-paper .report h1, .report-paper .report h2, .report-paper .report h3 { color: var(--text); }
+/* app table styles that must not reach the sheet */
+.report-paper .report .data-table th { position: static; background: none; color: var(--text); text-transform: none; letter-spacing: 0; font-size: inherit; }
+.report-paper .report .data-table tbody tr:hover { background: none; }
+
+.rblock { position: relative; display: flow-root; border-radius: 6px; }
+.rblock:not(.is-locked):hover { box-shadow: 0 0 0 1px var(--border-strong); }
+.rtools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; margin-top: 18px; padding: 4px 0 0; }
+/* the controls belong to the heading under them, so keep the two together */
+.report-paper .report .rtools + h1, .report-paper .report .rtools + h2, .report-paper .report .rtools + h3 { margin-top: 4px; }
+.rblock-title > .rtools { margin-top: 0; }
+.rtool {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 28px; padding: 3px 10px;
+  border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--accent);
+  font-size: .78rem; font-weight: 650; cursor: pointer;
+}
+.rtool:hover { background: var(--accent-soft); border-color: var(--accent); }
+.rtool-icon { width: 28px; padding: 0; }
+.rtool[disabled] { opacity: .35; cursor: default; }
+.rlocked { text-align: right; font-size: .75rem; color: var(--muted); padding-top: 4px; }
+
+.redit { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; padding: 14px; border: 1px solid var(--accent); border-radius: var(--radius-sm); background: var(--surface-2); }
+.redit .form-group, .redit .shiny-input-container { margin: 0; width: 100%; }
+.redit label { display: block; margin-bottom: 4px; font-size: .82rem; font-weight: 700; color: var(--text-2); }
+.redit input, .redit textarea {
+  width: 100%; font: inherit; color: var(--text); background: var(--surface); padding: 8px 10px;
+  border: 1px solid var(--border-strong); border-radius: var(--radius-sm); resize: vertical;
+}
+.redit input:focus, .redit textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.redit-hint { margin: 0; font-size: .78rem; color: var(--muted); }
+.redit-actions { display: flex; gap: 8px; }
+
+/* Markdown notes on the project page */
+.note-md { color: var(--text-2); overflow-x: auto; }
+.note-md > :first-child { margin-top: 0; }
+.note-md > :last-child { margin-bottom: 0; }
+.note-md p, .note-md ul, .note-md ol, .note-md pre, .note-md table, .note-md blockquote { margin: 0 0 8px; }
+.note-md ul, .note-md ol { padding-left: 1.4em; }
+.note-md table { border-collapse: collapse; }
+.note-md th, .note-md td { border: 1px solid var(--border); padding: 3px 8px; }

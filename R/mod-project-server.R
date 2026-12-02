@@ -108,6 +108,7 @@ mod_project_server <- function(id, state) {
     output$chapter_head <- renderUI({
       cid <- state$active()
       req(cid)
+      state$rv$view   # the title may have been changed in the report preview
       ch <- isolate(project_get_chapter(state$project(), cid))
       textInput(ns("chapter_title"), NULL, value = ch@title, width = "100%")
     })
@@ -293,7 +294,11 @@ mod_project_server <- function(id, state) {
         studio_toast(session, "A note cannot be empty. Remove it instead.", "warn")
         return()
       }
-      edit_chapter(function(p, cid) project_update_item(p, cid, iid, text = text))
+      heading <- input$note_edit_title
+      edit_chapter(function(p, cid) {
+        if (is.null(heading)) return(project_update_item(p, cid, iid, text = text))
+        project_update_item(p, cid, iid, title = trimws(heading), text = text)
+      })
       editing(NULL)
     })
     observeEvent(input$item_edit, {
@@ -329,7 +334,7 @@ item_card <- function(item, res, ns, pos = 1L, n = 1L, editing = FALSE, other_ch
     if (is.null(analysis)) item@analysis_id else analysis@title
   body <- switch(res$status,
     ok = result_body_ui(res$result, ns, prefix = paste0(item@id, "_")),
-    note = if (editing) note_editor(item, ns) else p(class = "note-text", item@text),
+    note = if (editing) note_editor(item, ns) else note_view(item@text),
     incomplete = , filter_error = , empty = , error = div(class = "callout callout-warn", studio_icon("alert", 18),
       div(strong(if (res$status == "error") "This analysis could not be run." else "This item needs attention."),
           tags$ul(lapply(res$problems, tags$li)))))
@@ -365,8 +370,12 @@ item_card <- function(item, res, ns, pos = 1L, n = 1L, editing = FALSE, other_ch
     if (!is_note) item_comment(item, ns, editing))
 }
 
+# The user's Markdown, as it appears in the report.
+note_view <- function(text) div(class = "note-md", HTML(note_html(text)))
+
 note_editor <- function(item, ns, label = NULL) {
   div(class = "note-editor",
+    textInput(ns("note_edit_title"), "Heading (optional)", value = item@title, width = "100%"),
     textAreaInput(ns("note_edit_text"), label, value = item@text, rows = 4, width = "100%"),
     div(class = "item-actions",
       actionButton(ns("note_save"), "Save note", class = "btn btn-primary btn-sm"),
@@ -380,6 +389,6 @@ item_comment <- function(item, ns, editing = FALSE) {
   button <- tags$button(type = "button", class = "btn btn-secondary btn-sm", `data-set-input` = ns("note_edit"),
                         `data-value` = item@id, if (has) "Edit notes" else "Add notes")
   div(class = if (has) "item-comment" else "item-comment is-empty",
-    if (has) tagList(h3("Your notes"), p(class = "note-text", item@text)),
+    if (has) tagList(h3("Your notes"), note_view(item@text)),
     button)
 }

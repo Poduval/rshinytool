@@ -1,3 +1,16 @@
+# statstudio (development version)
+
+* **Report preview**: see the report in the app before exporting it
+  (Project > Preview report). Your own text can be edited there: project title,
+  introduction, closing remarks, chapter titles, headings and notes. Everything
+  R computes (conclusions, tables, figures, methods text) is locked.
+* Notes are Markdown, can be given a heading, and can be inserted anywhere in a
+  chapter. The report can have an introduction and closing remarks. Raw HTML in
+  a note is shown as text.
+* The project file format is now version 3. Older files still open; version 3
+  files need this version of the package or later.
+* New dependency: 'commonmark' (already required by 'shiny').
+
 # statstudio 0.1.0
 
 First release.

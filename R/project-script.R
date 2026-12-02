@@ -39,6 +39,14 @@ script_data_file <- function(project) {
   paste0(slugify(project@data_name), ".csv")
 }
 
+# The user's note as comments, keeping its lines.
+script_note <- function(text, label = "Note") {
+  lines <- strsplit(trimws(paste(as.character(text), collapse = "\n")), "\r\n|\r|\n")[[1L]]
+  if (!length(lines)) return(NULL)
+  lines[[1L]] <- paste0(label, ": ", lines[[1L]])
+  unlist(lapply(lines, script_comment), use.names = FALSE)
+}
+
 # ---- data and column types -------------------------------------------------
 
 #' Is the data small enough to be embedded in the script (else it is read
@@ -155,7 +163,8 @@ build_script <- function(project, cache = NULL, now = Sys.time()) {
     "",
     script_data_lines(project), "",
     script_type_lines(project@data, apply_types(project@data, project@overrides)), "",
-    script_prep_lines(project), if (length(project@steps)) "")
+    script_prep_lines(project), if (length(project@steps)) "",
+    script_note(project@intro, "Introduction"))
 
   counter <- 0L
   for (i in seq_along(project@chapters)) {
@@ -173,13 +182,15 @@ build_script <- function(project, cache = NULL, now = Sys.time()) {
     for (j in seq_along(ch@items)) {
       it <- ch@items[[j]]
       if (it@type == "note") {
-        out <- c(out, "", script_comment(paste("Note:", it@text)))
+        out <- c(out, "", script_note(it@text, if (nzchar(it@title)) {
+          paste0("Note (", script_oneline(it@title), ")")
+        } else "Note"))
         next
       }
       analysis <- get_analysis(it@analysis_id)
       title <- if (nzchar(it@title)) it@title else if (is.null(analysis)) it@analysis_id else analysis@title
       out <- c(out, "", sprintf("# ---- %d.%d %s", i, j, script_oneline(title)),
-               if (nzchar(trimws(it@text))) script_comment(paste("Note:", it@text)))
+               script_note(it@text))
       res <- resolve_item(project, ch@id, it@id, cache, base = base)
       if (res$status != "ok") {
         out <- c(out, script_comment(paste("Not included, it could not be computed:",
@@ -200,7 +211,8 @@ build_script <- function(project, cache = NULL, now = Sys.time()) {
                code)
     }
   }
-  out <- c(out, "", "# End of script")
+  closing <- script_note(project@closing, "Closing remarks")
+  out <- c(out, if (length(closing)) c("", closing), "", "# End of script")
   text <- paste0(paste(out, collapse = "\n"), "\n")
   parsed <- tryCatch(parse(text = text, keep.source = FALSE), error = function(e) e)
   if (inherits(parsed, "error")) {

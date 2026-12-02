@@ -9,12 +9,18 @@ md_formats <- c(md = "md", rmd = "Rmd", qmd = "qmd")
 
 md_esc <- function(x) gsub("\\|", "\\\\|", gsub("[\r\n]+", " ", as.character(x)))
 
-# The user's own text as a block quote; their Markdown is kept. In R Markdown
-# and Quarto, backticks are written as entities so that text (which may come
-# from someone else's project file) is never run as code when knitted.
+# The user's own text as a block quote (see note_markdown() for what is
+# neutralised).
 md_quote <- function(text, format = "md") {
-  if (format != "md") text <- gsub("`", "&#96;", text, fixed = TRUE)
-  paste0("> ", gsub("\r\n|\r|\n", "\n> ", trimws(text)))
+  paste0("> ", gsub("\n", "\n> ", note_markdown(text, format)))
+}
+
+# A title or heading typed by the user, on one line.
+md_heading <- function(text, format = "md") md_esc(note_markdown(text, format))
+
+# Introduction or closing remarks; nothing when empty.
+md_section <- function(heading, text, format) {
+  if (nzchar(trimws(text))) c(paste("##", heading), "", note_markdown(text, format), "")
 }
 
 md_table <- function(df, max_rows = 200L) {
@@ -33,14 +39,17 @@ md_table <- function(df, max_rows = 200L) {
 }
 
 md_yaml <- function(project, format, now) {
-  title <- gsub("\"", "\\\\\"", gsub("[\r\n]+", " ", project@name))
+  title <- gsub("[\r\n]+", " ", project@name)
+  # backticks would be run as inline R code when an Rmd/qmd title is knitted
+  if (format != "md") title <- gsub("`", "'", title, fixed = TRUE)
+  title <- gsub("\"", "\\\\\"", title)
   date <- format(now, "%Y-%m-%d")
   switch(format,
     qmd = c("---", sprintf("title: \"%s\"", title), sprintf("date: \"%s\"", date),
             "format:", "  html:", "    toc: true", "    embed-resources: true", "---", ""),
     rmd = c("---", sprintf("title: \"%s\"", title), sprintf("date: \"%s\"", date),
             "output:", "  html_document:", "    toc: true", "    self_contained: true", "---", ""),
-    c(paste("#", project@name), ""))
+    c(paste("#", md_heading(project@name)), ""))
 }
 
 #' Build the Markdown text of a project; figures are written to `fig_dir`
@@ -56,6 +65,7 @@ build_markdown <- function(project, fig_dir, format = "md", cache = NULL, now = 
                    project@data_name, format(nrow(base), big.mark = ","), ncol(base),
                    format(now, "%Y-%m-%d %H:%M")), "")
   if (!length(project@chapters)) out <- c(out, "This project has no chapters yet.", "")
+  out <- c(out, md_section("Introduction", project@intro, format))
   methods <- character()
   for (i in seq_along(project@chapters)) {
     ch <- project@chapters[[i]]
@@ -70,19 +80,20 @@ build_markdown <- function(project, fig_dir, format = "md", cache = NULL, now = 
       sprintf(" This chapter used the subset %s (%s of %s rows).", cd$description,
               format(cd$n_kept, big.mark = ","), format(cd$n_total, big.mark = ","))
     } else ""
-    out <- c(out, sprintf("## %d. %s", i, md_esc(ch@title)), "", paste0("*", md_esc(subset_txt), "*"), "")
+    out <- c(out, sprintf("## %d. %s", i, md_heading(ch@title, format)), "", paste0("*", md_esc(subset_txt), "*"), "")
     if (!length(ch@items)) out <- c(out, "This chapter has no items.", "")
     fam <- list()
     for (j in seq_along(ch@items)) {
       it <- ch@items[[j]]
       if (it@type == "note") {
-        out <- c(out, md_quote(it@text, format), "")
+        out <- c(out, if (nzchar(it@title)) c(paste("###", md_heading(it@title, format)), ""),
+                 md_quote(it@text, format), "")
         next
       }
       analysis <- get_analysis(it@analysis_id)
       title <- if (nzchar(it@title)) it@title else if (is.null(analysis)) it@analysis_id else analysis@title
       roles_txt <- if (is.null(analysis)) "" else describe_roles(analysis, it@roles)
-      out <- c(out, paste("###", md_esc(title)), "",
+      out <- c(out, paste("###", md_heading(title, format)), "",
                if (nzchar(roles_txt)) c(paste0("*", md_esc(roles_txt), "*"), ""))
       res <- resolve_item(project, ch@id, it@id, cache, base = base)
       comment <- if (nzchar(trimws(it@text))) c("**Notes**", "", md_quote(it@text, format), "")
@@ -94,7 +105,7 @@ build_markdown <- function(project, fig_dir, format = "md", cache = NULL, now = 
       r <- res$result
       fam <- c(fam, list(family_rows(title, j, r)))
       if (length(r@methods)) {
-        methods <- c(methods, sprintf("**%s, %s.** %s%s", md_esc(ch@title), md_esc(title),
+        methods <- c(methods, sprintf("**%s, %s.** %s%s", md_heading(ch@title, format), md_heading(title, format),
                                       paste(r@methods, collapse = " "), subset_note))
       }
       out <- c(out, paste0("**", gsub("\n", " ", r@summary), "**"), "",
@@ -120,6 +131,7 @@ build_markdown <- function(project, fig_dir, format = "md", cache = NULL, now = 
                family_summary(adj, "holm"), "", md_table(family_display(adj), 500L))
     }
   }
+  out <- c(out, md_section("Closing remarks", project@closing, format))
   version <- tryCatch(as.character(utils::packageVersion(utils::packageName())), error = function(e) "unknown")
   r_version <- paste(R.version$major, R.version$minor, sep = ".")
   out <- c(out, "## Methods and reproducibility", "",

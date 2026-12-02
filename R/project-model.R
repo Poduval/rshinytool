@@ -69,6 +69,8 @@ Chapter <- new_class(
 #' @param overrides Column type overrides, as in `apply_types()`.
 #' @param data_hash Content hash of `data`, part of every result's cache key.
 #' @param steps Ordered `PrepStep`s (project-prep.R), run before any chapter filter.
+#' @param intro,closing Markdown shown before the first chapter and after the
+#'   last one in the report (empty for none).
 #' @param counter Last number handed out by `project_next_id()`.
 #' @noRd
 Project <- new_class(
@@ -81,6 +83,8 @@ Project <- new_class(
     data_hash = class_character,
     chapters = class_list,
     steps = class_list,
+    intro = class_character,
+    closing = class_character,
     counter = S7::class_integer,
     schema_version = S7::class_integer
   ),
@@ -88,7 +92,7 @@ Project <- new_class(
                          overrides = character()) {
     new_object(S7_object(), name = name, data = data, data_name = data_name,
                overrides = overrides, data_hash = hash_data(data),
-               chapters = list(), steps = list(), counter = 0L,
+               chapters = list(), steps = list(), intro = "", closing = "", counter = 0L,
                schema_version = .project_schema_version)
   },
   validator = function(self) {
@@ -139,14 +143,24 @@ project_add_chapter <- function(project, title = "Untitled chapter", filter = Fi
   project
 }
 
-project_add_item <- function(project, chapter_id, item) {
+project_add_item <- function(project, chapter_id, item, after = NULL) {
   idx <- chapter_index(project, chapter_id)
   nxt <- project_next_id(project, "i")
   project <- nxt$project
   item@id <- nxt$id
   ch <- project@chapters[[idx]]
-  ch@items <- c(ch@items, list(item))
+  # `after`: NULL appends, 0 puts the item first, an item id inserts after it
+  at <- if (is.null(after)) length(ch@items) else if (identical(as.character(after), "0")) 0L else item_index(ch, after)
+  ch@items <- append(ch@items, list(item), after = at)
   project@chapters[[idx]] <- ch
+  project
+}
+
+#' Set the project's `"name"`, `"intro"` or `"closing"` text.
+#' @noRd
+project_set_text <- function(project, what, value) {
+  what <- match.arg(what, c("name", "intro", "closing"))
+  S7::prop(project, what) <- as.character(value)
   project
 }
 
