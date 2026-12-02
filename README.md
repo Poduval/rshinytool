@@ -67,38 +67,37 @@ If the browser does not open automatically, copy the address printed in the cons
 
 ## Tour
 
-**1. Start a project.** The **Home** page shows totals over your projects, lists them in a table you can search and sort, and explains the workflow; every export (report, R code, data, a project folder) is made from a project's row. Click **New project**, name it, then drop in a CSV/TSV/TXT file or try a built-in sample. Import settings cover delimiter and decimal mark.
+**1. Manage your projects.** The app opens on the **Home** page. Keep a separate project for each study or data set: all of them are listed in one table that you can search and sort, with their data, analyses and when they were last saved, under totals across projects. Projects are saved automatically on your computer. Press **Continue** to pick one up where you left it. **Save** downloads a folder named after the project with the full R code, the prepared data (`.RData`) and the report (`.html` and `.qmd`); the **Export** menu has the single formats. A `.ssproj` project file from another computer can be opened here too.
 
-No data at hand? Open the **Data library** from the top bar. It lists the data of your saved projects and 41 classic example data sets from R's `datasets`, `MASS` and `survival` packages, each with a description, size, share of missing values and the methods it suits. Search, filter by field, open a data set to see its columns and first rows, and press **Start project**.
+![Home page listing several projects, each with its data, analyses and Continue, Save and Export buttons](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/01-landing.png)
 
-![Data library: searchable example data sets](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/09-data-library.png)
+**2. Start a project.** Click **New project**, name it, then drop in a CSV/TSV/TXT file or try a built-in sample. Import settings cover delimiter and decimal mark.
 
 ![New project: name it and add data](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/08-new-project.png)
 
-**2. Check, prepare and explore.** The project's own tabs are **Data**, **Analyses** and **Report**. **Data** has three parts: **Overview** (counts, detected types, missing values, preview; change a type if the guess was wrong), **Prepare** (new columns, transforms, bins, merged categories, filters) and **Explore** (quick charts of one or two variables).
+**3. Browse the Data library.** No data at hand? Open it from the top bar. It lists the data of your saved projects and 41 classic example data sets from R's `datasets`, `MASS` and `survival` packages, each with a description, size, share of missing values and the methods it suits. Search, filter by field, open a data set to see its columns and first rows, and press **Start project**.
+
+![Data library: searchable example data sets](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/09-data-library.png)
+
+**4. Check, prepare and explore.** The project's own tabs are **Data**, **Analyses** and **Report**. **Data** has three parts: **Overview** (counts, detected types, missing values, preview; change a type if the guess was wrong), **Prepare** (new columns, transforms, bins, merged categories, filters) and **Explore** (quick charts of one or two variables).
 
 ![Data overview with column types and summaries](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/02-data-overview.png)
 
-**3. Pick an analysis.**
-
-![Analysis hub with one card per analysis](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/03-analysis-hub.png)
-
-**4. Drag variables into slots.** Slots show which variable types they accept and whether they are required. Click-to-assign works too.
+**5. Set up an analysis.** Pick one from the **Analyses** tab and drag variables into slots. Slots show which variable types they accept and whether they are required. Click-to-assign works too.
 
 ![Wizard step 1: assigning variables to roles](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/04-wizard-variables.png)
 
-**5. Read the results.** Tables (downloadable as CSV), a plain-language summary, and plots (downloadable as PNG), here a regression with coefficients, model fit and diagnostics.
+**6. Read the results.** Tables (downloadable as CSV), a plain-language summary, and plots (downloadable as PNG), here the fit of a regression.
 
-![Regression results with coefficient table and summary](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/05-regression-results.png)
-![Observed vs fitted plot](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/06-regression-plot.png)
+![Observed vs fitted plot of a regression](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/06-regression-plot.png)
 
-**6. Organise it as a project.** Every result lands in a chapter of your project. Each chapter has its own row filter, and items can be reordered, edited or moved between chapters. Save the project to a `.ssproj` file, or export everything as one HTML report.
+**7. Organise results in chapters.** Every result lands in a chapter of your project. Each chapter has its own row filter, and items can be reordered, edited or moved between chapters.
 
 ![Project view with a chapter, its row filter and a regression result](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/07-project.png)
 
-**7. Save and export from the home page.** Back on the project list, **Save** downloads a folder named after the project with the full R code, the prepared data (`.RData`) and the report (`.html` and `.qmd`); the **Export** menu has the single formats.
+**8. Preview the report.** The **Report** tab shows the report before you export it. Edit your title, introduction, headings and Markdown notes there; everything R computed is locked. Export it as HTML, Quarto, R Markdown or Markdown.
 
-![Home page: totals and the table of your projects](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/01-landing.png)
+![Report preview with edit buttons on your own text](https://raw.githubusercontent.com/Poduval/statstudio/main/man/figures/10-report-preview.png)
 
 ## Available analyses
 
