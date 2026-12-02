@@ -329,4 +329,4 @@ flowchart LR
 - Engines stay Shiny-free; plots take `(result, popts)`; restore any changed global (`par()`, `palette()`, RNG via `with_seed()`) with `on.exit()`.
 - User-facing errors: `stop("...", call. = FALSE)`; validation goes through `validate_roles()` or `req()`.
 - Each R file starts with a banner naming its layer, e.g. `# ==== Landing page: UI ====`.
-- Internal helpers are snake_case with `@noRd`; only launchers are camelCase and exported.
+- Internal helpers are snake_case with `@noRd`; `app()` is the only export.

@@ -6,8 +6,7 @@ R package (GPL-2, R >= 4.1.0, developed on R 4.5.0, object system: S7) that ship
 
 | Path | Purpose |
 |---|---|
-| `R/studio-class.R` | S7 `StudioApp` base, `StatStudioApp`, `run_app()` generic. |
-| `R/stat-studio.R` | Exported launcher `statStudio()`. |
+| `R/app.R` | Exported launcher `app()`, the only export. |
 | `R/studio-*.R` | App shell split into `studio-ui`, `studio-server` (router), `studio-app`; `studio-contract` (`Analysis`, `RoleSpec`, `AnalysisResult`), `studio-registry`, `studio-state`. |
 | `R/project-*.R` | The project document: `project-model` (`Project` > `Chapter` > `Item`, value-semantics edit helpers), `project-filter` (structured chapter row filters), `project-prep` (project-wide data-preparation steps: new columns, transforms, bins, merged categories, row filters, column filters; run before chapter filters), `project-resolve` (item -> result, cache keys), `project-io` (`.ssproj` save/load, JSON), `project-report` (self-contained HTML report), `project-markdown` (.md/.Rmd/.qmd export as a zip with figures/), `project-workspace` (autosaved folder of all projects + summaries for the dashboard), `project-folder` (saved project folder zip), `project-script` (R script export: assembler, escaping helpers). Pure R, no Shiny. |
 | `R/core-*.R` | Data import/profile, `core-datasets` (the Data library catalogue: built-in example data sets from datasets/MASS/survival with their descriptions), role validation, R help lookup (`core-rdocs`), result helpers/tidiers, plot theme, methods-text wording helpers (`core-methods`). |
@@ -22,7 +21,7 @@ R package (GPL-2, R >= 4.1.0, developed on R 4.5.0, object system: S7) that ship
 | `_pkgdown.yml`, `pkgdown/`, `vignettes/articles/` | pkgdown site: config, extra styles, narrative articles (`.Rmd`, never evaluated) with images in `vignettes/articles/images/` (made by `dev/screenshots/shoot-docs.js`; README images by `shoot.js`). Build locally: `RENV_CONFIG_AUTOLOADER_ENABLED=FALSE Rscript --vanilla -e 'pkgdown::build_site(install = FALSE)'` with the package installed in a scratch `R_LIBS`. Output `docs/` is gitignored. |
 | `renv.lock`, `renv/`, `.Rprofile` | renv environment, auto-activated on startup. |
 
-Launcher -> app mapping: `statStudio()` -> `inst/stat-studio`. Adding an analysis = `calc-`, `plot-`, `script-`, `analysis-` files + one line in `analysis_registry()` (`/add-analysis`).
+Launcher -> app mapping: `app()` -> `inst/stat-studio`. Adding an analysis = `calc-`, `plot-`, `script-`, `analysis-` files + one line in `analysis_registry()` (`/add-analysis`).
 
 **Read `dev/CODEBASE.md` first** when changing code: it has diagrams of the layers, module/state flow, the `Analysis` contract, the R <-> JS names, and a "if I touch X, also check Y" table. Update it whenever files, prefixes, modules or R/JS message names change.
 
@@ -33,7 +32,7 @@ devtools::document()   # regenerate man/ and NAMESPACE after changing roxygen
 devtools::load_all()   # dev load
 devtools::check()      # R CMD check
 devtools::install()
-statstudio::statStudio()   # smoke-test the app (interactive)
+statstudio::app()          # smoke-test the app (interactive)
 ```
 Non-interactive: `Rscript -e 'devtools::document(); devtools::check()'`. In this checkout the renv library may be empty; `Rscript --vanilla` (skips `.Rprofile`) uses the user library. There are no tests yet (testthat is in renv.lock but no `tests/`).
 

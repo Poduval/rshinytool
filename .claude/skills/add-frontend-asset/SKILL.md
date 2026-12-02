@@ -12,4 +12,4 @@ Assets are hand-written, bundled locally, no CDN, no Bootstrap, no npm build.
 - **Icons**: inline SVG paths in `.icon_paths` (`R/ui-icons.R`), used via `studio_icon(name, size)`. Add a path there; no icon fonts or image files.
 - Keep accessibility: focus styles, `aria-*` on custom controls, keyboard operation for drag-and-drop alternatives (click variable then slot).
 - `tests/testthat/test-studio-app.R` already checks that every listed CSS/JS file exists; add new names to the lists, not the test.
-- Verify visually: `Rscript --vanilla -e 'devtools::load_all(); statStudio()'`, light and dark theme. If you cannot drive a browser, say so.
+- Verify visually: `Rscript --vanilla -e 'devtools::load_all(); app()'`, light and dark theme. If you cannot drive a browser, say so.
