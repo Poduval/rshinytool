@@ -14,9 +14,8 @@ The package ships one Shiny app, **STATS Studio**. All app code is package code 
 
 ```mermaid
 flowchart LR
-  U([User]) -->|"statStudio()"| L["R/stat-studio.R<br/>statStudio()"]
-  L -->|"run_app(StatStudioApp())"| T["R/studio-class.R<br/>S7: StudioApp, StatStudioApp, run_app()"]
-  T -->|"system.file('stat-studio') + runApp()"| W["inst/stat-studio/app.R<br/>thin wrapper"]
+  U([User]) -->|"statstudio::app()"| L["R/app.R<br/>app()"]
+  L -->|"system.file('stat-studio') + runApp()"| W["inst/stat-studio/app.R<br/>thin wrapper"]
   W -->|"statstudio:::studio_app()"| A["R/studio-app.R<br/>studio_app()"]
   A --> UI["studio_ui()<br/>R/studio-ui.R"]
   A --> SV["studio_server()<br/>R/studio-server.R"]
@@ -64,7 +63,7 @@ Arrows mean "may depend on". Never point the other way (e.g. a `calc-` file must
 
 | Prefix | Files | Responsibility |
 |---|---|---|
-| (none) | `studio-class.R`, `stat-studio.R`, `statstudio-package.R` | Exported surface: S7 `StudioApp`/`StatStudioApp`, `run_app()` generic, `statStudio()`, package imports and `.onLoad`. |
+| (none) | `app.R`, `statstudio-package.R` | Exported surface: the launcher `app()` (the only export), package imports and `.onLoad`. |
 | `studio-` | `ui`, `server`, `app`, `state`, `contract`, `registry` | Page skeleton, router, app object, shared state, extension contract (S7 classes), analysis list. |
 | `project-` | `model`, `filter`, `prep`, `resolve`, `family` (p-values of a chapter's analyses, adjustment, warning), `io`, `report`, `script` | The project document (`Project` > `Chapter` > `Item`, plus ordered data-preparation `PrepStep`s: new columns, row filters, column filters), structured row filters, `project-prep` (step types, checking, applying, describing, and the script lines of each step), item -> result resolver with cache keys, `.ssproj` save/load, `project-workspace` (autosaved `<id>.ssproj` + `<id>.json` summary per project in `getOption("statstudio.workspace")`; lists/loads/deletes for the landing-page dashboard; the summary holds data size, analyses by type, steps, chapters and notes, and `workspace_totals()`/`workspace_filter()` feed the dashboard), the self-contained HTML report, and `project-folder` (the saved project folder zip: `.R`, `.RData`, report `.html`, `.qmd`/`.Rmd`), the R script export assembler (with the `script_str()`/`script_num()`/... escaping helpers). No Shiny. |
 | `mod-` | `landing` (home: totals over all projects, searchable/sortable project table, guide, every export), `newproject` (name + upload/sample, creates the project), `datasets` (the Data library page: searchable list of every built-in example data set, starts a project), `data-overview`, `data-prep` (`-ui`, `-server`; a card inside the overview page), `project`, `hub`, `wizard` (`-ui`, `-server`, `-results`) | One Shiny module per screen. UI and server in separate files, coupled only by `id` and arguments. |
@@ -276,7 +275,7 @@ flowchart LR
 | A custom message or input name | both sides in section 6 |
 | A `mod-X-ui.R` id or output id | the same module's `-server.R` (and `testServer` calls in `test-studio-app.R`) |
 | `studio-ui.R` css/js lists | files in `inst/stat-studio/www/` |
-| Roxygen on an exported object (`studio-class.R`, `stat-studio.R`) | run `devtools::document()`; `man/` and `NAMESPACE` are generated, never hand-edit; `test-apps.R`, `test-s7.R` |
+| Roxygen on an exported object (`app.R`) | run `devtools::document()`; `man/` and `NAMESPACE` are generated, never hand-edit; `test-apps.R` |
 | Package version | `DESCRIPTION` + `NEWS.md` together (`/release-package`) |
 | UI or CSS visible in the app | `man/figures/*.png` and README (`/update-screenshots`); also `vignettes/articles/images/` via `dev/screenshots/shoot-docs.js` |
 | Any file added, moved or removed in `R/` | this file, `CLAUDE.md` layout table, then `/check-package` |
@@ -289,8 +288,7 @@ flowchart LR
 
 | Test file | Covers | Touches |
 |---|---|---|
-| `test-apps.R` | Launcher exported, `inst/stat-studio` exists with `app.R` and assets, app object builds, only one app dir | `stat-studio.R`, `studio-class.R`, `studio-app.R`, `inst/` |
-| `test-s7.R` | `StudioApp` validation, `format`/`print`, `run_app` error | `studio-class.R` |
+| `test-apps.R` | Launcher exported, `inst/stat-studio` exists with `app.R` and assets, app object builds, only one app dir | `app.R`, `studio-app.R`, `inst/` |
 | `test-core.R` | Upload sniffing, type detection/overrides/profile, `validate_roles`, formatting and seed helpers | `core-*.R` |
 | `test-project.R`, `test-project-io.R` | Project model edits, filters, resolver/cache keys, `.ssproj` round trip | `project-model/filter/resolve/io.R` |
 | `test-project-family.R` | Analyses expose raw `AnalysisResult@pvalues`, chapter family, adjustment/warning text, report section, project-page outputs | `project-family.R`, `studio-contract.R`, `mod-project-server.R` |

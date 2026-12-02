@@ -20,8 +20,7 @@ The package needs R 4.1 or newer. Its only dependencies are `shiny`, `S7` and `j
 ## Launch
 
 ```r
-library(statstudio)
-statStudio()
+statstudio::app()
 ```
 
 The app opens in your browser (or the RStudio / Positron viewer). Stop it by pressing Esc or Ctrl+C in the R console, or by closing the R session.

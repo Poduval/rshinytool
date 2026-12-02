@@ -2,7 +2,7 @@
 
 A simple R package that ships **STATS Studio**, a no-code, drag-and-drop statistical analysis app built with Shiny.
 
-**How it works:** install the package once, then launch the app from inside R with `statstudio::statStudio()`. It opens a point-and-click interface in your browser, running locally on your own computer. You do the analysis in the UI, with no coding, no server and no account. Your data never leaves your machine.
+**How it works:** install the package once, then launch the app from inside R with `statstudio::app()`. It opens a point-and-click interface in your browser, running locally on your own computer. You do the analysis in the UI, with no coding, no server and no account. Your data never leaves your machine.
 
 ## Why STATS Studio?
 
@@ -109,8 +109,7 @@ devtools::install("path/to/statstudio")
 Start R (or RStudio / Positron), then run:
 
 ```r
-library(statstudio)
-statStudio()   # or statstudio::statStudio()
+statstudio::app()
 ```
 
 The app opens in your browser (or the RStudio viewer) and runs locally on your computer. From there, everything is done in the UI: upload data, pick an analysis, drag variables into slots and read the results. Stop the app by interrupting the R console (Esc / Ctrl+C) or closing the R session.

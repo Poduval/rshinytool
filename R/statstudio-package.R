@@ -2,7 +2,7 @@
 "_PACKAGE"
 
 #' @import shiny
-#' @importFrom S7 new_class new_object new_generic method method<- S7_object
+#' @importFrom S7 new_class new_object S7_object
 #'   class_character class_function class_list class_logical class_any
 NULL
 

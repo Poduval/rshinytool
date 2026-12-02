@@ -38,10 +38,4 @@ reference:
   - title: Launch the app
     desc: Everything most people need is this one function.
     contents:
-      - statStudio
-  - title: Extending the app
-    desc: The S7 classes behind the launcher, for building your own app on the same pattern.
-    contents:
-      - StudioApp
-      - StatStudioApp
-      - run_app
+      - app

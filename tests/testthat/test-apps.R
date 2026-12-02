@@ -1,5 +1,5 @@
 # launcher function name -> directory under inst/
-apps <- c(statStudio = "stat-studio")
+apps <- c(app = "stat-studio")
 
 test_that("every launcher is exported", {
   expect_true(all(names(apps) %in% getNamespaceExports("statstudio")))
@@ -31,7 +31,7 @@ test_that("launchers run the matching installed app directory", {
     runApp = function(appDir, ...) called <<- c(called, basename(appDir)),
     .package = "statstudio"
   )
-  statStudio()
+  app()
   expect_equal(called, unname(apps))
 })
 

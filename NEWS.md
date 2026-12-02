@@ -2,7 +2,7 @@
 
 First release.
 
-`statStudio()` launches **STATS Studio**, a no-code, drag-and-drop statistical
+`statstudio::app()` launches **STATS Studio**, a no-code, drag-and-drop statistical
 workbench built with 'shiny'. Everything runs locally in R.
 
 ## Help and notes
